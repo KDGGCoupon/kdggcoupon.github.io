@@ -1,0 +1,230 @@
+"use strict";
+const $ = (s) => document.querySelector(s);
+
+const PROMOS = [
+  { text: "透過 ShopBack 在肯德基購物最高 2% 現金回饋，用我的連結註冊再拿 NT$50 獎勵（推薦連結）",
+    url: "https://app.shopback.com/LSrhtH7f88b" },
+  { text: "新朋友限定大禮包！註冊 PK 雙饗卡 APP 輸入推薦碼 0XW2PD，領肯德基＋必勝客優惠券結帳現折（推薦連結）",
+    url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
+];
+
+// 品項關鍵字（比對餐點內容+名稱；蛋塔/蛋撻兩種寫法都算）
+const ITEMS = [
+  ["蛋撻", /蛋[撻塔]/], ["炸雞", /咔啦脆雞|炸雞|脆雞/], ["青花椒炸雞", /青花椒/],
+  ["雞塊", /雞塊/], ["小薯", /脆薯\(小\)|小薯/], ["中薯", /脆薯\(中\)|中薯/],
+  ["大薯", /脆薯\(大\)|大薯/], ["漢堡", /堡/], ["卡啦雞腿堡", /卡啦雞腿堡|咔啦雞腿堡/],
+  ["花生熔岩雞腿堡", /花生熔岩/], ["青花椒雞腿堡", /青花椒.*堡/], ["脆雞堡", /脆雞堡/],
+  ["紐奧良烤雞腿堡", /紐奧良/], ["紙包雞", /紙包雞/], ["雞翅", /雞翅/],
+  ["雞米花", /雞米花/], ["地瓜球", /地瓜球|QQ球/], ["小濃湯", /濃湯/],
+  ["雞汁風味飯", /雞汁.*飯|風味飯/], ["小飲", /\(小\)|小杯/], ["中飲", /\(中\)|中杯/],
+];
+const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "地瓜球", "小濃湯"];
+const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$200 以上", [201, 1e9]]];
+const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
+const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
+const SORTS = [["金額低→高", "price"], ["折扣高→低", "discount"], ["即將到期", "expiry"], ["最新上架", "newest"]];
+const PAGE = 60;
+
+const state = { q: "", items: new Set(), excludes: new Set(), price: null,
+                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE };
+let ALL = [];
+
+const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
+const itemRe = Object.fromEntries(ITEMS);
+
+function dedupeKey(c) {
+  return (c.items.replace(/[\s　]/g, "").replace(/蛋塔/g, "蛋撻") + "|" + c.price);
+}
+function deduped(list) {
+  const seen = new Map();
+  for (const c of list) {
+    const k = dedupeKey(c);
+    const prev = seen.get(k);
+    if (!prev || (c.endDate || "") > (prev.endDate || "")) seen.set(k, c);
+  }
+  return [...seen.values()];
+}
+
+function filtered() {
+  let list = ALL;
+  if (state.q) {
+    const q = state.q.replace(/蛋塔/g, "蛋撻").toLowerCase();
+    list = list.filter((c) => hay(c).toLowerCase().includes(q) || c.code.includes(q));
+  }
+  for (const name of state.items) list = list.filter((c) => itemRe[name].test(hay(c)));
+  for (const name of state.excludes) list = list.filter((c) => !itemRe[name].test(hay(c)));
+  if (state.price) list = list.filter((c) => c.price != null && c.price >= state.price[0] && c.price <= state.price[1]);
+  if (state.period) list = list.filter((c) => c.mealPeriods.includes(state.period));
+  if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
+  const before = list.length;
+  if (state.dedupe) list = deduped(list);
+  const by = {
+    price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
+    discount: (a, b) => (a.discount ?? 99) - (b.discount ?? 99),
+    expiry: (a, b) => (a.endDate || "9999") < (b.endDate || "9999") ? -1 : 1,
+    newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
+  }[state.sort];
+  return { list: [...list].sort(by), before };
+}
+
+function chip(label, active, onClick, count, cls) {
+  const b = document.createElement("button");
+  b.className = "chip" + (active ? " active" : "") + (cls ? " " + cls : "");
+  b.innerHTML = label + (count != null ? `<small>${count}</small>` : "");
+  b.onclick = () => { onClick(); state.shown = PAGE; render(); };
+  return b;
+}
+
+function renderChips() {
+  const ic = $("#itemChips"); ic.innerHTML = "";
+  for (const [name, re] of ITEMS) {
+    const n = ALL.filter((c) => re.test(hay(c))).length;
+    if (!n) continue;
+    ic.append(chip(name, state.items.has(name),
+      () => state.items.has(name) ? state.items.delete(name) : state.items.add(name), n));
+  }
+  const ec = $("#excludeChips"); ec.innerHTML = "";
+  for (const name of EXCLUDES) {
+    ec.append(chip("排除" + name, state.excludes.has(name),
+      () => state.excludes.has(name) ? state.excludes.delete(name) : state.excludes.add(name), null, "exclude"));
+  }
+  const pc = $("#priceChips"); pc.innerHTML = "";
+  for (const [label, val] of PRICES)
+    pc.append(chip(label, state.price === val, () => state.price = val));
+  const per = $("#periodChips"); per.innerHTML = "";
+  for (const [label, val] of PERIODS) {
+    const n = val ? ALL.filter((c) => c.mealPeriods.includes(val)).length : null;
+    per.append(chip(label, state.period === val, () => state.period = val, n));
+  }
+  const ch = $("#channelChips"); ch.innerHTML = "";
+  for (const [label, val] of CHANNELS) {
+    const n = val ? ALL.filter((c) => c.channels.includes(val)).length : null;
+    ch.append(chip(label, state.channel === val, () => state.channel = val, n));
+  }
+  const sc = $("#sortChips"); sc.innerHTML = "";
+  for (const [label, val] of SORTS)
+    sc.append(chip(label, state.sort === val, () => state.sort = val));
+}
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch { return false; }
+}
+
+function card(c) {
+  const el = document.createElement("article");
+  el.className = "card";
+  const periodTag = c.mealPeriods.length > 1 ? "全天候"
+    : c.mealPeriods[0] === "breakfast" ? "早餐" : "正餐";
+  const channelTag = c.channels.length > 1 ? "自取・外送"
+    : c.channels[0] === "delivery" ? "外送" : "自取";
+  el.innerHTML = `
+    <div class="card-top"><div class="card-name"></div>
+      ${c.discount ? `<div class="discount">${c.discount} 折</div>` : ""}</div>
+    <p class="items"></p>
+    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
+    <div class="price-row">
+      ${c.price != null ? `<span class="price">$${c.price}</span>` : ""}
+      ${c.originalPrice ? `<span class="orig">原價 $${c.originalPrice}</span>` : ""}
+      <span class="dates">${c.startDate || ""} ~ ${c.endDate || ""}</span>
+    </div>
+    <div class="code-row"><div class="code">${c.code}</div>
+      <button class="copy-btn">複製代碼</button></div>
+    <button class="order-btn">前往點餐 ↗<small>同時複製代碼，到官網貼上即可</small></button>`;
+  el.querySelector(".card-name").textContent = c.name || c.code;
+  el.querySelector(".items").textContent = c.items;
+  const copyBtn = el.querySelector(".copy-btn");
+  copyBtn.onclick = async () => {
+    if (await copyText(c.code)) {
+      copyBtn.textContent = "已複製 ✓"; copyBtn.classList.add("done");
+      setTimeout(() => { copyBtn.textContent = "複製代碼"; copyBtn.classList.remove("done"); }, 2000);
+    }
+  };
+  const orderBtn = el.querySelector(".order-btn");
+  orderBtn.onclick = async () => {
+    const ok = await copyText(c.code);
+    if (ok) {
+      orderBtn.innerHTML = "代碼已複製，貼上即可 ✓<small>已複製 " + c.code + "，在官網優惠券頁貼上輸入</small>";
+      orderBtn.classList.add("done");
+    }
+    window.open("https://www.kfcclub.com.tw/coupon", "_blank", "noopener");
+  };
+  return el;
+}
+
+function render() {
+  renderChips();
+  const { list, before } = filtered();
+  $("#dedupeInfo").textContent = state.dedupe && before !== list.length
+    ? `（${before} → ${list.length} 張）` : "";
+  $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
+  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel;
+  const clear = $("#clearAll");
+  clear.hidden = !active;
+  clear.textContent = "清除全部" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
+    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+  const box = $("#cards"); box.innerHTML = "";
+  for (const c of list.slice(0, state.shown)) box.append(card(c));
+  $("#loadMore").hidden = list.length <= state.shown;
+  $("#emptyMsg").hidden = list.length > 0;
+}
+
+function initBanner() {
+  if (localStorage.getItem("promoBannerClosed")) return;
+  const banner = $("#promoBanner"), link = $("#bannerLink"), dots = $("#bannerDots");
+  banner.hidden = false;
+  let idx = 0, timer;
+  PROMOS.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.setAttribute("aria-label", "顯示第 " + (i + 1) + " 則推薦");
+    d.onclick = () => { show(i); restart(); };
+    dots.append(d);
+  });
+  function show(i) {
+    idx = i;
+    link.textContent = PROMOS[i].text;
+    link.href = PROMOS[i].url;
+    [...dots.children].forEach((d, j) => d.classList.toggle("active", j === i));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      timer = setInterval(() => show((idx + 1) % PROMOS.length), 6000);
+  }
+  banner.addEventListener("mouseenter", () => clearInterval(timer));
+  banner.addEventListener("mouseleave", restart);
+  $("#bannerClose").onclick = () => {
+    banner.hidden = true;
+    localStorage.setItem("promoBannerClosed", "1");
+  };
+  show(0); restart();
+}
+
+async function init() {
+  initBanner();
+  $("#searchInput").addEventListener("input", (e) => {
+    state.q = e.target.value.trim(); state.shown = PAGE; render();
+  });
+  $("#dedupeToggle").addEventListener("change", (e) => {
+    state.dedupe = e.target.checked; state.shown = PAGE; render();
+  });
+  $("#clearAll").onclick = () => {
+    Object.assign(state, { q: "", price: null, period: null, channel: null, shown: PAGE });
+    state.items.clear(); state.excludes.clear();
+    $("#searchInput").value = "";
+    render();
+  };
+  $("#loadMore").onclick = () => { state.shown += PAGE; render(); };
+  try {
+    const res = await fetch("data/coupons.json");
+    const data = await res.json();
+    ALL = data.coupons || [];
+    const d = new Date(data.updatedAt);
+    $("#metaInfo").textContent =
+      `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  } catch {
+    $("#metaInfo").textContent = "資料載入失敗，請重新整理";
+  }
+  render();
+}
+init();
