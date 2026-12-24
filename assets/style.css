@@ -63,3 +63,6 @@ footer{max-width:720px;margin:0 auto;padding:16px;color:var(--muted);font-size:1
 .brand-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .brand-name{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff;white-space:nowrap;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .brand{max-width:94vw}
+.brand-name{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.brand-en{font-size:26px;font-weight:900;letter-spacing:3px}
+.brand-zh{font-size:20px;font-weight:800;letter-spacing:6px}
