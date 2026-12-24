@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://KDGGCoupon.github.io/kfc-coupon/sitemap.xml
+
+Sitemap: https://kdggcoupon.github.io/sitemap.xml
