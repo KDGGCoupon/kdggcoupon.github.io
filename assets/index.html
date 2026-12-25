@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDGG 肯德雞雞｜肯德基優惠碼整理｜KFC 優惠代碼每日更新，快速查蛋撻炸雞漢堡優惠券</title>
+<meta name="description" content="肯德基（KFC）優惠碼、優惠代碼每日自動更新整理：800 多張優惠券一次查，可搜尋餐點、篩選蛋撻/炸雞/漢堡品項、排除不要的品項、依價格與折數排序，一鍵複製代碼前往官網點餐。">
+<meta name="keywords" content="肯德基優惠碼,KDGG,肯德雞雞,肯德基優惠代碼,KFC優惠券,肯德基蛋撻優惠,肯德基炸雞優惠,肯德基漢堡優惠">
+<meta property="og:type" content="website">
+<meta property="og:title" content="肯德基優惠碼整理｜每日更新快速查">
+<meta property="og:description" content="800 多張肯德基優惠券一次查：搜餐點、篩品項、看價格折數，一鍵複製代碼點餐。">
+<meta property="og:url" content="https://kdggcoupon.github.io/">
+<meta property="og:image" content="https://kdggcoupon.github.io/assets/logo.png?v=3">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X91MT5QYYF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X91MT5QYYF');</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand"><img class="brand-logo" src="assets/logo.gif" alt="KDGG 肯德雞雞吉祥物"><span class="brand-name"><span class="brand-en">KDGG</span><span class="brand-zh">肯德雞雞</span></span></div>
+  <h1>肯德基優惠碼</h1>
+  <p class="subtitle">吃炸雞要省錢，來找肯德雞雞</p>
+  <p class="sister"><a href="https://kdggcoupon.github.io/psk-coupon/">🍕 必勝客優惠碼看這裡 →</a></p>
+  <p class="meta" id="metaInfo">資料載入中…</p>
+</header>
+
+<div class="banner" id="promoBanner" hidden>
+  <a class="banner-link" id="bannerLink" target="_blank" rel="noopener sponsored"></a>
+  <div class="banner-dots" id="bannerDots"></div>
+  <button class="banner-close" id="bannerClose" aria-label="關閉推薦橫幅">✕</button>
+</div>
+
+<main>
+  <div class="searchbar">
+    <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+           placeholder="搜尋餐點或代碼，例如：蛋撻、炸雞、16221">
+  </div>
+
+  <label class="dedupe-row">
+    <span>過濾重複優惠券 <small id="dedupeInfo"></small></span>
+    <input type="checkbox" id="dedupeToggle" checked>
+    <span class="switch" aria-hidden="true"></span>
+  </label>
+
+  <section class="filter-group">
+    <h2>想吃的品項（可多選）</h2>
+    <div class="chips" id="itemChips"></div>
+  </section>
+
+  <details class="filter-group">
+    <summary>不想要的品項（排除）</summary>
+    <div class="chips" id="excludeChips"></div>
+  </details>
+
+  <section class="filter-group">
+    <h2>價格</h2>
+    <div class="chips" id="priceChips"></div>
+  </section>
+
+  <section class="filter-group">
+    <h2>時段・通路</h2>
+    <div class="chips" id="periodChips"></div>
+    <div class="chips" id="channelChips"></div>
+  </section>
+
+  <section class="filter-group">
+    <h2>排序</h2>
+    <div class="chips" id="sortChips"></div>
+  </section>
+
+  <div class="result-row">
+    <span id="resultCount"></span>
+    <button id="clearAll" hidden>清除全部</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+  <button id="loadMore" hidden>載入更多</button>
+  <p class="empty" id="emptyMsg" hidden>找不到符合的優惠券，試著清除部分篩選。</p>
+</main>
+
+<footer>
+  <p>使用方式：找到券後點「前往點餐」，代碼會自動複製並開啟肯德基官網優惠券頁，貼上代碼按確認即可選用。</p>
+  <p>本站為非官方整理站，與肯德基（富利餐飲）無關。資料來自肯德基官網系統，每日自動更新；實際價格、供應時段與門市接受情形以肯德基官方公告與門市為準。</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
