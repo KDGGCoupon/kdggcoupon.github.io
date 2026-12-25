@@ -66,3 +66,4 @@ footer{max-width:720px;margin:0 auto;padding:16px;color:var(--muted);font-size:1
 .brand-name{display:flex;flex-direction:column;line-height:1.15;text-align:left}
 .brand-en{font-size:26px;font-weight:900;letter-spacing:3px}
 .brand-zh{font-size:20px;font-weight:800;letter-spacing:6px}
+.sister{margin:6px 0 0}.sister a{color:#fff;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
