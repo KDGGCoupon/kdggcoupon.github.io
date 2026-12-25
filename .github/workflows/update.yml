@@ -28,5 +28,6 @@ jobs:
             echo "資料無變更"
           else
             git commit -m "每日更新優惠券資料 $(date -u +%F)"
+            git pull --rebase origin main
             git push
           fi
