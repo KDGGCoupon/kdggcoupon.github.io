@@ -120,9 +120,15 @@ def build_coupon(code, voucher, today, today_date):
     end = (fd.get("EndDate") or "")[:10].replace("/", "-")
     if end and end < today_date.isoformat():
         return None  # 已過期
-    items, price, orig = parse_intro(fd.get("Intro"))
-    if price is None and fd.get("Upa_Group"):
-        price = int(fd["Upa_Group"])
+    items, intro_price, orig = parse_intro(fd.get("Intro"))
+    # 結帳價 = Upa_Group + 各組必選最便宜品項 MListPrice x MinCount（官網前端計價邏輯）
+    price = int(fd.get("Upa_Group") or 0)
+    for g in fd.get("Details") or []:
+        prices = [m.get("MListPrice") or 0 for m in g.get("MList") or []]
+        if prices and g.get("MinCount"):
+            price += min(prices) * g["MinCount"]
+    if not price:
+        price = intro_price
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None
