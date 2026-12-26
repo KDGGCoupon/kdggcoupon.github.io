@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T19:04:31+08:00",
+ "updatedAt": "2026-12-26T20:10:46+08:00",
  "count": 830,
  "coupons": [
   {
@@ -22,9 +22,9 @@
    "code": "16021",
    "name": "全球人壽生日",
    "items": "1塊咔啦脆雞+1塊青花椒咔啦脆雞+4塊上校雞塊+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 147,
+   "price": 180,
    "originalPrice": 280,
-   "discount": 5.2,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -69,10 +69,10 @@
   {
    "code": "16103",
    "name": "台北教師會26A",
-   "items": "1個咔啦雞腿堡+1塊爆脆無骨雞腿霸+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)(市價)",
+   "items": "1個咔啦雞腿堡+1塊爆脆無骨雞腿霸+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 178,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 289,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -117,10 +117,10 @@
   {
    "code": "16114",
    "name": "長榮航空雙饗",
-   "items": "2個咔啦雞腿堡+2杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "2個咔啦雞腿堡+2杯冰無糖綠茶(小)",
    "price": 178,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 256,
+   "discount": 7.0,
    "mealPeriods": [
     "regular"
    ],
@@ -165,10 +165,10 @@
   {
    "code": "16117",
    "name": "聯邦銀行雙料",
-   "items": "1塊爆脆無骨雞腿霸+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)(市價)",
+   "items": "1塊爆脆無骨雞腿霸+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 178,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 289,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -230,9 +230,9 @@
    "code": "16156",
    "name": "明台產物好時機",
    "items": "1塊咔啦脆雞+1條爆脆無骨雞腿霸+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯立頓檸檬風味紅茶(小)",
-   "price": 135,
+   "price": 168,
    "originalPrice": 273,
-   "discount": 4.9,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -261,10 +261,10 @@
   {
    "code": "16158",
    "name": "明台產物午茶",
-   "items": "【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 144,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 234,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -278,9 +278,9 @@
    "code": "16159",
    "name": "友邦人壽冠軍",
    "items": "2塊咔啦脆雞+1份雞汁風味飯+1顆原味蛋撻+1杯立頓檸檬風味紅茶(小)+玉米濃湯預設 (5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)",
-   "price": 155,
+   "price": 188,
    "originalPrice": 303,
-   "discount": 5.1,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -294,9 +294,9 @@
    "code": "16160",
    "name": "友邦人壽幸福點",
    "items": "1份香草紙包雞+【點心盒E:2顆原味蛋撻】+1杯百事可樂(小)",
-   "price": 128,
+   "price": 161,
    "originalPrice": 262,
-   "discount": 4.9,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -325,10 +325,10 @@
   {
    "code": "16162",
    "name": "友邦人壽堡戶您",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)(市價)",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 182,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 289,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -342,9 +342,9 @@
    "code": "16163",
    "name": "友邦人壽好時機",
    "items": "2塊咔啦脆雞+1杯立頓檸檬風味紅茶(小)",
-   "price": 77,
+   "price": 110,
    "originalPrice": 175,
-   "discount": 4.4,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -358,9 +358,9 @@
    "code": "16187",
    "name": "萬海航運好時機",
    "items": "1塊咔啦脆雞+1條爆脆無骨雞腿霸+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯立頓檸檬風味紅茶(小)",
-   "price": 135,
+   "price": 168,
    "originalPrice": 273,
-   "discount": 4.9,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -486,9 +486,9 @@
    "code": "16197",
    "name": "中華電信爆脆",
    "items": "2條爆脆無骨雞腿霸+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 130,
+   "price": 163,
    "originalPrice": 265,
-   "discount": 4.9,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -566,9 +566,9 @@
    "code": "16202",
    "name": "元大信用卡特餐",
    "items": "2塊咔啦脆雞+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 100,
+   "price": 133,
    "originalPrice": 224,
-   "discount": 4.5,
+   "discount": 5.9,
    "mealPeriods": [
     "regular"
    ],
@@ -614,9 +614,9 @@
    "code": "16207",
    "name": "彰化銀行幸福",
    "items": "1塊咔啦脆雞+1塊爆脆無骨雞腿霸+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 130,
+   "price": 163,
    "originalPrice": 265,
-   "discount": 4.9,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -838,9 +838,9 @@
    "code": "16224",
    "name": "遠傳愛瑪最佳",
    "items": "2塊咔啦脆雞+1個原味脆雞堡+【點心盒E:2顆原味蛋撻】+2杯立頓檸檬風味紅茶(小)",
-   "price": 156,
+   "price": 222,
    "originalPrice": 362,
-   "discount": 4.3,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -902,9 +902,9 @@
    "code": "16231",
    "name": "神腦國際生日",
    "items": "4塊咔啦脆雞+2塊爆脆無骨雞腿霸+ 【點心盒E:2顆原味蛋撻】+2杯立頓檸檬風味紅茶(小)",
-   "price": 296,
+   "price": 362,
    "originalPrice": 590,
-   "discount": 5.0,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -965,8 +965,8 @@
   {
    "code": "16236",
    "name": "國泰證券財運",
-   "items": "單點買1盒原味蛋撻禮盒(6入)=開運價288元 送財運連連獨享餐:2塊咔啦脆雞+1杯立頓檸檬風味紅茶(小)(現省元)",
-   "price": 255,
+   "items": "單點買1盒原味蛋撻禮盒(6入) 送財運連連獨享餐:2塊咔啦脆雞+1杯立頓檸檬風味紅茶(小)",
+   "price": 288,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
@@ -981,7 +981,7 @@
   {
    "code": "16254",
    "name": "85度C簡單",
-   "items": "2塊咔啦脆雞+1杯冰無糖綠茶(小)=特價元",
+   "items": "2塊咔啦脆雞+1杯冰無糖綠茶(小)",
    "price": 109,
    "originalPrice": 175,
    "discount": 6.2,
@@ -1029,7 +1029,7 @@
   {
    "code": "16292",
    "name": "台新信用卡獨享",
-   "items": "1塊咔啦脆雞+1份薯餅+1杯冰無糖綠茶(小)=特價",
+   "items": "1塊咔啦脆雞+1份薯餅+1杯冰無糖綠茶(小)",
    "price": 79,
    "originalPrice": 152,
    "discount": 5.2,
@@ -1061,7 +1061,7 @@
   {
    "code": "16294",
    "name": "台新信用卡爆脆",
-   "items": "買【3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)】= 送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){省}",
+   "items": "買【3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)】送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){}",
    "price": 369,
    "originalPrice": null,
    "discount": null,
@@ -1157,7 +1157,7 @@
   {
    "code": "16300",
    "name": "特賣會仲夏",
-   "items": "買1盒原味蛋撻(6入)) 送1份香草紙包雞(市價",
+   "items": "買1盒原味蛋撻(6入) 送1份香草紙包雞",
    "price": 262,
    "originalPrice": 294,
    "discount": 8.9,
@@ -1285,7 +1285,7 @@
   {
    "code": "16308",
    "name": "美國運通超值",
-   "items": "1塊咔啦脆雞+1份薯餅+1杯冰無糖綠茶(小)=特價",
+   "items": "1塊咔啦脆雞+1份薯餅+1杯冰無糖綠茶(小)",
    "price": 79,
    "originalPrice": 152,
    "discount": 5.2,
@@ -1317,7 +1317,7 @@
   {
    "code": "16310",
    "name": "美國運通歡聚",
-   "items": "買【3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)】= 送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){省}",
+   "items": "買【3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)】送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){}",
    "price": 369,
    "originalPrice": null,
    "discount": null,
@@ -1445,7 +1445,7 @@
   {
    "code": "16329",
    "name": "新光人壽超值",
-   "items": "買2塊咔啦脆雞=() 送10顆雙色轉轉QQ球+1杯冰無糖綠茶(小)(現省)",
+   "items": "買2塊咔啦脆雞送10顆雙色轉轉QQ球+1杯冰無糖綠茶(小)",
    "price": 139,
    "originalPrice": 142,
    "discount": 9.8,
@@ -1461,7 +1461,7 @@
   {
    "code": "16330",
    "name": "統一精工炸雞",
-   "items": "買2塊咔啦脆雞=() 送10顆雙色轉轉QQ球+1杯冰無糖綠茶(小)(現省)",
+   "items": "買2塊咔啦脆雞送10顆雙色轉轉QQ球+1杯冰無糖綠茶(小)",
    "price": 139,
    "originalPrice": 142,
    "discount": 9.8,
@@ -1653,10 +1653,10 @@
   {
    "code": "16356",
    "name": "中華電信仲夏",
-   "items": "5塊青花椒香麻脆雞(桶)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "5塊青花椒香麻脆雞(桶)+2杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 456,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -1749,10 +1749,10 @@
   {
    "code": "16364",
    "name": "台新銀行幸福",
-   "items": "【3塊青花椒香麻脆雞+2塊咔啦脆雞(桶)】+1顆原味蛋撻+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "【3塊青花椒香麻脆雞+2塊咔啦脆雞(桶)】+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 458,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -1830,9 +1830,9 @@
    "code": "16370",
    "name": "第一金證券最強",
    "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+1份薯餅+2杯立頓檸檬風味紅茶(小)",
-   "price": 206,
+   "price": 272,
    "originalPrice": 441,
-   "discount": 4.7,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -1877,10 +1877,10 @@
   {
    "code": "16379",
    "name": "炸雞父親節",
-   "items": "【3塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "【3塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 439,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 709,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -1942,9 +1942,9 @@
    "code": "16385",
    "name": "爵士音樂樂光",
    "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯百事可樂(小)",
-   "price": 222,
+   "price": 288,
    "originalPrice": 470,
-   "discount": 4.7,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -2070,9 +2070,9 @@
    "code": "16404",
    "name": "兆豐證券雙料",
    "items": "2塊咔啦脆雞+1個咔啦雞腿堡+8塊上校雞塊+【點心盒E:2顆原味蛋撻】+2杯百事可樂(小)",
-   "price": 240,
+   "price": 306,
    "originalPrice": 499,
-   "discount": 4.8,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -2102,9 +2102,9 @@
    "code": "16406",
    "name": "Goodlife金夏",
    "items": "2塊青花椒咔啦脆雞+1個青花椒咔啦雞腿堡+ 【點心盒E:2顆原味蛋撻】+1份香酥脆薯(小)+2杯冰無糖紅茶(小)",
-   "price": 232,
+   "price": 298,
    "originalPrice": 466,
-   "discount": 5.0,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -2118,9 +2118,9 @@
    "code": "16407",
    "name": "Goodlife幸福",
    "items": "2塊青花椒咔啦脆雞+1顆原味蛋撻+1杯冰無糖紅茶(小)",
-   "price": 112,
+   "price": 145,
    "originalPrice": 224,
-   "discount": 5.0,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -2293,10 +2293,10 @@
   {
    "code": "16418",
    "name": "中華電信同學會",
-   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+2杯冰無糖綠茶(中)=(最高價值)",
+   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+2杯冰無糖綠茶(中)",
    "price": 368,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 598,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -2357,10 +2357,10 @@
   {
    "code": "16422",
    "name": "Sunny吃喝花生",
-   "items": "買1盒原味蛋撻(6入)) 送1個花生熔岩咔啦雞腿堡+1杯百事可樂(小)(省元",
-   "price": 245,
+   "items": "買1盒原味蛋撻(6入) 送1個花生熔岩咔啦雞腿堡+1杯百事可樂(小)",
+   "price": 278,
    "originalPrice": 294,
-   "discount": 8.3,
+   "discount": 9.5,
    "mealPeriods": [
     "regular"
    ],
@@ -2373,10 +2373,10 @@
   {
    "code": "16423",
    "name": "省錢主婦中秋",
-   "items": "買1盒原味蛋撻(6入)) 送2塊咔啦脆雞+1杯百事可樂(小)(省元",
-   "price": 255,
+   "items": "買1盒原味蛋撻(6入) 送2塊咔啦脆雞+1杯百事可樂(小)",
+   "price": 288,
    "originalPrice": 294,
-   "discount": 8.7,
+   "discount": 9.8,
    "mealPeriods": [
     "regular"
    ],
@@ -2389,10 +2389,10 @@
   {
    "code": "16424",
    "name": "Goodlife中秋",
-   "items": "買1盒原味蛋撻(6入)) 送1個雙層咔啦雞腿堡+1杯百事可樂(小)(省元",
-   "price": 256,
+   "items": "買1盒原味蛋撻(6入) 送1個雙層咔啦雞腿堡+1杯百事可樂(小)",
+   "price": 289,
    "originalPrice": 294,
-   "discount": 8.7,
+   "discount": 9.8,
    "mealPeriods": [
     "regular"
    ],
@@ -2470,10 +2470,10 @@
   {
    "code": "16431",
    "name": "Yahoo聖誕跨年",
-   "items": "4塊咔啦脆雞+1份香草紙包雞+8塊上校雞塊+10顆雙色轉轉QQ球+1盒原味蛋撻禮盒(6入)+2杯玉米濃湯(小) =(市價) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "4塊咔啦脆雞+1份香草紙包雞+8塊上校雞塊+10顆雙色轉轉QQ球+1盒原味蛋撻禮盒(6入)+2杯玉米濃湯(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 566,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 946,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -2486,10 +2486,10 @@
   {
    "code": "16432",
    "name": "Yahoo遊戲王",
-   "items": "4條爆脆無骨雞腿霸+1個咔啦雞腿堡+1個雙層咔啦雞腿堡+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【點心盒E:2顆原味蛋撻】+1杯百事可樂(中) =(市價)",
-   "price": 460,
-   "originalPrice": null,
-   "discount": null,
+   "items": "4條爆脆無骨雞腿霸+1個咔啦雞腿堡+1個雙層咔啦雞腿堡+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【點心盒E:2顆原味蛋撻】+1杯百事可樂(中)",
+   "price": 498,
+   "originalPrice": 799,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -2806,10 +2806,10 @@
   {
    "code": "16453",
    "name": "開學季26A",
-   "items": "2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】(最高價值元)",
+   "items": "2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】",
    "price": 147,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 240,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -2822,10 +2822,10 @@
   {
    "code": "16454",
    "name": "開學季26B",
-   "items": "1塊咔啦脆雞+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 111,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 204,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -2838,10 +2838,10 @@
   {
    "code": "16455",
    "name": "開學季26C",
-   "items": "1塊咔啦脆雞+1份香酥脆薯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
    "price": 82,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 145,
+   "discount": 5.7,
    "mealPeriods": [
     "regular"
    ],
@@ -2854,10 +2854,10 @@
   {
    "code": "16456",
    "name": "開學季26D",
-   "items": "2塊咔啦脆雞+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 163,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 265,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -2870,10 +2870,10 @@
   {
    "code": "16457",
    "name": "開學季26F",
-   "items": "1份香草紙包雞+1個原味脆雞堡+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "1份香草紙包雞+1個原味脆雞堡+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 220,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -2886,10 +2886,10 @@
   {
    "code": "16458",
    "name": "悠遊卡健身",
-   "items": "1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 165,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 262,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -2902,10 +2902,10 @@
   {
    "code": "16459",
    "name": "發票特務健身",
-   "items": "1份香草紙包雞+8塊上校雞塊+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "1份香草紙包雞+8塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 169,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 262,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -2918,10 +2918,10 @@
   {
    "code": "16460",
    "name": "省錢主婦健身",
-   "items": "1份香草紙包雞+1份黃金超蝦塊+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份香草紙包雞+1份黃金超蝦塊+1杯冰無糖綠茶(小)",
    "price": 165,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 223,
+   "discount": 7.4,
    "mealPeriods": [
     "regular"
    ],
@@ -2934,10 +2934,10 @@
   {
    "code": "16461",
    "name": "特賣會幸福",
-   "items": "1份香草紙包雞+1份鱈魚圈圈+1杯冰無糖綠茶(中) (最高價值元)",
+   "items": "1份香草紙包雞+1份鱈魚圈圈+1杯冰無糖綠茶(中)",
    "price": 145,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 228,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -2950,10 +2950,10 @@
   {
    "code": "16462",
    "name": "Sunny吃喝奇蹟",
-   "items": "1份香草紙包雞+10顆雙色轉轉QQ球+1杯冰無糖綠茶(中) (最高價值元)",
+   "items": "1份香草紙包雞+10顆雙色轉轉QQ球+1杯冰無糖綠茶(中)",
    "price": 145,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 228,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -2966,10 +2966,10 @@
   {
    "code": "16463",
    "name": "Goodlife雙料",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 235,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -2982,10 +2982,10 @@
   {
    "code": "16464",
    "name": "Cheerlife雙饗",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 324,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -2998,10 +2998,10 @@
   {
    "code": "16465",
    "name": "悠遊卡真心",
-   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯百事可樂(小)=(市價)",
-   "price": 129,
-   "originalPrice": null,
-   "discount": null,
+   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯百事可樂(小)",
+   "price": 162,
+   "originalPrice": 264,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -3014,10 +3014,10 @@
   {
    "code": "16466",
    "name": "特賣會雙饗",
-   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯百事可樂(小)=(市價)",
-   "price": 129,
-   "originalPrice": null,
-   "discount": null,
+   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯百事可樂(小)",
+   "price": 162,
+   "originalPrice": 264,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -3030,10 +3030,10 @@
   {
    "code": "16467",
    "name": "特賣會人氣",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 235,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -3206,10 +3206,10 @@
   {
    "code": "16480",
    "name": "人氣早餐店E",
-   "items": "2份紅藜燕麥脆雞粥+1份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "2份紅藜燕麥脆雞粥+1份薯餅+1杯冰無糖紅茶(小)",
    "price": 99,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 169,
+   "discount": 5.9,
    "mealPeriods": [
     "breakfast"
    ],
@@ -3239,9 +3239,9 @@
    "code": "16482",
    "name": "Shopback雙料導",
    "items": "【點心盒C:1顆原味蛋撻+雙色轉轉QQ球】+1杯可樂(小)",
-   "price": 55,
+   "price": 88,
    "originalPrice": 141,
-   "discount": 3.9,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -3302,7 +3302,7 @@
   {
    "code": "16486",
    "name": "特賣會七夕",
-   "items": "買1個青花椒香麻咔啦雞腿堡+1杯冰無糖綠茶(小)) 送1份香酥脆薯(小)(省元",
+   "items": "買1個青花椒香麻咔啦雞腿堡+1杯冰無糖綠茶(小) 送1份香酥脆薯(小)",
    "price": 138,
    "originalPrice": 138,
    "discount": null,
@@ -3334,10 +3334,10 @@
   {
    "code": "16489",
    "name": "特賣會尋堡",
-   "items": "買1盒原味蛋撻(6入)) 送1個原味脆雞堡+1杯百事可樂(小)(省元",
-   "price": 206,
+   "items": "買1盒原味蛋撻(6入) 送1個原味脆雞堡+1杯百事可樂(小)",
+   "price": 239,
    "originalPrice": 294,
-   "discount": 7.0,
+   "discount": 8.1,
    "mealPeriods": [
     "regular"
    ],
@@ -3479,9 +3479,9 @@
    "code": "16498",
    "name": "Sunny吃喝午茶",
    "items": "【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 42,
+   "price": 75,
    "originalPrice": 123,
-   "discount": 3.4,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -3494,7 +3494,7 @@
   {
    "code": "16499",
    "name": "Sunny吃喝首選",
-   "items": "買1盒原味蛋撻(6入)=) 送2塊咔啦脆雞+1瓶100%蘋果汁(省元",
+   "items": "買1盒原味蛋撻(6入)送2塊咔啦脆雞+1瓶100%蘋果汁",
    "price": 292,
    "originalPrice": 294,
    "discount": 9.9,
@@ -3542,7 +3542,7 @@
   {
    "code": "16502",
    "name": "Line購物夏殺導",
-   "items": "買原味蛋撻禮盒(6入)=() 送1份香酥脆薯(小)(市價)",
+   "items": "買原味蛋撻禮盒(6入)送1份香酥脆薯(小)",
    "price": 209,
    "originalPrice": 294,
    "discount": 7.1,
@@ -3590,7 +3590,7 @@
   {
    "code": "16505",
    "name": "遠傳送薯條",
-   "items": "買A餐:1個青花椒香麻咔啦雞腿堡+1杯無糖綠茶(小)) 送1份香酥脆薯(小)(省元",
+   "items": "買A餐:1個青花椒香麻咔啦雞腿堡+1杯無糖綠茶(小) 送1份香酥脆薯(小)",
    "price": 138,
    "originalPrice": 138,
    "discount": null,
@@ -3606,7 +3606,7 @@
   {
    "code": "16506",
    "name": "遠傳送套餐",
-   "items": "買1盒原味蛋撻(6入)=) 送2塊咔啦脆雞+1瓶100%蘋果汁(省元",
+   "items": "買1盒原味蛋撻(6入)送2塊咔啦脆雞+1瓶100%蘋果汁",
    "price": 292,
    "originalPrice": 294,
    "discount": 9.9,
@@ -3638,7 +3638,7 @@
   {
    "code": "16508",
    "name": "遠傳幸福1+1",
-   "items": "買1份雙色轉轉QQ球 送1份雙色轉轉QQ球(省元)",
+   "items": "買1份雙色轉轉QQ球 送1份雙色轉轉QQ球",
    "price": 59,
    "originalPrice": null,
    "discount": null,
@@ -3702,10 +3702,10 @@
   {
    "code": "16513",
    "name": "Goodlife美好",
-   "items": "\"買8塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯無糖紅茶(小)() 送1塊咔啦脆雞(省)\"",
-   "price": 136,
+   "items": "\"買8塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯無糖紅茶(小) 送1塊咔啦脆雞\"",
+   "price": 169,
    "originalPrice": 231,
-   "discount": 5.9,
+   "discount": 7.3,
    "mealPeriods": [
     "regular"
    ],
@@ -3719,9 +3719,9 @@
    "code": "16517",
    "name": "悠遊卡時光",
    "items": "1塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯冰無糖紅茶(小)",
-   "price": 91,
+   "price": 124,
    "originalPrice": 202,
-   "discount": 4.5,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -3735,9 +3735,9 @@
    "code": "16519",
    "name": "Sunny吃喝初發",
    "items": "1塊咔啦脆雞+ 8塊上校雞塊+ 1杯冰無糖紅茶(中)",
-   "price": 87,
+   "price": 125,
    "originalPrice": 207,
-   "discount": 4.2,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -3830,7 +3830,7 @@
   {
    "code": "16538",
    "name": "和泰產險秋月",
-   "items": "買1盒原味蛋撻禮盒() 送1個花生熔岩卡啦雞腿堡+1杯冰無糖紅茶(小){省}",
+   "items": "買1盒原味蛋撻禮盒 送1個花生熔岩卡啦雞腿堡+1杯冰無糖紅茶(小){}",
    "price": 279,
    "originalPrice": 294,
    "discount": 9.5,
@@ -3878,7 +3878,7 @@
   {
    "code": "16541",
    "name": "層意滿滿中秋",
-   "items": "買1盒原味蛋撻(6入)) 送開紅特餐:1個雙層咔啦雞腿堡+1杯無糖冰紅茶(小)(省元",
+   "items": "買1盒原味蛋撻(6入) 送開紅特餐:1個雙層咔啦雞腿堡+1杯無糖冰紅茶(小)",
    "price": 289,
    "originalPrice": 294,
    "discount": 9.8,
@@ -3926,7 +3926,7 @@
   {
    "code": "16544",
    "name": "第一金證券中秋",
-   "items": "買1盒原味蛋撻禮盒() 送2塊咔啦脆雞+1杯冰無糖紅茶(小){省}",
+   "items": "買1盒原味蛋撻禮盒 送2塊咔啦脆雞+1杯冰無糖紅茶(小){}",
    "price": 288,
    "originalPrice": 294,
    "discount": 9.8,
@@ -3974,7 +3974,7 @@
   {
    "code": "16547",
    "name": "yoxi中秋獻禮",
-   "items": "買1盒原味蛋撻禮盒() 送2塊咔啦脆雞+1杯冰無糖紅茶(小){省}",
+   "items": "買1盒原味蛋撻禮盒 送2塊咔啦脆雞+1杯冰無糖紅茶(小){}",
    "price": 288,
    "originalPrice": 294,
    "discount": 9.8,
@@ -4006,7 +4006,7 @@
   {
    "code": "16549",
    "name": "統一證券中秋",
-   "items": "買1盒原味蛋撻禮盒() 送8塊上校雞塊+1瓶蘋果汁{省",
+   "items": "買1盒原味蛋撻禮盒 送8塊上校雞塊+1瓶蘋果汁{",
    "price": 265,
    "originalPrice": 294,
    "discount": 9.0,
@@ -4071,9 +4071,9 @@
    "code": "16553",
    "name": "統振秋月圓",
    "items": "2塊咔啦脆雞+1份香酥脆薯(大)+1杯百事可樂(小)",
-   "price": 126,
+   "price": 159,
    "originalPrice": 244,
-   "discount": 5.2,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -4102,7 +4102,7 @@
   {
    "code": "16555",
    "name": "華南永昌中秋",
-   "items": "買1盒原味蛋撻禮盒(6入)() 送開紅特餐:1塊咔啦脆雞+1份香酥薯條(大)+1杯冰無糖紅茶(小) {省",
+   "items": "買1盒原味蛋撻禮盒(6入) 送開紅特餐:1塊咔啦脆雞+1份香酥薯條(大)+1杯冰無糖紅茶(小) {",
    "price": 288,
    "originalPrice": 294,
    "discount": 9.8,
@@ -4182,7 +4182,7 @@
   {
    "code": "16560",
    "name": "中華電信中秋",
-   "items": "買1盒原味蛋撻禮盒() 送(開紅特餐)1塊咔啦脆雞+1份香酥薯條(大)+1杯冰無糖紅茶(小){省",
+   "items": "買1盒原味蛋撻禮盒 送(開紅特餐)1塊咔啦脆雞+1份香酥薯條(大)+1杯冰無糖紅茶(小){",
    "price": 288,
    "originalPrice": 294,
    "discount": 9.8,
@@ -4214,10 +4214,10 @@
   {
    "code": "16562",
    "name": "街口支付雞蛋",
-   "items": "買2盒原味蛋撻禮盒(12入)=特價元(最高價值元) 送5塊炸雞(桶)(省)",
+   "items": "買2盒原味蛋撻禮盒(12入) 送5塊炸雞(桶)",
    "price": 578,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 588,
+   "discount": 9.8,
    "mealPeriods": [
     "regular"
    ],
@@ -4230,10 +4230,10 @@
   {
    "code": "16563",
    "name": "街口支付中秋",
-   "items": "1盒原味蛋撻禮盒(6入)+4塊上校雞塊=特價元(最高價值元)",
+   "items": "1盒原味蛋撻禮盒(6入)+4塊上校雞塊",
    "price": 209,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 343,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -4263,10 +4263,10 @@
   {
    "code": "16565",
    "name": "玉山APP中秋",
-   "items": "1盒原味蛋撻禮盒(6入)+8塊上校雞塊=特價元(最高價值元)",
+   "items": "1盒原味蛋撻禮盒(6入)+8塊上校雞塊",
    "price": 239,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 392,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -4407,10 +4407,10 @@
   {
    "code": "16575",
    "name": "最強99購物節",
-   "items": "5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)=特價元(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)",
    "price": 578,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 943,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -4567,7 +4567,7 @@
   {
    "code": "16585",
    "name": "秋月圓堡護G",
-   "items": "1個黃金魚子海陸Q蝦堡+1份香酥脆薯(小)+1杯冰無糖紅茶(小)=() *若門市無法提供1個黃金魚子海陸Q蝦堡將以1個雙層咔啦雞腿堡替代。",
+   "items": "1個黃金魚子海陸Q蝦堡+1份香酥脆薯(小)+1杯冰無糖紅茶(小)*若門市無法提供1個黃金魚子海陸Q蝦堡將以1個雙層咔啦雞腿堡替代。",
    "price": 179,
    "originalPrice": 237,
    "discount": 7.6,
@@ -4615,10 +4615,10 @@
   {
    "code": "16591",
    "name": "一日三餐就饗A",
-   "items": "1個原味脆雞堡(小)+1份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個原味脆雞堡(小)+1份薯餅+1杯冰無糖紅茶(小)",
    "price": 69,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 129,
+   "discount": 5.3,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -4632,10 +4632,10 @@
   {
    "code": "16592",
    "name": "一日三餐就饗B",
-   "items": "1個花生脆雞堡(小)+1份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個花生脆雞堡(小)+1份薯餅+1杯冰無糖紅茶(小)",
    "price": 75,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 138,
+   "discount": 5.4,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -4649,10 +4649,10 @@
   {
    "code": "16593",
    "name": "人氣早餐店A",
-   "items": "1個花生起司蛋堡+1份紅藜燕麥脆雞粥+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個花生起司蛋堡+1份紅藜燕麥脆雞粥+1杯冰無糖紅茶(小)",
    "price": 75,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 117,
+   "discount": 6.4,
    "mealPeriods": [
     "breakfast"
    ],
@@ -4665,10 +4665,10 @@
   {
    "code": "16594",
    "name": "人氣早餐店B",
-   "items": "1個吮指脆雞燒餅+1份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個吮指脆雞燒餅+1份薯餅+1杯冰無糖紅茶(小)",
    "price": 85,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 131,
+   "discount": 6.5,
    "mealPeriods": [
     "breakfast"
    ],
@@ -4681,10 +4681,10 @@
   {
    "code": "16595",
    "name": "人氣早餐店C",
-   "items": "1個總匯歐姆蛋燒餅+1份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個總匯歐姆蛋燒餅+1份薯餅+1杯冰無糖紅茶(小)",
    "price": 73,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 125,
+   "discount": 5.8,
    "mealPeriods": [
     "breakfast"
    ],
@@ -4697,10 +4697,10 @@
   {
    "code": "16596",
    "name": "人氣早餐店D",
-   "items": "1份紅藜燕麥脆雞粥+2份薯餅+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份紅藜燕麥脆雞粥+2份薯餅+1杯冰無糖綠茶(小)",
    "price": 78,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 161,
+   "discount": 4.8,
    "mealPeriods": [
     "breakfast"
    ],
@@ -4713,10 +4713,10 @@
   {
    "code": "16597",
    "name": "一日三餐就饗C",
-   "items": "2份薯餅+1杯冰無糖紅茶(小)(最高價值元)",
+   "items": "2份薯餅+1杯冰無糖紅茶(小)",
    "price": 42,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 113,
+   "discount": 3.7,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -4730,7 +4730,7 @@
   {
    "code": "16598",
    "name": "一日三餐就饗D",
-   "items": "買1杯經典熱奶茶(中) 送1杯經典熱奶茶(中)(省元)",
+   "items": "買1杯經典熱奶茶(中) 送1杯經典熱奶茶(中)",
    "price": 38,
    "originalPrice": null,
    "discount": null,
@@ -4747,7 +4747,7 @@
   {
    "code": "16599",
    "name": "一日三餐就饗E",
-   "items": "5選2):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)(省元",
+   "items": "5選2):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中",
    "price": 38,
    "originalPrice": null,
    "discount": null,
@@ -5068,7 +5068,7 @@
   {
    "code": "16623",
    "name": "玉山信用卡秋月",
-   "items": "買1盒原味蛋撻禮盒(6入)) 送1個咔啦雞腿堡+1.25L可樂乙瓶($省140",
+   "items": "買1盒原味蛋撻禮盒(6入) 送1個咔啦雞腿堡+1.25L可樂乙瓶($省140)",
    "price": 266,
    "originalPrice": 434,
    "discount": 6.1,
@@ -5100,10 +5100,10 @@
   {
    "code": "16628",
    "name": "九九購物節A",
-   "items": "外送服務費39元)外送/外帶 10塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+1.25L可樂乙瓶(最高價值元",
+   "items": "外送服務費39元)外送/外帶 10塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+1.25L可樂乙瓶",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1708,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -5117,10 +5117,10 @@
   {
    "code": "16629",
    "name": "九九購物節B",
-   "items": "外送服務費39元)外送/外帶 12塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+1.25L可樂乙瓶(最高價值元",
+   "items": "外送服務費39元)外送/外帶 12塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+1.25L可樂乙瓶",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1695,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -5134,10 +5134,10 @@
   {
    "code": "16630",
    "name": "九九購物節C",
-   "items": "外送服務費39元)外送/外帶 5塊青花椒咔啦脆雞(桶)+5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯無糖綠茶(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 5塊青花椒咔啦脆雞(桶)+5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯無糖綠茶(小",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1763,
+   "discount": 5.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5151,10 +5151,10 @@
   {
    "code": "16631",
    "name": "九九購物節D",
-   "items": "外送服務費39元)外送/外帶 5塊咔啦脆雞(桶)+8條爆脆無骨雞腿霸+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1.25L可樂乙瓶(最高價值元",
+   "items": "外送服務費39元)外送/外帶 5塊咔啦脆雞(桶)+8條爆脆無骨雞腿霸+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1.25L可樂乙瓶",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1767,
+   "discount": 5.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5168,10 +5168,10 @@
   {
    "code": "16632",
    "name": "秋月圓派對",
-   "items": "外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞(桶)+6塊咔啦脆雞(桶)+ 2盒原味蛋撻(12入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))(最高價值元",
+   "items": "外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞(桶)+6塊咔啦脆雞(桶)+ 2盒原味蛋撻(12入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大)",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1728,
+   "discount": 5.2,
    "mealPeriods": [
     "regular"
    ],
@@ -5585,10 +5585,10 @@
   {
    "code": "16658",
    "name": "避暑基地午茶",
-   "items": "【點心盒E:2顆原味蛋撻】 +【點心盒E:2顆原味蛋撻】 +1.25L可樂乙瓶=(市價)",
+   "items": "【點心盒E:2顆原味蛋撻】 +【點心盒E:2顆原味蛋撻】 +1.25L可樂乙瓶",
    "price": 148,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 241,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5601,10 +5601,10 @@
   {
    "code": "16659",
    "name": "國泰app霸氣",
-   "items": "16659-國泰app霸氣 【點心盒E:2顆原味蛋撻】+1.25L可樂乙瓶=(市價)",
+   "items": "16659-國泰app霸氣 【點心盒E:2顆原味蛋撻】+1.25L可樂乙瓶",
    "price": 89,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 143,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -5713,10 +5713,10 @@
   {
    "code": "16666",
    "name": "宇宙級優惠A",
-   "items": "4塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "4塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 253,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 415,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5777,10 +5777,10 @@
   {
    "code": "16670",
    "name": "宇宙級優惠E",
-   "items": "8塊上校雞塊+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "8塊上校雞塊+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 139,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 229,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5793,10 +5793,10 @@
   {
    "code": "16671",
    "name": "國泰證券秋月",
-   "items": "【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+4顆草苺起司冰淇淋大福(最高價值元)",
+   "items": "【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+4顆草苺起司冰淇淋大福",
    "price": 255,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 416,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -5874,9 +5874,9 @@
    "code": "16687",
    "name": "富邦產險尋堡",
    "items": "1個花生熔岩咔啦雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯百事可樂(小)",
-   "price": 146,
+   "price": 179,
    "originalPrice": 256,
-   "discount": 5.7,
+   "discount": 7.0,
    "mealPeriods": [
     "regular"
    ],
@@ -6264,9 +6264,9 @@
    "code": "16727",
    "name": "台新銀行冠軍",
    "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯百事可樂(小)",
-   "price": 123,
+   "price": 156,
    "originalPrice": 248,
-   "discount": 5.0,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -6280,9 +6280,9 @@
    "code": "16728",
    "name": "台新銀行美味",
    "items": "1塊青花椒香麻脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 127,
+   "price": 160,
    "originalPrice": 255,
-   "discount": 5.0,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -6296,9 +6296,9 @@
    "code": "16729",
    "name": "台新銀行滿意",
    "items": "1塊青花椒香麻脆雞+1個咔啦雞腿堡+1杯百事可樂(小)",
-   "price": 107,
+   "price": 140,
    "originalPrice": 206,
-   "discount": 5.2,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -6312,9 +6312,9 @@
    "code": "16730",
    "name": "台新銀行快樂",
    "items": "1塊青花椒香麻脆雞+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 66,
+   "price": 99,
    "originalPrice": 160,
-   "discount": 4.1,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -6328,9 +6328,9 @@
    "code": "16731",
    "name": "台新銀行開心",
    "items": "1個咔啦雞腿堡+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 76,
+   "price": 109,
    "originalPrice": 177,
-   "discount": 4.3,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -6359,7 +6359,7 @@
   {
    "code": "16733",
    "name": "Cmoney好運",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯冰無糖綠茶(中)=特價元",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯冰無糖綠茶(中)",
    "price": 158,
    "originalPrice": 253,
    "discount": 6.2,
@@ -6375,7 +6375,7 @@
   {
    "code": "16734",
    "name": "Cmoney奇蹟",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1杯無糖綠茶(小)=特價",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+1杯無糖綠茶(小)",
    "price": 158,
    "originalPrice": 235,
    "discount": 6.7,
@@ -6407,7 +6407,7 @@
   {
    "code": "16736",
    "name": "國泰app椒點",
-   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖紅茶(小)+1杯冰無糖綠茶(小)=特價",
+   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖紅茶(小)+1杯冰無糖綠茶(小)",
    "price": 299,
    "originalPrice": 421,
    "discount": 7.1,
@@ -6423,7 +6423,7 @@
   {
    "code": "16737",
    "name": "探索最佳時刻A",
-   "items": "1個咔啦雞腿堡+1個花生熔岩咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=特價元",
+   "items": "1個咔啦雞腿堡+1個花生熔岩咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 222,
    "originalPrice": 304,
    "discount": 7.3,
@@ -6439,7 +6439,7 @@
   {
    "code": "16738",
    "name": "探索最佳時刻B",
-   "items": "1個咔啦雞腿堡+1個青花椒咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=特價元(})",
+   "items": "1個咔啦雞腿堡+1個青花椒咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 196,
    "originalPrice": 282,
    "discount": 7.0,
@@ -6455,7 +6455,7 @@
   {
    "code": "16739",
    "name": "探索最佳時刻C",
-   "items": "1個咔啦雞腿堡+2塊咔啦脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)=特價元",
+   "items": "1個咔啦雞腿堡+2塊咔啦脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 207,
    "originalPrice": 319,
    "discount": 6.5,
@@ -6471,7 +6471,7 @@
   {
    "code": "16740",
    "name": "探索最佳時刻D",
-   "items": "1個咔啦雞腿堡+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=特價元",
+   "items": "1個咔啦雞腿堡+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 245,
    "originalPrice": 322,
    "discount": 7.6,
@@ -6487,7 +6487,7 @@
   {
    "code": "16741",
    "name": "探索最佳時刻E",
-   "items": "5塊青花椒咔啦脆雞(桶)+1個花生脆雞堡+1個原味脆雞堡+【點心盒E:2顆原味蛋撻】=特價元",
+   "items": "5塊青花椒咔啦脆雞(桶)+1個花生脆雞堡+1個原味脆雞堡+【點心盒E:2顆原味蛋撻】",
    "price": 433,
    "originalPrice": 609,
    "discount": 7.1,
@@ -6503,7 +6503,7 @@
   {
    "code": "16742",
    "name": "探索最佳時刻F",
-   "items": "5塊咔啦脆雞(桶)+1個花生脆雞堡+1個原味脆雞堡+2杯冰無糖綠茶(小)=特價元",
+   "items": "5塊咔啦脆雞(桶)+1個花生脆雞堡+1個原味脆雞堡+2杯冰無糖綠茶(小)",
    "price": 379,
    "originalPrice": 542,
    "discount": 7.0,
@@ -6519,10 +6519,10 @@
   {
    "code": "16743",
    "name": "星展銀行豐富",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯百事可樂(小)=特價元",
-   "price": 123,
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯百事可樂(小)",
+   "price": 156,
    "originalPrice": 248,
-   "discount": 5.0,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -6535,10 +6535,10 @@
   {
    "code": "16744",
    "name": "星展銀行幸福",
-   "items": "1塊青花椒香麻脆雞+1顆原味蛋撻+1杯百事可樂(小)=特價元",
-   "price": 66,
+   "items": "1塊青花椒香麻脆雞+1顆原味蛋撻+1杯百事可樂(小)",
+   "price": 99,
    "originalPrice": 160,
-   "discount": 4.1,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -6551,7 +6551,7 @@
   {
    "code": "16745",
    "name": "星展銀行雙堡",
-   "items": "1個咔啦雞腿堡+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=特價元",
+   "items": "1個咔啦雞腿堡+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 245,
    "originalPrice": 322,
    "discount": 7.6,
@@ -6664,9 +6664,9 @@
    "code": "16752",
    "name": "諮商心理師26C",
    "items": "【2塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯立頓檸檬風味紅茶(小)",
-   "price": 423,
+   "price": 489,
    "originalPrice": 776,
-   "discount": 5.5,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -6679,7 +6679,7 @@
   {
    "code": "16753",
    "name": "宏泰人壽絕讚",
-   "items": "1塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=特價元",
+   "items": "1塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 219,
    "originalPrice": 321,
    "discount": 6.8,
@@ -6744,9 +6744,9 @@
    "code": "16757",
    "name": "特賣會入秋",
    "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯可樂(小)",
-   "price": 123,
+   "price": 156,
    "originalPrice": 248,
-   "discount": 5.0,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -6759,10 +6759,10 @@
   {
    "code": "16758",
    "name": "萊爾富袋萊",
-   "items": "【2塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+1.25L可樂乙瓶(市價)",
+   "items": "【2塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+1.25L可樂乙瓶",
    "price": 388,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 611,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -6919,10 +6919,10 @@
   {
    "code": "16768",
    "name": "統一福袋聚堡",
-   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯百事可樂(小)=(市價)",
-   "price": 302,
-   "originalPrice": null,
-   "discount": null,
+   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯百事可樂(小)",
+   "price": 368,
+   "originalPrice": 590,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -6935,10 +6935,10 @@
   {
    "code": "16769",
    "name": "統一福袋開運",
-   "items": "6塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯經典冰奶茶=(市價)",
+   "items": "6塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯經典冰奶茶",
    "price": 638,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1042,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -7177,10 +7177,10 @@
   {
    "code": "16784",
    "name": "商業早中晚餐A",
-   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元",
+   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中",
    "price": 109,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 152,
+   "discount": 7.2,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -7194,10 +7194,10 @@
   {
    "code": "16785",
    "name": "商業早中晚餐B",
-   "items": "全天候供應)2個花生脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元",
+   "items": "全天候供應)2個花生脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中",
    "price": 120,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 170,
+   "discount": 7.1,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -7211,10 +7211,10 @@
   {
    "code": "16786",
    "name": "冬日限定暖心A",
-   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元)",
+   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)",
    "price": 98,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 155,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -7227,10 +7227,10 @@
   {
    "code": "16787",
    "name": "冬日限定暖心B",
-   "items": "買8塊上校雞塊(最高價值元) 送飲品5選1:1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最多省)",
+   "items": "買8塊上校雞塊 送飲品5選1:1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最多)",
    "price": 85,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 98,
+   "discount": 8.7,
    "mealPeriods": [
     "regular"
    ],
@@ -7243,10 +7243,10 @@
   {
    "code": "16788",
    "name": "冬日限定暖心C",
-   "items": "5塊咔啦脆雞(桶)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)",
    "price": 308,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 435,
+   "discount": 7.1,
    "mealPeriods": [
     "regular"
    ],
@@ -7259,10 +7259,10 @@
   {
    "code": "16789",
    "name": "冬日限定暖心D",
-   "items": "超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元)",
+   "items": "超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)",
    "price": 216,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 323,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -7275,10 +7275,10 @@
   {
    "code": "16790",
    "name": "冬日限定暖心E",
-   "items": "1個咔啦雞腿堡+1份香酥脆薯(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最高價值元)",
+   "items": "1個咔啦雞腿堡+1份香酥脆薯(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)",
    "price": 126,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 176,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -7291,10 +7291,10 @@
   {
    "code": "16791",
    "name": "foodpanda椒心",
-   "items": "5塊青花椒香麻脆雞(桶)+2杯無糖綠茶(小)(最高價值元)",
+   "items": "5塊青花椒香麻脆雞(桶)+2杯無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 456,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -7307,10 +7307,10 @@
   {
    "code": "16792",
    "name": "foodpanda飯澱",
-   "items": "1份蒜香白醬脆雞飯+4塊上校雞塊+1杯無糖紅茶(小)(最高價值元)",
+   "items": "1份蒜香白醬脆雞飯+4塊上校雞塊+1杯無糖紅茶(小)",
    "price": 155,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 181,
+   "discount": 8.6,
    "mealPeriods": [
     "regular"
    ],
@@ -7323,10 +7323,10 @@
   {
    "code": "16793",
    "name": "foodpanda99",
-   "items": "1個青花椒咔啦雞腿堡+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個青花椒咔啦雞腿堡+1杯冰無糖綠茶(小)",
    "price": 99,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 138,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -7371,10 +7371,10 @@
   {
    "code": "16796",
    "name": "中華電信雙堡",
-   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)(最高價值元",
+   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中",
    "price": 105,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 150,
+   "discount": 7.0,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -7404,10 +7404,10 @@
   {
    "code": "16798",
    "name": "街口支付澱堂",
-   "items": "1份香草紙包雞+1份青花椒醬脆雞飯+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份香草紙包雞+1份青花椒醬脆雞飯+1杯冰無糖綠茶(小)",
    "price": 225,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 263,
+   "discount": 8.6,
    "mealPeriods": [
     "regular"
    ],
@@ -7487,7 +7487,7 @@
   {
    "code": "16803",
    "name": "新竹大小事堡",
-   "items": "1個咔啦雞腿堡+1個青花椒咔啦雞腿堡+10顆雙色轉轉QQ球+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)=特價元{}",
+   "items": "1個咔啦雞腿堡+1個青花椒咔啦雞腿堡+10顆雙色轉轉QQ球+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小){}",
    "price": 290,
    "originalPrice": 464,
    "discount": 6.2,
@@ -7552,10 +7552,10 @@
   {
    "code": "16810",
    "name": "LINE發票管家獨",
-   "items": "2塊咔啦脆雞+1杯無糖綠茶(小)(最高價值元)",
+   "items": "2塊咔啦脆雞+1杯無糖綠茶(小)",
    "price": 109,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 175,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -7584,10 +7584,10 @@
   {
    "code": "16812",
    "name": "LINE發票管家冬",
-   "items": "1個咔啦雞腿堡+ 1份香酥脆薯(大)+1杯無糖綠茶(小)(最高價值元)",
+   "items": "1個咔啦雞腿堡+ 1份香酥脆薯(大)+1杯無糖綠茶(小)",
    "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 218,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -7632,10 +7632,10 @@
   {
    "code": "16815",
    "name": "Line購物暖心導",
-   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)(最高價值元)",
+   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)",
    "price": 97,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 158,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -7712,10 +7712,10 @@
   {
    "code": "16820",
    "name": "台中購物節26A",
-   "items": "1個花生熔岩咔啦雞腿堡+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個花生熔岩咔啦雞腿堡+1杯冰無糖綠茶(小)",
    "price": 128,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 160,
+   "discount": 8.0,
    "mealPeriods": [
     "regular"
    ],
@@ -7728,10 +7728,10 @@
   {
    "code": "16821",
    "name": "台中購物節26B",
-   "items": "2塊咔啦脆雞+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1杯冰無糖綠茶(小)",
    "price": 109,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 175,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -7776,10 +7776,10 @@
   {
    "code": "16826",
    "name": "最美好的時光",
-   "items": "2塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 288,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 433,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -7792,10 +7792,10 @@
   {
    "code": "16827",
    "name": "秋冬雙饗",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1份香酥脆薯(小)+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 240,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -7824,10 +7824,10 @@
   {
    "code": "16829",
    "name": "奶茶禮盒組",
-   "items": "1盒原味蛋撻禮盒(6入)+(5選2):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(市價)",
+   "items": "1盒原味蛋撻禮盒(6入)+(5選2):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 227,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 370,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -7840,10 +7840,10 @@
   {
    "code": "16830",
    "name": "濃湯禮盒組",
-   "items": "1盒原味蛋撻禮盒(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)=(市價)",
+   "items": "1盒原味蛋撻禮盒(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)",
    "price": 229,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 374,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -7936,10 +7936,10 @@
   {
    "code": "16836",
    "name": "海陸雙饗特餐",
-   "items": "4塊咔啦脆雞+1份超蝦點心拼盤{黃金超蝦塊x1+魚圈圈x1+雙色轉轉QQ球x1+薯條(大)x1}+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+1份超蝦點心拼盤{黃金超蝦塊x1+魚圈圈x1+雙色轉轉QQ球x1+薯條(大)x1}+2杯冰無糖綠茶(小)",
    "price": 388,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 596,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -7952,10 +7952,10 @@
   {
    "code": "16837",
    "name": "秋冬快樂歡聚",
-   "items": "4塊咔啦脆雞+20塊上校雞塊分享盒+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+20塊上校雞塊分享盒+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 399,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 625,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -7968,10 +7968,10 @@
   {
    "code": "16838",
    "name": "銅板美食系列",
-   "items": "1塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "1塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 89,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 153,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -7984,10 +7984,10 @@
   {
    "code": "16839",
    "name": "炸雞雞塊套餐",
-   "items": "2塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "2塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 139,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 224,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8000,10 +8000,10 @@
   {
    "code": "16840",
    "name": "雙雞饗宴8件組",
-   "items": "2塊咔啦脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 168,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 273,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8016,10 +8016,10 @@
   {
    "code": "16841",
    "name": "青花蛋特餐",
-   "items": "2塊青花椒香麻脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊青花椒香麻脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 146,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 238,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8032,10 +8032,10 @@
   {
    "code": "16842",
    "name": "炸雞經典餐",
-   "items": "2塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 163,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 265,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8048,10 +8048,10 @@
   {
    "code": "16843",
    "name": "花生好事多",
-   "items": "1個花生熔岩咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個花生熔岩咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 169,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 250,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -8064,10 +8064,10 @@
   {
    "code": "16844",
    "name": "秋冬雙層",
-   "items": "1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 167,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 227,
+   "discount": 7.4,
    "mealPeriods": [
     "regular"
    ],
@@ -8081,9 +8081,9 @@
    "code": "16845",
    "name": "四件好時光",
    "items": "1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 102,
+   "price": 135,
    "originalPrice": 218,
-   "discount": 4.7,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8128,10 +8128,10 @@
   {
    "code": "16848",
    "name": "宵夜大集合26A",
-   "items": "1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯冰無糖綠茶(小)",
    "price": 179,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 309,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -8144,10 +8144,10 @@
   {
    "code": "16849",
    "name": "宵夜大集合26B",
-   "items": "上校雞塊分享盒(20塊)+1份香酥脆薯(大)+2杯冰無糖綠茶(小) (最高價值元)",
+   "items": "上校雞塊分享盒(20塊)+1份香酥脆薯(大)+2杯冰無糖綠茶(小)",
    "price": 239,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 342,
+   "discount": 7.0,
    "mealPeriods": [
     "regular"
    ],
@@ -8160,10 +8160,10 @@
   {
    "code": "16850",
    "name": "宵夜大熱門26A",
-   "items": "1塊咔啦脆雞+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1塊咔啦脆雞+1杯冰無糖綠茶(小)",
    "price": 59,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 104,
+   "discount": 5.7,
    "mealPeriods": [
     "regular"
    ],
@@ -8176,10 +8176,10 @@
   {
    "code": "16851",
    "name": "宵夜大熱門26B",
-   "items": "1塊咔啦脆雞+1塊薯餅+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1塊咔啦脆雞+1塊薯餅+1杯冰無糖綠茶(小)",
    "price": 79,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 144,
+   "discount": 5.5,
    "mealPeriods": [
     "regular"
    ],
@@ -8192,10 +8192,10 @@
   {
    "code": "16852",
    "name": "雙食節26A",
-   "items": "8塊上校雞塊+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "8塊上校雞塊+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 219,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 357,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8208,10 +8208,10 @@
   {
    "code": "16853",
    "name": "雙食節26B",
-   "items": "2個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+4塊上校雞塊+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+4塊上校雞塊+2杯冰無糖綠茶(小)",
    "price": 245,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 395,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8224,10 +8224,10 @@
   {
    "code": "16854",
    "name": "雙食節26C",
-   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 223,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 364,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8240,10 +8240,10 @@
   {
    "code": "16855",
    "name": "雙食節26D",
-   "items": "2塊咔啦脆雞+1個青花椒咔啦雞腿堡+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個青花椒咔啦雞腿堡+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
    "price": 280,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 452,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8256,10 +8256,10 @@
   {
    "code": "16856",
    "name": "雙食節26E",
-   "items": "2塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(小)+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(小)+2杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 474,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8272,10 +8272,10 @@
   {
    "code": "16857",
    "name": "雙食節26F",
-   "items": "2塊咔啦脆雞+2塊青花椒香麻脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(中)=(最高價值)",
+   "items": "2塊咔啦脆雞+2塊青花椒香麻脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(中)",
    "price": 289,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 472,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8288,10 +8288,10 @@
   {
    "code": "16858",
    "name": "QQ雞套餐",
-   "items": "2塊咔啦脆雞+10顆雙色轉轉QQ球=(最高價值)",
+   "items": "2塊咔啦脆雞+10顆雙色轉轉QQ球",
    "price": 130,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 201,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -8304,10 +8304,10 @@
   {
    "code": "16859",
    "name": "雞塊分享餐",
-   "items": "上校雞塊分享盒(20塊)+1杯冰無糖綠茶(小) (最高價值元)",
+   "items": "上校雞塊分享盒(20塊)+1杯冰無糖綠茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 278,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -8320,10 +8320,10 @@
   {
    "code": "16860",
    "name": "遠傳雙11繽紛",
-   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+【點心盒C:10顆雙色轉轉QQ球+1顆原味蛋撻】+1.25L可樂乙瓶=(市價)",
+   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+【點心盒C:10顆雙色轉轉QQ球+1顆原味蛋撻】+1.25L可樂乙瓶",
    "price": 388,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 606,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -8336,10 +8336,10 @@
   {
    "code": "16861",
    "name": "遠傳雙11驚喜",
-   "items": "2塊咔啦脆雞+1杯無糖綠茶(中)=(市價)",
+   "items": "2塊咔啦脆雞+1杯無糖綠茶(中)",
    "price": 111,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 180,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8352,10 +8352,10 @@
   {
    "code": "16863",
    "name": "國泰app聖誕",
-   "items": "\"(外送服務費39元)外送/外帶 18塊咔啦脆雞(桶)+18顆原味蛋撻(3盒)=特價1088(市價) \"",
+   "items": "\"(外送服務費39元)外送/外帶 18塊咔啦脆雞(桶)+18顆原味蛋撻(3盒)\"",
    "price": 1088,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 2160,
+   "discount": 5.0,
    "mealPeriods": [
     "regular"
    ],
@@ -8370,9 +8370,9 @@
    "code": "16864",
    "name": "國泰APP88",
    "items": "1個咔啦雞腿堡+1杯百事可樂(小)",
-   "price": 55,
+   "price": 88,
    "originalPrice": 128,
-   "discount": 4.3,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -8385,10 +8385,10 @@
   {
    "code": "16865",
    "name": "國泰APP青花椒",
-   "items": "1個青花椒咔啦雞腿堡+1塊青花椒咔啦脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個青花椒咔啦雞腿堡+1塊青花椒咔啦脆雞+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 177,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 265,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -8402,9 +8402,9 @@
    "code": "16866",
    "name": "M11好時機",
    "items": "1個咔啦雞腿堡+1杯百事可樂(小)",
-   "price": 55,
+   "price": 88,
    "originalPrice": 128,
-   "discount": 4.3,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -8417,10 +8417,10 @@
   {
    "code": "16867",
    "name": "M11派對神器",
-   "items": "外送服務費39元)外送/外帶12塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+1.25L可樂乙瓶(最高價值元",
+   "items": "外送服務費39元)外送/外帶12塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+1.25L可樂乙瓶",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1696,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8450,10 +8450,10 @@
   {
    "code": "16869",
    "name": "M11爆買嚴選",
-   "items": "外送服務費39元)外送/外帶5塊咔啦脆雞(桶)+8條爆脆無骨雞腿霸+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1.25L可樂乙瓶(最高價值元",
+   "items": "外送服務費39元)外送/外帶5塊咔啦脆雞(桶)+8條爆脆無骨雞腿霸+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1.25L可樂乙瓶",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1766,
+   "discount": 5.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8467,10 +8467,10 @@
   {
    "code": "16870",
    "name": "Yahoo購物半半",
-   "items": "外送服務費39元)外送/外帶5塊青花椒香麻脆雞(桶)+5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯冰無糖綠茶(小)=(最高價值",
+   "items": "外送服務費39元)外送/外帶5塊青花椒香麻脆雞(桶)+5塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯冰無糖綠茶(小",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1760,
+   "discount": 5.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8484,10 +8484,10 @@
   {
    "code": "16871",
    "name": "Yahoo購物激推",
-   "items": "2塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+4塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 224,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -8500,10 +8500,10 @@
   {
    "code": "16872",
    "name": "Yahoo購物堡胃",
-   "items": "1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 165,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 227,
+   "discount": 7.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8516,10 +8516,10 @@
   {
    "code": "16873",
    "name": "特力屋羊運大開",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)",
    "price": 350,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8532,10 +8532,10 @@
   {
    "code": "16874",
    "name": "全聯聖誕",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 350,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8548,10 +8548,10 @@
   {
    "code": "16876",
    "name": "全聯福袋雙堡",
-   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)",
    "price": 555,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 916,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8564,10 +8564,10 @@
   {
    "code": "16877",
    "name": "中信雙料冠軍",
-   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 245,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 401,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8580,10 +8580,10 @@
   {
    "code": "16878",
    "name": "中信必勝食雞",
-   "items": "1塊青花椒咔啦脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(市價)",
+   "items": "1塊青花椒咔啦脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 118,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 180,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -8596,10 +8596,10 @@
   {
    "code": "16879",
    "name": "愛買開運刮刮卡",
-   "items": "4塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒E:2顆原味蛋撻】+2杯冰無糖紅茶(中)=(市價)",
+   "items": "4塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒E:2顆原味蛋撻】+2杯冰無糖紅茶(中)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 643,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8612,10 +8612,10 @@
   {
    "code": "16880",
    "name": "秋冬午茶首選",
-   "items": "1塊青花椒咔啦脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(市價)",
+   "items": "1塊青花椒咔啦脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 118,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 180,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -8628,10 +8628,10 @@
   {
    "code": "16881",
    "name": "中華電信冠軍",
-   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 245,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 401,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8644,10 +8644,10 @@
   {
    "code": "16882",
    "name": "中華電信必勝",
-   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(市價)",
+   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 118,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8660,10 +8660,10 @@
   {
    "code": "16883",
    "name": "PK門市雙堡",
-   "items": "2個咔啦雞腿堡+1杯冰無糖綠茶(中)=(市價)",
+   "items": "2個咔啦雞腿堡+1杯冰無糖綠茶(中)",
    "price": 168,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 228,
+   "discount": 7.4,
    "mealPeriods": [
     "regular"
    ],
@@ -8676,10 +8676,10 @@
   {
    "code": "16884",
    "name": "PK互導聚堡",
-   "items": "4塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(中)=(市價)",
+   "items": "4塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(中)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 643,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8740,10 +8740,10 @@
   {
    "code": "16888",
    "name": "霸氣享樂餐",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1份香酥脆薯(中)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1份香酥脆薯(中)+1杯冰無糖綠茶(小)",
    "price": 193,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 302,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -8756,10 +8756,10 @@
   {
    "code": "16889",
    "name": "元氣超值組",
-   "items": "1塊咔啦脆雞+1個青花椒咔啦雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1塊咔啦脆雞+1個青花椒咔啦雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 194,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 307,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8772,10 +8772,10 @@
   {
    "code": "16890",
    "name": "能量享樂餐",
-   "items": "1個爆脆無骨雞腿霸+1塊咔啦脆雞+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "1個爆脆無骨雞腿霸+1塊咔啦脆雞+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 141,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 231,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8788,10 +8788,10 @@
   {
    "code": "16891",
    "name": "秋冬能量",
-   "items": "16891-秋冬能量 1塊咔啦脆雞+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)={最高價值}",
+   "items": "16891-秋冬能量 1塊咔啦脆雞+1個雙層咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小){}",
    "price": 199,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 280,
+   "discount": 7.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8804,10 +8804,10 @@
   {
    "code": "16892",
    "name": "伴伴好時光",
-   "items": "2塊咔啦脆雞+2塊青花椒香麻脆雞+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)={最高價值}",
+   "items": "2塊咔啦脆雞+2塊青花椒香麻脆雞+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小){}",
    "price": 283,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 462,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8820,10 +8820,10 @@
   {
    "code": "16893",
    "name": "青花享樂",
-   "items": "2塊青花椒香麻脆雞+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)={最高價值}",
+   "items": "2塊青花椒香麻脆雞+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】+1杯冰無糖綠茶(小){}",
    "price": 175,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 279,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -8836,10 +8836,10 @@
   {
    "code": "16894",
    "name": "青花五件組",
-   "items": "2塊青花椒香麻脆雞+1個爆脆無骨雞腿霸+1顆原味蛋撻+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "2塊青花椒香麻脆雞+1個爆脆無骨雞腿霸+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 309,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8852,10 +8852,10 @@
   {
    "code": "16895",
    "name": "元氣桶特餐",
-   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 423,
+   "discount": 7.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8868,10 +8868,10 @@
   {
    "code": "16896",
    "name": "超值幸福點",
-   "items": "6塊咔啦脆雞(桶)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "6塊咔啦脆雞(桶)+1杯冰無糖綠茶(小)",
    "price": 313,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 459,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -8884,10 +8884,10 @@
   {
    "code": "16897",
    "name": "必點好時光",
-   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "5塊青花椒香麻脆雞(桶)+1杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 423,
+   "discount": 7.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8900,10 +8900,10 @@
   {
    "code": "16898",
    "name": "六塊歡聚點",
-   "items": "6塊咔啦脆雞(桶)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "6塊咔啦脆雞(桶)+1杯冰無糖綠茶(小)",
    "price": 313,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 459,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -8916,10 +8916,10 @@
   {
    "code": "16899",
    "name": "歲末歡聚七件",
-   "items": "5塊咔啦脆雞(桶)+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】=(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】",
    "price": 306,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 445,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -8932,10 +8932,10 @@
   {
    "code": "16900",
    "name": "周末八件組",
-   "items": "6塊青花椒香麻脆雞(桶)+【點心盒E:2顆原味蛋撻】=(最高價值元)",
+   "items": "6塊青花椒香麻脆雞(桶)+【點心盒E:2顆原味蛋撻】",
    "price": 392,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 566,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -8948,10 +8948,10 @@
   {
    "code": "16901",
    "name": "一起午晚餐",
-   "items": "1個咔啦雞腿堡+1個青花椒雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+1個青花椒雞腿堡+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 233,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 364,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -8964,10 +8964,10 @@
   {
    "code": "16902",
    "name": "今日特餐",
-   "items": "2塊咔啦脆雞+1個青花椒雞腿堡+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "2塊咔啦脆雞+1個青花椒雞腿堡+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
    "price": 250,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 403,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -8980,10 +8980,10 @@
   {
    "code": "16903",
    "name": "好物推薦",
-   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】=(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】",
    "price": 374,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 610,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -8996,10 +8996,10 @@
   {
    "code": "16904",
    "name": "濃湯暖心組",
-   "items": "【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 75,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 140,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -9012,10 +9012,10 @@
   {
    "code": "16905",
    "name": "333特餐",
-   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】=(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】",
    "price": 333,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 512,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9028,10 +9028,10 @@
   {
    "code": "16906",
    "name": "派對時光333",
-   "items": "5塊咔啦脆雞(桶)+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "5塊咔啦脆雞(桶)+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
    "price": 333,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 527,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9044,10 +9044,10 @@
   {
    "code": "16907",
    "name": "卡拉情堡讚A",
-   "items": "1個咔啦雞腿堡+4塊上校雞塊+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+4塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 119,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 177,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -9060,10 +9060,10 @@
   {
    "code": "16908",
    "name": "卡拉情堡讚B",
-   "items": "1個咔啦雞腿堡+1份香酥脆薯(大)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+1份香酥脆薯(大)+1杯冰無糖綠茶(小)",
    "price": 137,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 197,
+   "discount": 7.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9076,10 +9076,10 @@
   {
    "code": "16909",
    "name": "卡拉情堡讚C",
-   "items": "1個咔啦雞腿堡+1塊青花椒香麻脆雞+1份薯餅+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+1塊青花椒香麻脆雞+1份薯餅+1杯冰無糖綠茶(小)",
    "price": 168,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 246,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -9092,10 +9092,10 @@
   {
    "code": "16910",
    "name": "卡拉情堡讚D",
-   "items": "1個咔啦雞腿堡+1份雙色轉轉QQ球+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+1份雙色轉轉QQ球+1杯冰無糖綠茶(小)",
    "price": 116,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9108,10 +9108,10 @@
   {
    "code": "16911",
    "name": "卡拉情堡讚E",
-   "items": "1個咔啦雞腿堡+黃金超蝦塊3塊+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+黃金超蝦塊3塊+1杯冰無糖綠茶(小)",
    "price": 137,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 7.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9124,10 +9124,10 @@
   {
    "code": "16912",
    "name": "卡拉情堡讚F",
-   "items": "1個咔啦雞腿堡+1份鱈魚圈圈+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1個咔啦雞腿堡+1份鱈魚圈圈+1杯冰無糖綠茶(小)",
    "price": 123,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -9140,10 +9140,10 @@
   {
    "code": "16913",
    "name": "卡拉情堡讚G",
-   "items": "16913-卡拉情堡讚G 1個咔啦雞腿堡+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "16913-卡拉情堡讚G 1個咔啦雞腿堡+1杯冰無糖綠茶(小)",
    "price": 88,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 128,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -9156,10 +9156,10 @@
   {
    "code": "16914",
    "name": "歲末驚喜點A",
-   "items": "2塊咔啦脆雞+8塊上校雞塊+1份薯餅+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "2塊咔啦脆雞+8塊上校雞塊+1份薯餅+1杯冰無糖綠茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 313,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9172,10 +9172,10 @@
   {
    "code": "16915",
    "name": "歲末驚喜點B",
-   "items": "1塊青花椒香麻脆雞+8塊上校雞塊+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1塊青花椒香麻脆雞+8塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 125,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 209,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9188,10 +9188,10 @@
   {
    "code": "16916",
    "name": "歲末驚喜點C",
-   "items": "1份香酥脆薯(大)+8塊上校雞塊+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1份香酥脆薯(大)+8塊上校雞塊+1杯冰無糖綠茶(小)",
    "price": 116,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 200,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -9204,10 +9204,10 @@
   {
    "code": "16917",
    "name": "歲末驚喜點D",
-   "items": "8塊上校雞塊+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "8塊上校雞塊+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 115,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -9220,10 +9220,10 @@
   {
    "code": "16918",
    "name": "歲末驚喜點E",
-   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 97,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 158,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -9236,10 +9236,10 @@
   {
    "code": "16919",
    "name": "歲末驚喜點F",
-   "items": "8塊上校雞塊+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "8塊上校雞塊+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 83,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 138,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9252,10 +9252,10 @@
   {
    "code": "16920",
    "name": "歲末驚喜點G",
-   "items": "1份香酥脆薯(大)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)=(最高價值元)",
+   "items": "1份香酥脆薯(大)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 74,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 109,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -9268,10 +9268,10 @@
   {
    "code": "16921",
    "name": "CMoney聖誕金喜",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 358,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -9300,10 +9300,10 @@
   {
    "code": "16923",
    "name": "好康讚情室A",
-   "items": "2塊咔啦脆雞+1個青花椒咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+1份薯餅+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "2塊咔啦脆雞+1個青花椒咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+1份薯餅+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)",
    "price": 288,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 458,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9316,10 +9316,10 @@
   {
    "code": "16924",
    "name": "好康讚情室B",
-   "items": "1塊青花椒香麻脆雞+1個花生熔岩咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "1塊青花椒香麻脆雞+1個花生熔岩咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)",
    "price": 290,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 474,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -9332,10 +9332,10 @@
   {
    "code": "16925",
    "name": "好康讚情室C",
-   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯經典冰奶茶=(市價)",
+   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯經典冰奶茶",
    "price": 175,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 285,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -9348,10 +9348,10 @@
   {
    "code": "16926",
    "name": "好康讚情室D",
-   "items": "2塊咔啦脆雞+8塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+8塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+1杯玉米濃湯(小)+1杯冰無糖綠茶(小)",
    "price": 249,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 413,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9364,10 +9364,10 @@
   {
    "code": "16927",
    "name": "優惠哇哇哇A",
-   "items": "1塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯玉米濃湯(小)=(市價)",
+   "items": "1塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1杯玉米濃湯(小)",
    "price": 114,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 209,
+   "discount": 5.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9380,10 +9380,10 @@
   {
    "code": "16928",
    "name": "優惠哇哇哇B",
-   "items": "1顆原味蛋撻+1份香酥脆薯(大)+1杯玉米濃湯(小)=(最高價值元)",
+   "items": "1顆原味蛋撻+1份香酥脆薯(大)+1杯玉米濃湯(小)",
    "price": 96,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 158,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -9396,10 +9396,10 @@
   {
    "code": "16929",
    "name": "優惠哇哇哇C",
-   "items": "1顆原味蛋撻+8塊上校雞塊+1杯玉米濃湯(小)=(市價)",
+   "items": "1顆原味蛋撻+8塊上校雞塊+1杯玉米濃湯(小)",
    "price": 113,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9412,10 +9412,10 @@
   {
    "code": "16930",
    "name": "優惠哇哇哇D",
-   "items": "4塊咔啦脆雞+4塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)=(最高價值元)",
+   "items": "4塊咔啦脆雞+4塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 499,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -9428,10 +9428,10 @@
   {
    "code": "16931",
    "name": "暖心冬日常A",
-   "items": "16塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】 +2杯冰無糖紅茶(小)=(市價)",
+   "items": "16塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】 +2杯冰無糖紅茶(小)",
    "price": 198,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 362,
+   "discount": 5.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9444,10 +9444,10 @@
   {
    "code": "16932",
    "name": "暖心冬日常B",
-   "items": "4塊上校雞塊+1杯玉米濃湯(小)=(市價)",
+   "items": "4塊上校雞塊+1杯玉米濃湯(小)",
    "price": 55,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 89,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9460,10 +9460,10 @@
   {
    "code": "16933",
    "name": "暖心冬日常C",
-   "items": "2份薯餅+1杯玉米濃湯(小)=(市價) *全天候供應",
+   "items": "2份薯餅+1杯玉米濃湯(小)*全天候供應",
    "price": 69,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 120,
+   "discount": 5.8,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -9477,10 +9477,10 @@
   {
    "code": "16934",
    "name": "暖心冬日常D",
-   "items": "1塊咔啦脆雞+1杯經典冰奶茶=(市價)",
+   "items": "1塊咔啦脆雞+1杯經典冰奶茶",
    "price": 69,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 109,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9509,10 +9509,10 @@
   {
    "code": "16936",
    "name": "雙饗茶湯匯A",
-   "items": "4塊咔啦脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "4塊咔啦脆雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)",
    "price": 285,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 455,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9525,10 +9525,10 @@
   {
    "code": "16937",
    "name": "雙饗茶湯匯B",
-   "items": "1塊青花椒香麻脆雞+1個青花椒咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "1塊青花椒香麻脆雞+1個青花椒咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)",
    "price": 198,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 305,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9541,10 +9541,10 @@
   {
    "code": "16938",
    "name": "雙饗茶湯匯C",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)",
    "price": 185,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 288,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -9557,10 +9557,10 @@
   {
    "code": "16939",
    "name": "雙饗茶湯匯D",
-   "items": "5塊咔啦脆雞(桶)+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+1杯冰無糖紅茶(小)+1杯玉米濃湯(小)",
    "price": 288,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 428,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -9573,10 +9573,10 @@
   {
    "code": "16940",
    "name": "保誠人壽幸福",
-   "items": "1塊咔啦脆雞+4塊上校雞塊+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+4塊上校雞塊+1杯冰無糖紅茶(小)",
    "price": 89,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 153,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -9589,10 +9589,10 @@
   {
    "code": "16941",
    "name": "保誠人壽雙饗",
-   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小)",
    "price": 242,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 393,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9653,10 +9653,10 @@
   {
    "code": "16945",
    "name": "絕讚勝選必勝",
-   "items": "5塊咔啦脆雞(桶)+2份香酥脆薯(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+2份香酥脆薯(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 437,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -9669,10 +9669,10 @@
   {
    "code": "16946",
    "name": "我們的炸雞",
-   "items": "5塊青花椒香麻脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "5塊青花椒香麻脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)+1杯玉米濃湯(小)",
    "price": 489,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 759,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -9685,10 +9685,10 @@
   {
    "code": "16947",
    "name": "選讚幸福首選",
-   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+1份薯餅+4塊上校雞塊+2杯冰無糖紅茶(小)=(市價)",
+   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+1份薯餅+4塊上校雞塊+2杯冰無糖紅茶(小)",
    "price": 233,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 355,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -9701,10 +9701,10 @@
   {
    "code": "16948",
    "name": "國泰APP日常",
-   "items": "1塊咔啦脆雞+8塊上校雞塊+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+8塊上校雞塊+1杯冰無糖紅茶(小)",
    "price": 115,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 202,
+   "discount": 5.7,
    "mealPeriods": [
     "regular"
    ],
@@ -9733,10 +9733,10 @@
   {
    "code": "16950",
    "name": "匯豐信用卡好康",
-   "items": "5塊咔啦脆雞(桶)+【點心盒D:4塊上校雞塊+1顆原味蛋撻】=(市價)",
+   "items": "5塊咔啦脆雞(桶)+【點心盒D:4塊上校雞塊+1顆原味蛋撻】",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 453,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -9749,10 +9749,10 @@
   {
    "code": "16951",
    "name": "台灣人壽狂歡",
-   "items": "4塊咔啦脆雞+2份香草紙包雞+1盒原味蛋撻(6入)+2杯冰無糖紅茶(小) =(市價)",
+   "items": "4塊咔啦脆雞+2份香草紙包雞+1盒原味蛋撻(6入)+2杯冰無糖紅茶(小)",
    "price": 558,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 905,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9765,10 +9765,10 @@
   {
    "code": "16952",
    "name": "台哥大派對",
-   "items": "5塊咔啦脆雞(桶)+1份香草紙包雞+1份香酥脆薯(大)+1盒原味蛋撻(6入)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+1份香草紙包雞+1份香酥脆薯(大)+1盒原味蛋撻(6入)+2杯冰無糖紅茶(小)",
    "price": 568,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 915,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9781,10 +9781,10 @@
   {
    "code": "16953",
    "name": "台哥大暖心",
-   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)(市價)",
-   "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
+   "price": 168,
+   "originalPrice": 272,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9797,10 +9797,10 @@
   {
    "code": "16954",
    "name": "Yahoo購物暖心",
-   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)(市價)",
-   "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "items": "1塊青花椒香麻脆雞+1塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
+   "price": 168,
+   "originalPrice": 272,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9813,10 +9813,10 @@
   {
    "code": "16955",
    "name": "歲末歡聚點A",
-   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+6塊青花椒香麻脆雞(桶)+2盒原味蛋撻(12入)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+6塊青花椒香麻脆雞(桶)+2盒原味蛋撻(12入)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1830,
+   "discount": 5.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9830,10 +9830,10 @@
   {
    "code": "16956",
    "name": "歲末歡聚點B",
-   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+3份香草紙包雞+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1份香酥脆薯(大)+2杯玉米濃湯(小)(最高價值元) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+3份香草紙包雞+2盒原味蛋撻(12入)+上校雞塊分享盒(20塊)+1份香酥脆薯(大)+2杯玉米濃湯(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1766,
+   "discount": 5.7,
    "mealPeriods": [
     "regular"
    ],
@@ -9847,10 +9847,10 @@
   {
    "code": "16957",
    "name": "歲末歡聚點C",
-   "items": "外送服務費39元)外送/外帶 6塊青花椒香麻脆雞(桶)+2份香草紙包雞+2盒原味蛋撻(12入)+1份分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯玉米濃湯(小)(最高價值元) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "外送服務費39元)外送/外帶 6塊青花椒香麻脆雞(桶)+2份香草紙包雞+2盒原味蛋撻(12入)+1份分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)+2杯玉米濃湯(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1762,
+   "discount": 5.7,
    "mealPeriods": [
     "regular"
    ],
@@ -9864,10 +9864,10 @@
   {
    "code": "16958",
    "name": "歲末歡聚點D",
-   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+2個咔啦雞腿堡+5塊爆脆無骨雞腿霸+2盒原味蛋撻(12入)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+2個咔啦雞腿堡+5塊爆脆無骨雞腿霸+2盒原味蛋撻(12入)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1885,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9881,10 +9881,10 @@
   {
    "code": "16959",
    "name": "聖誕派對A",
-   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+5條爆脆無骨雞腿霸+上校雞塊分享盒(20塊)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 6塊咔啦脆雞(桶)+2盒原味蛋撻(12入)+5條爆脆無骨雞腿霸+上校雞塊分享盒(20塊)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1905,
+   "discount": 5.2,
    "mealPeriods": [
     "regular"
    ],
@@ -9898,10 +9898,10 @@
   {
    "code": "16960",
    "name": "聖誕派對B",
-   "items": "外送服務費39元)外送/外帶 5塊咔啦脆雞(桶)+2個花生熔岩咔啦雞腿堡+1盒原味蛋撻(6入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+2個草苺起司冰淇淋大福+2杯玉米濃湯(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 5塊咔啦脆雞(桶)+2個花生熔岩咔啦雞腿堡+1盒原味蛋撻(6入)+1份樂享三拼小盒(上校雞塊x8+雙色轉轉QQ球+香酥脆薯(中))+2個草苺起司冰淇淋大福+2杯玉米濃湯(小",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1302,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -9915,10 +9915,10 @@
   {
    "code": "16961",
    "name": "雙層派對",
-   "items": "外送服務費39元)外送/外帶 2個雙層咔啦雞腿堡+2份香草紙包雞+1盒原味蛋撻(6入)+上校雞塊分享盒(20塊)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小)(最高價值元) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "外送服務費39元)外送/外帶 2個雙層咔啦雞腿堡+2份香草紙包雞+1盒原味蛋撻(6入)+上校雞塊分享盒(20塊)+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯玉米濃湯(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1382,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -9932,10 +9932,10 @@
   {
    "code": "16962",
    "name": "青花椒聖誕",
-   "items": "外送服務費39元)外送/外帶 4塊咔啦脆雞+6塊青花椒香麻脆雞(桶)+2個青花椒咔啦雞腿堡+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2盒原味蛋撻(12入)+2杯玉米濃湯(小)(最高價值元",
+   "items": "外送服務費39元)外送/外帶 4塊咔啦脆雞+6塊青花椒香麻脆雞(桶)+2個青花椒咔啦雞腿堡+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2盒原味蛋撻(12入)+2杯玉米濃湯(小",
    "price": 999,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1876,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -9949,7 +9949,7 @@
   {
    "code": "16963",
    "name": "飯澱專家A餐",
-   "items": "\"1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小)) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 162,
    "originalPrice": 263,
    "discount": 6.2,
@@ -9965,7 +9965,7 @@
   {
    "code": "16964",
    "name": "飯澱專家B餐",
-   "items": "\"1份香草紙包雞+1份雞汁風味飯+1杯冰無糖綠茶(小)() *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"1份香草紙包雞+1份雞汁風味飯+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 135,
    "originalPrice": 214,
    "discount": 6.3,
@@ -9982,9 +9982,9 @@
    "code": "16965",
    "name": "飯澱專家C餐",
    "items": "2塊咔啦脆雞+1份雞汁風味飯+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 135,
+   "price": 168,
    "originalPrice": 274,
-   "discount": 4.9,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -10077,7 +10077,7 @@
   {
    "code": "16971",
    "name": "五星吉飯澱D",
-   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1杯冰無糖綠茶(小)() *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 188,
    "originalPrice": 285,
    "discount": 6.6,
@@ -10093,7 +10093,7 @@
   {
    "code": "16972",
    "name": "五星吉飯澱E",
-   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小)) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 205,
    "originalPrice": 334,
    "discount": 6.1,
@@ -10109,10 +10109,10 @@
   {
    "code": "16973",
    "name": "凱基人壽開運",
-   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 399,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 647,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -10125,10 +10125,10 @@
   {
    "code": "16974",
    "name": "凱基人壽雙堡",
-   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+1份超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 420,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 632,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -10141,10 +10141,10 @@
   {
    "code": "16975",
    "name": "新光人壽派對",
-   "items": "4塊咔啦脆雞+1份香草紙包雞+8塊上校雞塊+10顆雙色轉轉QQ球+1盒原味蛋撻禮盒(6入)+2杯玉米濃湯(小) =(市價) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "4塊咔啦脆雞+1份香草紙包雞+8塊上校雞塊+10顆雙色轉轉QQ球+1盒原味蛋撻禮盒(6入)+2杯玉米濃湯(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 566,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 946,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -10157,10 +10157,10 @@
   {
    "code": "16976",
    "name": "新光人壽享樂",
-   "items": "4條爆脆無骨雞腿霸+1個咔啦雞腿堡+1個雙層咔啦雞腿堡+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【點心盒E:2顆原味蛋撻】+1杯百事可樂(中) =(市價)",
-   "price": 460,
-   "originalPrice": null,
-   "discount": null,
+   "items": "4條爆脆無骨雞腿霸+1個咔啦雞腿堡+1個雙層咔啦雞腿堡+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【點心盒E:2顆原味蛋撻】+1杯百事可樂(中)",
+   "price": 498,
+   "originalPrice": 799,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -10173,7 +10173,7 @@
   {
    "code": "16977",
    "name": "神腦國際選擇",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)() *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 159,
    "originalPrice": 235,
    "discount": 6.8,
@@ -10189,7 +10189,7 @@
   {
    "code": "16978",
    "name": "富邦小管家秋冬",
-   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1杯冰無糖綠茶(小)() *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"1份香草紙包雞+1塊咔啦脆雞+1份雞汁風味飯+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 188,
    "originalPrice": 285,
    "discount": 6.6,
@@ -10205,10 +10205,10 @@
   {
    "code": "16979",
    "name": "富邦小管家饗宴",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 480,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -10221,10 +10221,10 @@
   {
    "code": "16980",
    "name": "全球人壽生日",
-   "items": "16980-全球人壽生日 1份香草紙包雞+1份雞汁風味飯+1杯冰無糖紅茶(小) =(市價)",
+   "items": "16980-全球人壽生日 1份香草紙包雞+1份雞汁風味飯+1杯冰無糖紅茶(小)",
    "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 214,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -10237,10 +10237,10 @@
   {
    "code": "16981",
    "name": "全球人壽享樂",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小) =(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 480,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -10269,7 +10269,7 @@
   {
    "code": "16983",
    "name": "遠傳紙包雞",
-   "items": "1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小)) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
+   "items": "1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。",
    "price": 162,
    "originalPrice": 263,
    "discount": 6.2,
@@ -10333,7 +10333,7 @@
   {
    "code": "16987",
    "name": "國際志工日26C",
-   "items": "1個咔啦雞腿堡+8塊上校雞塊+1杯冰無糖紅茶(小)=(原價226元)",
+   "items": "1個咔啦雞腿堡+8塊上校雞塊+1杯冰無糖紅茶(小)",
    "price": 149,
    "originalPrice": null,
    "discount": null,
@@ -10445,10 +10445,10 @@
   {
    "code": "16994",
    "name": "雄獅旅遊香味",
-   "items": "2塊咔啦脆雞+1份香草紙包雞+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小) =(市價)",
+   "items": "2塊咔啦脆雞+1份香草紙包雞+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小)",
    "price": 293,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 478,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -10557,10 +10557,10 @@
   {
    "code": "26388",
    "name": "自由時報神氣",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+(5選2):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
    "price": 358,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -10573,10 +10573,10 @@
   {
    "code": "26389",
    "name": "自由時報豪華",
-   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)",
    "price": 559,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 916,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -10589,10 +10589,10 @@
   {
    "code": "26407",
    "name": "聯合報海陸饗宴",
-   "items": "5塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+1.25L可樂乙瓶=(市價)",
+   "items": "5塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+1.25L可樂乙瓶",
    "price": 598,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 941,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -10605,10 +10605,10 @@
   {
    "code": "26408",
    "name": "聯合報羊運大開",
-   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小)=(市價)",
+   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖紅茶(小)",
    "price": 388,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 631,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -10653,10 +10653,10 @@
   {
    "code": "26411",
    "name": "博客來喜年來",
-   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯百事可樂(小)=(市價)",
-   "price": 302,
-   "originalPrice": null,
-   "discount": null,
+   "items": "1個花生熔岩咔啦雞腿堡+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯百事可樂(小)",
+   "price": 368,
+   "originalPrice": 590,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -10669,10 +10669,10 @@
   {
    "code": "26412",
    "name": "博客來喜洋洋",
-   "items": "5塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+20塊上校雞塊分享盒+2杯經典冰奶茶=(市價)",
+   "items": "5塊咔啦脆雞(桶)+1盒原味蛋撻(6入)+20塊上校雞塊分享盒+2杯經典冰奶茶",
    "price": 588,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 935,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -10701,10 +10701,10 @@
   {
    "code": "26466",
    "name": "富邦信用卡三餐",
-   "items": "1個花生脆雞堡(小)+1個原味脆雞堡(小)+2杯冰無糖紅茶(小)(最高價值元)",
+   "items": "1個花生脆雞堡(小)+1個原味脆雞堡(小)+2杯冰無糖紅茶(小)",
    "price": 106,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 187,
+   "discount": 5.7,
    "mealPeriods": [
     "breakfast",
     "regular"
@@ -10734,7 +10734,7 @@
   {
    "code": "26495",
    "name": "全曜5送4",
-   "items": "買3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)= 送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){省}",
+   "items": "買3塊咔啦脆雞+2塊青花椒咔啦脆雞(桶)送2條爆脆無骨雞腿霸(不辣)+2杯冰無糖綠茶(小){}",
    "price": 369,
    "originalPrice": null,
    "discount": null,
@@ -10847,7 +10847,7 @@
    "code": "26641",
    "name": "姊妹淘卡四件",
    "items": "1塊咔啦脆雞+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 76,
+   "price": 109,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
@@ -10862,10 +10862,10 @@
   {
    "code": "26644",
    "name": "椒心澱6送2",
-   "items": "買1盒原味蛋撻(6入)) 送1份青花椒醬脆雞飯+1杯百事可樂(小){現省}",
-   "price": 235,
+   "items": "買1盒原味蛋撻(6入) 送1份青花椒醬脆雞飯+1杯百事可樂(小){}",
+   "price": 268,
    "originalPrice": 294,
-   "discount": 8.0,
+   "discount": 9.1,
    "mealPeriods": [
     "regular"
    ],
@@ -10879,9 +10879,9 @@
    "code": "26645",
    "name": "cp值8件組",
    "items": "1盒原味蛋撻(6入)+1份蒜香白醬脆雞飯+1杯百事可樂(小)",
-   "price": 235,
+   "price": 268,
    "originalPrice": 426,
-   "discount": 5.5,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -10942,10 +10942,10 @@
   {
    "code": "26791",
    "name": "元大證券時機",
-   "items": "6塊雞(桶)+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "6塊雞(桶)+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 399,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 688,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -10975,10 +10975,10 @@
   {
    "code": "26932",
    "name": "寵物公園炸雞餐",
-   "items": "5塊雞(桶)+8塊上校雞塊+1份香酥脆薯(小)+2杯冰無糖綠茶(小)=(最高價值)",
+   "items": "5塊雞(桶)+8塊上校雞塊+1份香酥脆薯(小)+2杯冰無糖綠茶(小)",
    "price": 358,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 560,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -10991,10 +10991,10 @@
   {
    "code": "26963",
    "name": "台新銀行生日",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1份香酥脆薯(小)+1杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 240,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -11071,10 +11071,10 @@
   {
    "code": "27303",
    "name": "中信ATM喜年來",
-   "items": "【3塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "【3塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 439,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 701,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -11151,10 +11151,10 @@
   {
    "code": "27310",
    "name": "聯合報開運",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)",
    "price": 358,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -11167,7 +11167,7 @@
   {
    "code": "27311",
    "name": "聯合報2送3",
-   "items": "買2塊咔啦脆雞 送2份薯餅+1杯冰無糖綠茶(小)(現省元)",
+   "items": "買2塊咔啦脆雞 送2份薯餅+1杯冰無糖綠茶(小)",
    "price": 142,
    "originalPrice": null,
    "discount": null,
@@ -11183,10 +11183,10 @@
   {
    "code": "27312",
    "name": "聯合報雙喜",
-   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)",
    "price": 555,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 916,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -11200,9 +11200,9 @@
    "code": "27313",
    "name": "85度c炸雞",
    "items": "2塊咔啦脆雞+1份香酥脆薯(小)+1杯立頓檸檬風味紅茶(小)",
-   "price": 100,
+   "price": 133,
    "originalPrice": 216,
-   "discount": 4.6,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11215,10 +11215,10 @@
   {
    "code": "27314",
    "name": "85度c春日",
-   "items": "1份香草紙包雞+8塊上校雞塊+2杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+8塊上校雞塊+2杯冰無糖紅茶(小)",
    "price": 169,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 273,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11247,10 +11247,10 @@
   {
    "code": "27316",
    "name": "聯邦銀行生日27B",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+4塊上校雞塊+1杯冰無糖紅茶(小) =(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+4塊上校雞塊+1杯冰無糖紅茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 273,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -11263,10 +11263,10 @@
   {
    "code": "27317",
    "name": "Yahoo聚堡盒",
-   "items": "1個花生熔岩咔啦雞腿堡+1個青花椒咔啦雞腿堡+2條爆脆無骨雞腿霸+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個青花椒咔啦雞腿堡+2條爆脆無骨雞腿霸+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+2杯冰無糖綠茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 597,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -11279,10 +11279,10 @@
   {
    "code": "27318",
    "name": "Yahoo開運特餐",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+4塊上校雞塊+1杯冰無糖紅茶(小) =(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+4塊上校雞塊+1杯冰無糖紅茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 273,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -11295,7 +11295,7 @@
   {
    "code": "27322",
    "name": "苗栗耶誕城繽紛",
-   "items": "\"2份香草紙包雞+1盒原味蛋撻禮盒(6入)+1.25L可樂乙瓶) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"2份香草紙包雞+1盒原味蛋撻禮盒(6入)+1.25L可樂乙瓶 *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 368,
    "originalPrice": 601,
    "discount": 6.1,
@@ -11311,10 +11311,10 @@
   {
    "code": "27323",
    "name": "苗栗耶誕城派對",
-   "items": "外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞(桶)+6塊咔啦脆雞(桶)+ 2盒原味蛋撻(12入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))(最高價值元",
+   "items": "外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞(桶)+6塊咔啦脆雞(桶)+ 2盒原味蛋撻(12入)+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大)",
    "price": 899,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 1728,
+   "discount": 5.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11329,9 +11329,9 @@
    "code": "27324",
    "name": "苗栗歡聚城精選",
    "items": "1個咔啦雞腿堡+ 【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 102,
+   "price": 135,
    "originalPrice": 218,
-   "discount": 4.7,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11344,10 +11344,10 @@
   {
    "code": "27325",
    "name": "苗栗歡聚城神器",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)",
    "price": 350,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 644,
+   "discount": 5.4,
    "mealPeriods": [
     "regular"
    ],
@@ -11360,7 +11360,7 @@
   {
    "code": "27326",
    "name": "街口支付元氣",
-   "items": "\"2份香草紙包雞+1盒原味蛋撻禮盒(6入)+1.25L可樂乙瓶) *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
+   "items": "\"2份香草紙包雞+1盒原味蛋撻禮盒(6入)+1.25L可樂乙瓶 *若門市無法提供1份義式香草紙包雞將以2塊咔啦脆雞替代，炸雞部位恕不開放挑選，皆由門市人員搭配。\"",
    "price": 368,
    "originalPrice": 601,
    "discount": 6.1,
@@ -11376,10 +11376,10 @@
   {
    "code": "27327",
    "name": "街口支付繽紛",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 480,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11392,10 +11392,10 @@
   {
    "code": "27328",
    "name": "Cmoney大堡足",
-   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個雙層咔啦雞腿堡+4條爆脆無骨雞腿霸+1盒原味蛋撻(6入)+2杯冰無糖綠茶(小)",
    "price": 555,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 916,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -11425,9 +11425,9 @@
    "code": "27330",
    "name": "宵夜繽紛點",
    "items": "1份香酥脆薯(大)+1杯百事可樂(小)",
-   "price": 26,
+   "price": 59,
    "originalPrice": 102,
-   "discount": 2.5,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -11488,10 +11488,10 @@
   {
    "code": "27334",
    "name": "屈臣氏薯光",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 479,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11520,10 +11520,10 @@
   {
    "code": "27337",
    "name": "國泰證券雙料",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1杯冰無糖紅茶(小) =(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+1杯冰無糖紅茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 235,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -11552,10 +11552,10 @@
   {
    "code": "27339",
    "name": "國泰證券派對",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 479,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11584,10 +11584,10 @@
   {
    "code": "27341",
    "name": "國泰證券元氣",
-   "items": "1塊咔啦脆雞+2份香草紙包雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+2份香草紙包雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 609,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11600,10 +11600,10 @@
   {
    "code": "27342",
    "name": "台塑企業開運",
-   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "【3塊咔啦脆雞+3塊青花椒香麻脆雞(桶)】+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 480,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11616,10 +11616,10 @@
   {
    "code": "27343",
    "name": "台塑企業特餐",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖紅茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 235,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -11664,10 +11664,10 @@
   {
    "code": "27350",
    "name": "華南永昌饗宴",
-   "items": "3塊咔啦脆雞+3塊青花椒香麻脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "3塊咔啦脆雞+3塊青花椒香麻脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(大)+2杯冰無糖紅茶(小)",
    "price": 480,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 739,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11680,10 +11680,10 @@
   {
    "code": "27351",
    "name": "新唐人好運",
-   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 630,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -11696,10 +11696,10 @@
   {
    "code": "27352",
    "name": "新唐人福氣",
-   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+2條爆脆無骨雞腿霸+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)(最高價值元)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+2條爆脆無骨雞腿霸+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 618,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -11712,10 +11712,10 @@
   {
    "code": "27353",
    "name": "第一金證券開運",
-   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞(桶)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 630,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -11728,10 +11728,10 @@
   {
    "code": "27354",
    "name": "第一金證券元氣",
-   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 245,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 401,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -11744,10 +11744,10 @@
   {
    "code": "27355",
    "name": "中華電信快樂",
-   "items": "1塊爆脆無骨雞腿霸+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】=(市價)",
+   "items": "1塊爆脆無骨雞腿霸+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】",
    "price": 98,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 161,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -11760,10 +11760,10 @@
   {
    "code": "27356",
    "name": "中華電信食雞",
-   "items": "1塊咔啦脆雞+8塊上校雞塊+1份香酥脆薯(大) =(市價)",
+   "items": "1塊咔啦脆雞+8塊上校雞塊+1份香酥脆薯(大)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 238,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -11776,10 +11776,10 @@
   {
    "code": "27357",
    "name": "中華電信暖心",
-   "items": "1杯玉米濃湯(小)+1顆原味蛋撻=(市價)",
+   "items": "1杯玉米濃湯(小)+1顆原味蛋撻",
    "price": 55,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 89,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11792,10 +11792,10 @@
   {
    "code": "27358",
    "name": "中華電信茶湯",
-   "items": "1杯玉米濃湯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1杯玉米濃湯(小)+1杯冰無糖綠茶(小)",
    "price": 35,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 73,
+   "discount": 4.8,
    "mealPeriods": [
     "regular"
    ],
@@ -11856,10 +11856,10 @@
   {
    "code": "27362",
    "name": "宵夜祭26A",
-   "items": "1塊爆脆無骨雞腿霸+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】=(市價)",
+   "items": "1塊爆脆無骨雞腿霸+【點心盒A:4塊上校雞塊+1份香酥脆薯(小)】",
    "price": 98,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 161,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -11872,10 +11872,10 @@
   {
    "code": "27363",
    "name": "宵夜祭26B",
-   "items": "1塊咔啦脆雞+8塊上校雞塊+1份香酥脆薯(大) =(市價)",
+   "items": "1塊咔啦脆雞+8塊上校雞塊+1份香酥脆薯(大)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 238,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -11888,10 +11888,10 @@
   {
    "code": "27364",
    "name": "宵夜祭26C",
-   "items": "1杯玉米濃湯(小)+1顆原味蛋撻=(市價)",
+   "items": "1杯玉米濃湯(小)+1顆原味蛋撻",
    "price": 55,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 89,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11904,10 +11904,10 @@
   {
    "code": "27365",
    "name": "宵夜祭26D",
-   "items": "1杯玉米濃湯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1杯玉米濃湯(小)+1杯冰無糖綠茶(小)",
    "price": 35,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 73,
+   "discount": 4.8,
    "mealPeriods": [
     "regular"
    ],
@@ -11920,10 +11920,10 @@
   {
    "code": "27366",
    "name": "遠雄送金新春",
-   "items": "1塊咔啦脆雞+2份香草紙包雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+2份香草紙包雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 609,
+   "discount": 6.5,
    "mealPeriods": [
     "regular"
    ],
@@ -11936,10 +11936,10 @@
   {
    "code": "27367",
    "name": "國泰app開運",
-   "items": "2塊咔啦脆雞+1份香草紙包雞+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+1杯冰無糖紅茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1份香草紙包雞+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+1杯冰無糖紅茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 473,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -11952,10 +11952,10 @@
   {
    "code": "27368",
    "name": "國泰app春酒",
-   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+1杯冰無糖紅茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1個咔啦雞腿堡+1杯冰無糖紅茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 270,
+   "discount": 7.0,
    "mealPeriods": [
     "regular"
    ],
@@ -11968,10 +11968,10 @@
   {
    "code": "27369",
    "name": "新春添好運",
-   "items": "2塊咔啦脆雞+3塊爆脆無骨雞腿霸+1份香酥脆薯(大)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】=(市價)",
+   "items": "2塊咔啦脆雞+3塊爆脆無骨雞腿霸+1份香酥脆薯(大)+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】",
    "price": 358,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 581,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -11984,7 +11984,7 @@
   {
    "code": "27370",
    "name": "開年大Fun送",
-   "items": "單點買6顆原味蛋撻= 送1份香草紙包雞+1杯冰無糖紅茶(小){省}",
+   "items": "單點買6顆原味蛋撻送1份香草紙包雞+1杯冰無糖紅茶(小){}",
    "price": 282,
    "originalPrice": null,
    "discount": null,
@@ -12000,10 +12000,10 @@
   {
    "code": "27371",
    "name": "醫檢師節26A",
-   "items": "1份香草紙包雞+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1份香酥脆薯(大)+1杯冰無糖紅茶(小)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 473,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12032,10 +12032,10 @@
   {
    "code": "27373",
    "name": "醫檢師節26C",
-   "items": "5塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 630,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12048,10 +12048,10 @@
   {
    "code": "27374",
    "name": "開年豪邁超值",
-   "items": "1份香草紙包雞+2塊爆脆無骨雞腿霸+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+2塊爆脆無骨雞腿霸+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)",
    "price": 248,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 404,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12064,10 +12064,10 @@
   {
    "code": "27375",
    "name": "熱銷冠軍",
-   "items": "1份香草紙包雞+1份雞汁風味飯+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1份雞汁風味飯+1杯冰無糖綠茶(小)",
    "price": 135,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 214,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12080,10 +12080,10 @@
   {
    "code": "27376",
    "name": "超值4件組",
-   "items": "1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1份雞汁風味飯+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 162,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 263,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12096,9 +12096,9 @@
   {
    "code": "27377",
    "name": "香味四溢1送2",
-   "items": "單點買1份香草紙包雞= 送1顆原味蛋撻+1杯冰無糖綠茶(小)(市價)",
+   "items": "單點買1份香草紙包雞送1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 131,
-   "originalPrice": null,
+   "originalPrice": 82,
    "discount": null,
    "mealPeriods": [
     "regular"
@@ -12112,10 +12112,10 @@
   {
    "code": "27378",
    "name": "超澎派5件組",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 210,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 333,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12128,10 +12128,10 @@
   {
    "code": "27379",
    "name": "秋冬能量點",
-   "items": "2塊咔啦脆雞+1份香草紙包雞+1杯冰無糖綠茶(小)=(市價)",
+   "items": "2塊咔啦脆雞+1份香草紙包雞+1杯冰無糖綠茶(小)",
    "price": 210,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 306,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -12144,10 +12144,10 @@
   {
    "code": "27380",
    "name": "派對時光",
-   "items": "5塊咔啦脆雞+2份香草紙包雞+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "5塊咔啦脆雞+2份香草紙包雞+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 555,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 879,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12160,10 +12160,10 @@
   {
    "code": "27381",
    "name": "繽紛元氣特餐",
-   "items": "1份香草紙包雞+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸+1份薯餅+1杯冰無糖綠茶(中)=(市價)",
+   "items": "1份香草紙包雞+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸+1份薯餅+1杯冰無糖綠茶(中)",
    "price": 299,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 446,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -12176,10 +12176,10 @@
   {
    "code": "27382",
    "name": "喜歡四件組",
-   "items": "1塊青花椒咔啦脆雞+1份香草紙包雞+1份香酥脆薯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊青花椒咔啦脆雞+1份香草紙包雞+1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
    "price": 189,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 283,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -12192,10 +12192,10 @@
   {
    "code": "27383",
    "name": "今日人氣組合",
-   "items": "1份香草紙包雞+【3塊青花椒咔啦脆雞+2塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+【3塊青花椒咔啦脆雞+2塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 429,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 638,
+   "discount": 6.7,
    "mealPeriods": [
     "regular"
    ],
@@ -12208,10 +12208,10 @@
   {
    "code": "27384",
    "name": "秋冬好時光",
-   "items": "1份香草紙包雞+8塊上校雞塊+1份香酥脆薯(大)+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+8塊上校雞塊+1份香酥脆薯(大)+【點心盒E:2顆原味蛋撻】+1杯冰無糖綠茶(小)",
    "price": 263,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 429,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12224,10 +12224,10 @@
   {
    "code": "27385",
    "name": "超實在推薦",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+【點心盒D:4塊上校雞塊+1顆原味蛋撻】+1杯冰無糖紅茶(小)",
    "price": 212,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 333,
+   "discount": 6.4,
    "mealPeriods": [
     "regular"
    ],
@@ -12240,10 +12240,10 @@
   {
    "code": "27386",
    "name": "能量午晚餐",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+2份薯餅+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+2份薯餅+1杯冰無糖紅茶(小)",
    "price": 199,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 315,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12256,10 +12256,10 @@
   {
    "code": "27387",
    "name": "霸氣享樂餐",
-   "items": "1份香草紙包雞+2塊+爆脆無骨雞腿霸+1份雞汁風味飯+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+2塊+爆脆無骨雞腿霸+1份雞汁風味飯+1杯冰無糖紅茶(小)",
    "price": 222,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 356,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12272,10 +12272,10 @@
   {
    "code": "27388",
    "name": "完美五件組",
-   "items": "1份香草紙包雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1份雞汁風味飯+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1份雞汁風味飯+1杯冰無糖紅茶(小)",
    "price": 188,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 304,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12288,10 +12288,10 @@
   {
    "code": "27389",
    "name": "店長暖心推薦",
-   "items": "1份香草紙包雞+1顆原味蛋撻+1杯玉米濃湯(小)=(市價)",
+   "items": "1份香草紙包雞+1顆原味蛋撻+1杯玉米濃湯(小)",
    "price": 149,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 220,
+   "discount": 6.8,
    "mealPeriods": [
     "regular"
    ],
@@ -12304,10 +12304,10 @@
   {
    "code": "27390",
    "name": "旺紅新春",
-   "items": "1份香草紙包雞+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖紅茶(小)=(市價)",
+   "items": "1份香草紙包雞+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖紅茶(小)",
    "price": 188,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 303,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12320,10 +12320,10 @@
   {
    "code": "27391",
    "name": "開年大吉五件",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 199,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 324,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12336,10 +12336,10 @@
   {
    "code": "27392",
    "name": "大吉雙料專家",
-   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)+1杯玉米濃湯(小)=(市價)",
+   "items": "2塊咔啦脆雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)+1杯玉米濃湯(小)",
    "price": 188,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 304,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12352,10 +12352,10 @@
   {
    "code": "27393",
    "name": "宜睿智慧派對",
-   "items": "5塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)=(市價)",
+   "items": "5塊咔啦脆雞+【群星盒G:4塊上校雞塊+1顆原味蛋撻+10顆雙色轉轉QQ球】+1份香酥脆薯(中)+2杯冰無糖紅茶(小)",
    "price": 398,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 630,
+   "discount": 6.3,
    "mealPeriods": [
     "regular"
    ],
@@ -12368,9 +12368,9 @@
   {
    "code": "27394",
    "name": "宜睿智慧特餐",
-   "items": "單點買1份香草紙包雞= 送1顆原味蛋撻+1杯冰無糖綠茶(小)(市價)",
+   "items": "單點買1份香草紙包雞送1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 131,
-   "originalPrice": null,
+   "originalPrice": 82,
    "discount": null,
    "mealPeriods": [
     "regular"
@@ -12528,7 +12528,7 @@
   {
    "code": "27404",
    "name": "羊運大開",
-   "items": "2份香草紙包雞+1盒原味蛋撻(6入)+4塊爆脆無骨雞腿霸+2杯冰無糖綠茶=(小)",
+   "items": "2份香草紙包雞+1盒原味蛋撻(6入)+4塊爆脆無骨雞腿霸+2杯冰無糖綠茶(小)",
    "price": 555,
    "originalPrice": 906,
    "discount": 6.1,
@@ -12545,9 +12545,9 @@
    "code": "27405",
    "name": "淘卡特約幸福",
    "items": "1塊咔啦脆雞+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯百事可樂(小)",
-   "price": 87,
+   "price": 120,
    "originalPrice": 194,
-   "discount": 4.5,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12560,10 +12560,10 @@
   {
    "code": "27406",
    "name": "台新銀行生日",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 198,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 324,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12576,10 +12576,10 @@
   {
    "code": "27410",
    "name": "半額限定",
-   "items": "1份薯餅+1份香酥脆薯(大)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份薯餅+1份香酥脆薯(大)+1杯冰無糖綠茶(小)",
    "price": 79,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 142,
+   "discount": 5.6,
    "mealPeriods": [
     "regular"
    ],
@@ -12592,10 +12592,10 @@
   {
    "code": "27411",
    "name": "炸雞薯薯",
-   "items": "1塊咔啦脆雞+1條爆脆無骨雞腿霸+1份薯餅+1份香酥脆薯(中)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1條爆脆無骨雞腿霸+1份薯餅+1份香酥脆薯(中)+1杯冰無糖綠茶(小)",
    "price": 155,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 267,
+   "discount": 5.8,
    "mealPeriods": [
     "regular"
    ],
@@ -12608,10 +12608,10 @@
   {
    "code": "27412",
    "name": "炸雞花青薯",
-   "items": "1塊咔啦脆雞+1塊青花椒咔啦脆雞+1份薯餅+1份香酥脆薯(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1塊青花椒咔啦脆雞+1份薯餅+1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 263,
+   "discount": 6.0,
    "mealPeriods": [
     "regular"
    ],
@@ -12624,10 +12624,10 @@
   {
    "code": "27413",
    "name": "LINE發票好事",
-   "items": "1個花生熔岩咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1個花生熔岩咔啦雞腿堡+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 145,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 209,
+   "discount": 6.9,
    "mealPeriods": [
     "regular"
    ],
@@ -12640,10 +12640,10 @@
   {
    "code": "27414",
    "name": "LINE發票滿意",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1塊咔啦脆雞+1份香草紙包雞+1份薯餅+1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 198,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 324,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12672,10 +12672,10 @@
   {
    "code": "27417",
    "name": "新光人壽元氣",
-   "items": "1份香草紙包雞+1個原味脆雞堡(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1個原味脆雞堡(小)+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 220,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12704,10 +12704,10 @@
   {
    "code": "27423",
    "name": "街口支付雙人",
-   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸 +【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "1個花生熔岩咔啦雞腿堡+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸 +【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 384,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 626,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12720,10 +12720,10 @@
   {
    "code": "27424",
    "name": "街口支付午餐",
-   "items": "1份香草紙包雞+1個原味脆雞堡(小)+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1個原味脆雞堡(小)+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 220,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12752,10 +12752,10 @@
   {
    "code": "27426",
    "name": "悠遊卡簡單",
-   "items": "1份香草紙包雞+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1杯冰無糖綠茶(小)",
    "price": 109,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 164,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -12768,10 +12768,10 @@
   {
    "code": "27430",
    "name": "國泰神坊簡單",
-   "items": "1份香草紙包雞+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1杯冰無糖綠茶(小)",
    "price": 109,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 164,
+   "discount": 6.6,
    "mealPeriods": [
     "regular"
    ],
@@ -12784,10 +12784,10 @@
   {
    "code": "27431",
    "name": "國泰神坊聚堡",
-   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)=(市價)",
+   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+2塊爆脆無骨雞腿霸+【點心盒E:2顆原味蛋撻】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
    "price": 369,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 604,
+   "discount": 6.1,
    "mealPeriods": [
     "regular"
    ],
@@ -12848,7 +12848,7 @@
   {
    "code": "27435",
    "name": "蛋撻大fun送",
-   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻=特價() 送1顆原味蛋撻(省)\"",
+   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻送1顆原味蛋撻\"",
    "price": 84,
    "originalPrice": 89,
    "discount": 9.4,
@@ -12864,7 +12864,7 @@
   {
    "code": "27436",
    "name": "雞塊暖心送",
-   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻=特價() 送4塊上校雞塊(省)\"",
+   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻送4塊上校雞塊\"",
    "price": 84,
    "originalPrice": 89,
    "discount": 9.4,
@@ -12880,7 +12880,7 @@
   {
    "code": "27437",
    "name": "心裡有薯",
-   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻=特價() 送1份香酥脆薯(小)(省)\"",
+   "items": "\"買1杯玉米濃湯(小)+1杯原味蛋撻送1份香酥脆薯(小)\"",
    "price": 80,
    "originalPrice": 89,
    "discount": 9.0,
@@ -13040,10 +13040,10 @@
   {
    "code": "27447",
    "name": "上海銀行雙料",
-   "items": "1份香草紙包雞+1個原味脆雞堡+1杯冰無糖綠茶(小)=(市價)",
+   "items": "1份香草紙包雞+1個原味脆雞堡+1杯冰無糖綠茶(小)",
    "price": 159,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 220,
+   "discount": 7.2,
    "mealPeriods": [
     "regular"
    ],
@@ -13056,10 +13056,10 @@
   {
    "code": "27449",
    "name": "寵物公園享樂",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)(最高價值元)",
+   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+2杯玉米濃湯(小)",
    "price": 350,
-   "originalPrice": null,
-   "discount": null,
+   "originalPrice": 658,
+   "discount": 5.3,
    "mealPeriods": [
     "regular"
    ],
@@ -13089,7 +13089,7 @@
    "code": "40680",
    "name": "優惠券",
    "items": "?啦脆雞x2+香酥脆薯(小)x1+原味蛋撻x1+百事可樂(小)x1",
-   "price": 136,
+   "price": 169,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
@@ -13139,7 +13139,7 @@
    "code": "50485",
    "name": "優惠券",
    "items": "咔啦脆雞x4+雙色轉轉QQ球+百事可樂(小)x2",
-   "price": 207,
+   "price": 273,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
@@ -13173,7 +13173,7 @@
    "code": "50487",
    "name": "優惠券",
    "items": "?啦脆雞x2+原味蛋撻x1+百事可樂(小)x1",
-   "price": 113,
+   "price": 146,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
@@ -13258,7 +13258,7 @@
    "code": "50513",
    "name": "優惠券",
    "items": "咔啦脆雞x2+百事可樂(小)x1",
-   "price": 91,
+   "price": 124,
    "originalPrice": null,
    "discount": null,
    "mealPeriods": [
