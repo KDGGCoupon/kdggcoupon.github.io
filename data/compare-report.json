@@ -1,0 +1,39 @@
+{
+ "checkedAt": "2026-12-27T00:43:22+08:00",
+ "summary": {
+  "ours": 830,
+  "kcouper": 827,
+  "common": 827,
+  "diff_vs_kcouper": 1,
+  "only_ours": 3,
+  "only_kcouper": 0,
+  "official_issues": 2
+ },
+ "diff_vs_kcouper": [
+  {
+   "code": "16357",
+   "ours": 116,
+   "kcouper": 149,
+   "diff": 33,
+   "name": "中華電信夏日"
+  }
+ ],
+ "only_ours": [
+  "50485",
+  "50486",
+  "50487"
+ ],
+ "only_kcouper": [],
+ "official_issues": [
+  {
+   "code": "16357",
+   "type": "detail_incomplete",
+   "detail": "Intro 無品項無標價、明細無飲料組，官網明細疑似不完整，價格可能少算飲料"
+  },
+  {
+   "code": "16831",
+   "type": "intro_below_formula",
+   "detail": "Intro 標價 154 低於公式價 210，Intro 可能過時"
+  }
+ ]
+}
