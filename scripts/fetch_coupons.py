@@ -75,23 +75,39 @@ def detail(fcode, meal_period, order_type, today):
 
 
 PRICE_RE = re.compile(r"(?:NT)?\$\s*([\d,]+)")
-ORIG_RE = re.compile(r"原價\s*(?:NT)?\$\s*([\d,]+)")
+# 原價類標示：原價／市價／最高價值後面的數字是原價，不是售價
+ORIG_RE = re.compile(r"(?:原價|市價|最高價值)\s*(?:NT)?\$\s*([\d,]+)")
+# 括號內的原價／省錢標示，解析售價與品項時整段拿掉
+NOTE_RE = re.compile(r"\((?:原價|市價|最高價值|現省|省)[^)]*\)")
+# 飲料單價（官網飲料組 MListPrice：小杯 33、中杯 38）
+DRINK_PRICE = {"小": 33, "中": 38}
+DRINK_WORDS = ("可樂", "七喜", "綠茶", "紅茶", "奶茶", "檸檬茶", "蘋果汁", "玉米濃湯")
 
 
 def parse_intro(intro):
-    """從 Intro 解析餐點內容、價格、原價。例：咔啦脆雞x6+原味蛋撻x6 $399(原價$720)"""
+    """從 Intro 解析餐點內容、價格、原價。例：咔啦脆雞x6+原味蛋撻x6 $399(原價$720)
+
+    注意市價／最高價值寫法：...=NT$178元(市價$289)，售價是 178、原價 289，
+    不能把市價當售價（舊版只認「原價」，會誤抓市價）。
+    """
     intro = (intro or "").strip()
     orig = None
     m = ORIG_RE.search(intro)
     if m:
         orig = int(m.group(1).replace(",", ""))
+    cleaned = NOTE_RE.sub("", intro)
+    cleaned = re.sub(r"(?:原價|市價|最高價值|現省|省)\s*(?:NT)?\$\s*[\d,]+\s*元?", "", cleaned)
     price = None
-    # 價格通常是原價標示之前的最後一個 $ 數字
-    head = intro[: m.start()] if m else intro
-    prices = PRICE_RE.findall(head)
-    if prices:
-        price = int(prices[-1].replace(",", ""))
-    items = PRICE_RE.sub("", ORIG_RE.sub("", intro))
+    # 售價通常寫在 = 後面：=NT$178元、=$88、=開運價288元
+    m = re.search(r"=\s*(?:開運價|特價|優惠價)?\s*(?:NT)?\$?\s*([\d,]+)\s*元?", cleaned)
+    if m:
+        price = int(m.group(1).replace(",", ""))
+    else:
+        prices = PRICE_RE.findall(cleaned)
+        if prices:
+            price = int(prices[-1].replace(",", ""))
+    items = PRICE_RE.sub("", cleaned)
+    items = re.sub(r"=\s*(?:開運價|特價|優惠價)?\s*[\d,]*\s*元?", "", items)
     items = items.replace("NT", "")
     items = re.sub(r"[=()（）]\s*元", "", items)
     items = re.sub(r"元\s*$", "", items)
@@ -100,6 +116,57 @@ def parse_intro(intro):
     while items.count("(") > items.count(")"):
         items += ")"
     return items, price, orig
+
+
+def _is_drink_amount(diff):
+    """差額能否由小杯 33／中杯 38 的飲料組成（最多 6 杯）。"""
+    return diff > 0 and any(
+        diff - 33 * a >= 0 and (diff - 33 * a) % 38 == 0 and a + (diff - 33 * a) // 38 <= 6
+        for a in range(7)
+    )
+
+
+def _intro_drinks(intro):
+    """從 Intro 品項數飲料杯數與尺寸，回傳尺寸清單（如 ['小', '小']）。"""
+    sizes = []
+    for seg in re.split(r"[+＋]", intro or ""):
+        if "選1" in seg or "乙瓶" in seg:
+            continue  # 多選一替代品／整瓶可樂，價格已含在 Upa_Group
+        m = re.search(r"(\d+)\s*杯", seg)
+        if m and any(w in seg for w in DRINK_WORDS):
+            size = "中" if "(中)" in seg else "小"
+            sizes.extend([size] * int(m.group(1)))
+            continue
+        m = re.search(r"\((小|中)\)\s*x\s*(\d+)", seg)
+        if m and any(w in seg for w in DRINK_WORDS):
+            sizes.extend([m.group(1)] * int(m.group(2)))
+    return sizes
+
+
+def checkout_price(fd, intro_price):
+    """結帳價。官網前端計價：Upa_Group + 各組必選最便宜品項 MListPrice x MinCount。
+
+    但部分優惠券的 Details 缺飲料組、Upa_Group 也未含飲料錢，
+    只有 Intro 標價含飲料（差額正好是小杯 33／中杯 38 的倍數組合），
+    這時以 Intro 標價為準。Intro 無標價時，改用 Intro 品項的飲料杯數
+    扣掉 Details 已計價的飲料組，補上缺的飲料錢。
+    Intro 標價低於公式價時視為 Intro 過時，維持公式價。
+    """
+    price = int(fd.get("Upa_Group") or 0)
+    priced_cups = 0
+    for g in fd.get("Details") or []:
+        prices = [m.get("MListPrice") or 0 for m in g.get("MList") or []]
+        if prices and g.get("MinCount"):
+            price += min(prices) * g["MinCount"]
+            if min(prices) > 0:
+                priced_cups += g["MinCount"]
+    if intro_price and intro_price > price and _is_drink_amount(intro_price - price):
+        return intro_price
+    if not intro_price:
+        sizes = _intro_drinks(fd.get("Intro"))
+        missing = sizes[priced_cups:] if len(sizes) > priced_cups else []
+        price += sum(DRINK_PRICE[s] for s in missing)
+    return price or intro_price
 
 
 def build_coupon(code, voucher, today, today_date):
@@ -121,14 +188,7 @@ def build_coupon(code, voucher, today, today_date):
     if end and end < today_date.isoformat():
         return None  # 已過期
     items, intro_price, orig = parse_intro(fd.get("Intro"))
-    # 結帳價 = Upa_Group + 各組必選最便宜品項 MListPrice x MinCount（官網前端計價邏輯）
-    price = int(fd.get("Upa_Group") or 0)
-    for g in fd.get("Details") or []:
-        prices = [m.get("MListPrice") or 0 for m in g.get("MList") or []]
-        if prices and g.get("MinCount"):
-            price += min(prices) * g["MinCount"]
-    if not price:
-        price = intro_price
+    price = checkout_price(fd, intro_price)
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None
