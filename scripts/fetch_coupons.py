@@ -83,6 +83,28 @@ NOTE_RE = re.compile(r"\((?:原價|市價|最高價值|現省|省)[^)]*\)")
 DRINK_PRICE = {"小": 33, "中": 38}
 DRINK_WORDS = ("可樂", "七喜", "綠茶", "紅茶", "奶茶", "檸檬茶", "蘋果汁", "玉米濃湯")
 
+# 官網明細 API 資料不完整、經查證結帳價後的人工更正。
+# 16357（2026-12-28 查證）：GetQueryFoodDetail 只回 Upa_Group=116 與
+# 薯餅 x2，Intro 也只有券名，缺主餐與飲料組，公式算出 116；
+# 官網點餐畫面實際售價為 149，內容為義式香草紙包雞+薯餅x2+小杯飲料
+# （差額 33 正好是一杯小杯飲料）。僅在 Upa_Group 仍為 116 時套用，
+# 官網資料一變就不再套用、回到公式價並由比對腳本標記異常。
+VERIFIED_OVERRIDES = {
+    "16357": {
+        "upa_group": 116,
+        "price": 149,
+        "items": "義式香草紙包雞+薯餅x2+立頓檸檬風味紅茶(小)",
+    },
+}
+
+
+def verified_override(code, fd):
+    """回傳該代碼的查證更正（官網基礎價已變動時不套用）。"""
+    override = VERIFIED_OVERRIDES.get(str(code))
+    if override and int(fd.get("Upa_Group") or 0) == override["upa_group"]:
+        return override
+    return None
+
 
 def parse_intro(intro):
     """從 Intro 解析餐點內容、價格、原價。例：咔啦脆雞x6+原味蛋撻x6 $399(原價$720)
@@ -189,6 +211,10 @@ def build_coupon(code, voucher, today, today_date):
         return None  # 已過期
     items, intro_price, orig = parse_intro(fd.get("Intro"))
     price = checkout_price(fd, intro_price)
+    override = verified_override(code, fd)
+    if override:
+        price = override["price"]
+        items = override["items"]
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None

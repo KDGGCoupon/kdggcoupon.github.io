@@ -29,7 +29,7 @@ from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_coupons import check_code, detail, parse_intro, checkout_price, _is_drink_amount, _intro_drinks
+from fetch_coupons import check_code, detail, parse_intro, checkout_price, verified_override, _is_drink_amount, _intro_drinks
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "coupons.json"
@@ -59,7 +59,8 @@ def official_check(coupon, product_code, today):
     if not fd:
         return [{"code": code, "type": "no_detail", "detail": "官網查無明細（可能已下架）"}]
     items, intro_price, orig = parse_intro(fd.get("Intro"))
-    recomputed = checkout_price(fd, intro_price)
+    override = verified_override(code, fd)
+    recomputed = override["price"] if override else checkout_price(fd, intro_price)
     formula = int(fd.get("Upa_Group") or 0)
     priced_cups = 0
     for g in fd.get("Details") or []:
@@ -78,7 +79,7 @@ def official_check(coupon, product_code, today):
     if intro_price and intro_price > formula and not _is_drink_amount(intro_price - formula):
         issues.append({"code": code, "type": "intro_diff_not_drink",
                        "detail": f"Intro 標價 {intro_price} 與公式價 {formula} 差 {intro_price - formula}，不是飲料價組合"})
-    if not intro_price and not _intro_drinks(fd.get("Intro")) and not priced_cups:
+    if not override and not intro_price and not _intro_drinks(fd.get("Intro")) and not priced_cups:
         intro = (fd.get("Intro") or "").strip()
         if not intro or intro.startswith(code):
             issues.append({"code": code, "type": "detail_incomplete",
