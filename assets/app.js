@@ -24,6 +24,12 @@ const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
 const SORTS = [["金額低→高", "price"], ["折扣高→低", "discount"], ["即將到期", "expiry"], ["最新上架", "newest"]];
 const PAGE = 60;
+// 手動置頂的特殊活動（英文字母代碼掃描抓不到的，如買一送一）；到期自動消失
+const MANUAL = [
+  { code: "FA264", name: "🔥 末日漢堡買1送1（限時3天）", items: "末日漢堡x2（黑色麵包＋咔啦雞腿排）",
+    price: 115, originalPrice: 230, discount: 5.0, mealPeriods: ["regular"],
+    channels: ["pickup", "delivery"], startDate: "2026-12-28", endDate: "2026-12-30", featured: true },
+];
 
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
                 period: null, channel: null, sort: "price", dedupe: true, shown: PAGE };
@@ -64,7 +70,7 @@ function filtered() {
     expiry: (a, b) => (a.endDate || "9999") < (b.endDate || "9999") ? -1 : 1,
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
   }[state.sort];
-  return { list: [...list].sort(by), before };
+  return { list: [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b)), before };
 }
 
 function chip(label, active, onClick, count, cls) {
@@ -113,7 +119,7 @@ async function copyText(t) {
 
 function card(c) {
   const el = document.createElement("article");
-  el.className = "card";
+  el.className = "card" + (c.featured ? " featured" : "");
   const periodTag = c.mealPeriods.length > 1 ? "全天候"
     : c.mealPeriods[0] === "breakfast" ? "早餐" : "正餐";
   const channelTag = c.channels.length > 1 ? "自取・外送"
@@ -218,7 +224,8 @@ async function init() {
   try {
     const res = await fetch("data/coupons.json");
     const data = await res.json();
-    ALL = data.coupons || [];
+    const today = new Date().toISOString().slice(0, 10);
+    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])];
     const d = new Date(data.updatedAt);
     $("#metaInfo").textContent =
       `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
