@@ -29,32 +29,63 @@
 
 <p class="fav-wrap" style="margin:8px 0 2px;text-align:center"><button type="button" id="favBtn" style="background:#ffd400;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)">❤️ 加入我的最愛</button></p>
 <script>
-(function(){var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
-var btn=document.getElementById('favBtn');
-var menu=document.createElement('div');
-menu.id='favMenu';menu.style.cssText='display:none;margin:8px auto 2px;text-align:center';
-menu.innerHTML='<button type="button" id="favAdd" style="background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;margin:2px">❤️ 加入我的最愛</button> <button type="button" id="favCopy" style="background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;margin:2px">📋 複製網址</button><div id="favToast" style="display:none;margin-top:6px;font-size:14px;font-weight:700"></div>';
-btn.parentNode.insertBefore(menu,btn.nextSibling);
-btn.addEventListener('click',function(){menu.style.display=menu.style.display==='none'?'block':'none';});
-document.getElementById('favAdd').addEventListener('click',function(){
-if(deferred){deferred.prompt();deferred=null;return;}
-var ua=navigator.userAgent,msg;
-if(/Line\//i.test(ua)){msg='你正在用 LINE 瀏覽器：
-點右上「⋯」→「用預設瀏覽器開啟」，再加入我的最愛；或點「複製網址」貼到 Safari／Chrome／Edge 開啟後加入。';}
-else if(/iPhone|iPad|iPod/.test(ua)){msg='加入我的最愛：
-點下方「分享」按鈕（方框加箭頭）→「加入主畫面」，之後點桌面圖示就能快速打開！';}
-else if(/Android/.test(ua)){msg='加入我的最愛：
-點瀏覽器右上「⋮」選單 →「加到主畫面」或「加入書籤」，之後就能快速打開！';}
-else if(/Mac/.test(ua)){msg='加入我的最愛：按 Cmd + D 加入書籤，之後就能快速打開！';}
-else{msg='加入我的最愛：按 Ctrl + D 加入書籤，之後就能快速打開！';}
-alert(msg);});
-document.getElementById('favCopy').addEventListener('click',function(){
+(function(){
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+var btn=document.getElementById('favBtn'); if(!btn) return;
+var ua=navigator.userAgent||'';
+var isLine=/Line\//i.test(ua), isIOS=/iPhone|iPad|iPod/.test(ua), isAndroid=/Android/.test(ua);
 var url=location.href.split('?')[0].split('#')[0];
-var toast=document.getElementById('favToast');
-function done(ok){toast.style.display='block';toast.textContent=ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 就能加入我的最愛':'複製失敗，請長按網址手動複製：'+url;}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});}else{fallback();}
-function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{done(document.execCommand('copy'));}catch(e){done(false);}document.body.removeChild(ta);}
-});})();
+var overlay=document.createElement('div');
+overlay.id='favOverlay'; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true'); overlay.setAttribute('aria-label','加入我的最愛');
+overlay.style.cssText='display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);padding:18px;box-sizing:border-box;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif';
+var steps='';
+function step(n,icon,text){return '<div style="display:flex;gap:12px;align-items:flex-start;text-align:left;margin:12px 0"><span style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#ffd400;color:#5b4300;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px">'+n+'</span><div style="font-size:17px;line-height:1.55;color:#222"><span style="font-size:22px;margin-right:6px">'+icon+'</span>'+text+'</div></div>';}
+var note='';
+if(isLine){
+ note='你正在用 <b>LINE 瀏覽器</b>，裡面不能直接加到主畫面，先用外部瀏覽器開啟：';
+ steps=step(1,'⋯','點右上角「<b>⋯</b>」')+step(2,'🌐','選「<b>用預設瀏覽器開啟</b>」')+step(3,'❤️','開啟後再點「<b>加入我的最愛</b>」，照步驟加到主畫面');
+}else if(isIOS){
+ note='用 <b>Safari</b> 開啟時，照下面加到主畫面：';
+ steps=step(1,'⬆️','點下方「<b>分享</b>」按鈕（方框加箭頭）')+step(2,'➕','往下滑選「<b>加入主畫面</b>」')+step(3,'✅','點右上「<b>新增</b>」，桌面就會出現圖示');
+}else if(isAndroid){
+ note='照下面把本站加到手機主畫面：';
+ steps=step(1,'⋮','點瀏覽器右上「<b>⋮</b>」選單')+step(2,'📱','選「<b>安裝並建立捷徑</b>」或「<b>加到主畫面</b>」')+step(3,'✅','點「<b>新增／安裝</b>」，桌面就會出現圖示');
+}else{
+ note='照下面把本站加入書籤：';
+ steps=step(1,'⭐','點網址列右邊的「<b>星星</b>」圖示')+step(2,'🔖','確認名稱後點「<b>完成／儲存</b>」')+step(3,'❤️','之後從書籤列就能快速打開');
+}
+overlay.innerHTML='<div style="background:#fff;border-radius:22px;max-width:430px;width:100%;max-height:92vh;overflow:auto;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center;position:relative">'
++'<button type="button" id="favClose" aria-label="關閉" style="position:absolute;top:10px;right:12px;border:0;background:#f1f1f1;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer;color:#333">✕</button>'
++'<div style="font-size:42px;line-height:1">❤️</div><h2 style="margin:8px 0 6px;font-size:24px;color:#222">加入我的最愛</h2>'
++'<p style="margin:0 0 6px;font-size:16px;line-height:1.6;color:#444">'+note+'</p>'
++steps
++'<button type="button" id="favInstall" style="display:none;width:100%;background:#ffd400;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:13px;font-size:17px;font-weight:900;cursor:pointer;margin:8px 0 4px">🚀 立即安裝捷徑</button>'
++'<div style="display:flex;gap:10px;margin-top:12px"><button type="button" id="favCopy" style="flex:1;background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:12px 6px;font-size:16px;font-weight:900;cursor:pointer">📋 複製網址</button><button type="button" id="favShare" style="flex:1;background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:12px 6px;font-size:16px;font-weight:900;cursor:pointer">🔗 分享</button></div>'
++'<div id="favToast" style="display:none;margin-top:12px;background:#e8f5ee;color:#146c2e;border-radius:12px;padding:10px;font-size:15px;font-weight:800;line-height:1.5"></div>'
++'<p style="margin:12px 0 0;font-size:13px;color:#888;word-break:break-all">'+url+'</p></div>';
+document.body.appendChild(overlay);
+var toast=overlay.querySelector('#favToast');
+function showToast(t){toast.style.display='block';toast.textContent=t;}
+function open(){overlay.style.display='flex';toast.style.display='none';var ib=overlay.querySelector('#favInstall');ib.style.display=deferred?'block':'none';}
+function close(){overlay.style.display='none';}
+btn.addEventListener('click',open);
+overlay.querySelector('#favClose').addEventListener('click',close);
+overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+overlay.querySelector('#favInstall').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;close();}});
+function copyUrl(done){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done(ok);}
+}
+overlay.querySelector('#favCopy').addEventListener('click',function(){copyUrl(function(ok){showToast(ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 開啟後就能加入我的最愛':'複製失敗，請長按下方網址手動複製');});});
+overlay.querySelector('#favShare').addEventListener('click',function(){
+ var data={title:document.title,text:document.title,url:url};
+ if(navigator.share){navigator.share(data).catch(function(){});}
+ else{copyUrl(function(ok){showToast(ok?'✅ 網址已複製，可以貼給朋友了':'複製失敗，請長按下方網址手動複製');});}
+});
+})();
 </script>
   <p class="meta" id="metaInfo">資料載入中…</p>
 </header>
