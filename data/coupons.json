@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T00:46:50+08:00",
- "count": 830,
+ "updatedAt": "2026-12-30T01:00:10+08:00",
+ "count": 820,
  "coupons": [
   {
    "code": "15730",
@@ -705,22 +705,6 @@
    ],
    "startDate": "2026-05-20",
    "endDate": "2026-12-30"
-  },
-  {
-   "code": "16215",
-   "name": "初夏雙堡",
-   "items": "1個青花椒咔啦雞腿堡+1個咔啦雞腿堡+2杯冰無糖綠茶(小)",
-   "price": 183,
-   "originalPrice": 266,
-   "discount": 6.9,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-28"
   },
   {
    "code": "16216",
@@ -2754,38 +2738,6 @@
    ],
    "startDate": "2026-07-16",
    "endDate": "2027-01-31"
-  },
-  {
-   "code": "16450",
-   "name": "物理治療師元氣",
-   "items": "1個咔啦雞腿堡+4塊上校雞塊+1杯冰無糖綠茶(小)",
-   "price": 115,
-   "originalPrice": 177,
-   "discount": 6.5,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-22",
-   "endDate": "2026-12-28"
-  },
-  {
-   "code": "16451",
-   "name": "物理治療師時光",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻(6入)+1.25L百事可樂1瓶",
-   "price": 388,
-   "originalPrice": 623,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-22",
-   "endDate": "2026-12-28"
   },
   {
    "code": "16452",
@@ -5903,22 +5855,6 @@
    "endDate": "2027-01-31"
   },
   {
-   "code": "16689",
-   "name": "富邦產險浪漫",
-   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)",
-   "price": 159,
-   "originalPrice": 235,
-   "discount": 6.8,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-08-12",
-   "endDate": "2027-01-31"
-  },
-  {
    "code": "16692",
    "name": "全家福袋開運",
    "items": "6塊咔啦脆雞(桶)+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
@@ -7175,40 +7111,6 @@
    "endDate": "2027-03-31"
   },
   {
-   "code": "16784",
-   "name": "商業早中晚餐A",
-   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中",
-   "price": 109,
-   "originalPrice": 152,
-   "discount": 7.2,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-28"
-  },
-  {
-   "code": "16785",
-   "name": "商業早中晚餐B",
-   "items": "全天候供應)2個花生脆雞堡(小)+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中",
-   "price": 120,
-   "originalPrice": 170,
-   "discount": 7.1,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-28"
-  },
-  {
    "code": "16786",
    "name": "冬日限定暖心A",
    "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)",
@@ -7369,23 +7271,6 @@
    "endDate": "2027-03-31"
   },
   {
-   "code": "16796",
-   "name": "中華電信雙堡",
-   "items": "全天候供應)2個原味脆雞堡(小)+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中",
-   "price": 105,
-   "originalPrice": 150,
-   "discount": 7.0,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-28"
-  },
-  {
    "code": "16797",
    "name": "中華電信椒心",
    "items": "5塊青花椒香麻脆雞(桶)+2杯冰無糖綠茶(小)",
@@ -7418,23 +7303,6 @@
    "endDate": "2027-03-31"
   },
   {
-   "code": "16799",
-   "name": "街口支付雙堡",
-   "items": "全天候供應)1個花生脆雞堡(小)+1個原味脆雞堡+2杯冰無糖綠茶(小",
-   "price": 105,
-   "originalPrice": 187,
-   "discount": 5.6,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-28"
-  },
-  {
    "code": "16800",
    "name": "街口支付雙享",
    "items": "4塊咔啦脆雞+1份青花椒醬飯+2杯冰無糖綠茶(小)",
@@ -7449,40 +7317,6 @@
    ],
    "startDate": "2026-09-16",
    "endDate": "2027-03-31"
-  },
-  {
-   "code": "16801",
-   "name": "晨光好食客",
-   "items": "全天候供應)1個原味脆雞堡(小)+1份薯餅",
-   "price": 58,
-   "originalPrice": 96,
-   "discount": 6.0,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-17",
-   "endDate": "2026-12-28"
-  },
-  {
-   "code": "16802",
-   "name": "良晨花生好事",
-   "items": "全天候供應)1個花生脆雞堡(小)+1份薯餅",
-   "price": 66,
-   "originalPrice": 105,
-   "discount": 6.3,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-28"
   },
   {
    "code": "16803",
