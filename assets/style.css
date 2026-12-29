@@ -72,3 +72,5 @@ footer{max-width:720px;margin:0 auto;padding:16px;color:var(--muted);font-size:1
 .card.featured .items{font-size:17px}
 .card.featured .price{font-size:36px}
 .card.featured .code{font-size:34px}
+
+@media(min-width:641px){.sister{display:inline-flex;flex-direction:row;flex-wrap:wrap;justify-content:center;vertical-align:middle}.fav-wrap{display:inline-block;vertical-align:middle;margin:6px 0 0 8px!important}}
