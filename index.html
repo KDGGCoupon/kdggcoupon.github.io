@@ -102,6 +102,17 @@ overlay.querySelector('#favShare').addEventListener('click',function(){
            placeholder="搜尋餐點或代碼，例如：蛋撻、炸雞、16221">
   </div>
 
+  <details class="filter-group combo-box" id="comboBox">
+    <summary id="comboSummary">🎯 依組合找券：類別 → 品項 → 份數（點開使用）</summary>
+    <div class="combo-panel">
+      <p class="combo-hint">例：第一列「炸雞類／全部炸雞類／2 塊」＝找含 2 塊炸雞的券；再加一列「蛋撻類／原味蛋撻／1 顆」＝2 塊炸雞＋1 顆蛋撻。券裡多含飲料、薯條等其他東西沒關係，結果在下方列表。</p>
+      <div class="combo-presets" id="comboPresets"></div>
+      <div id="comboRows"></div>
+      <div class="combo-btns"><button type="button" class="combo-add" id="comboAddRow">＋ 再加一樣</button><button type="button" class="combo-clear" id="comboClear">清除組合</button></div>
+      <div class="combo-mode"><button type="button" id="comboModeExact" class="on">剛好這個份數</button><button type="button" id="comboModeAtLeast">至少這個份數</button></div>
+    </div>
+  </details>
+
   <details class="filter-group">
     <summary>🍗 熱門品項介紹（點開看）</summary>
     <div style="font-size:14px;line-height:1.7;color:#444">
