@@ -32,7 +32,7 @@ const MANUAL = [
 ];
 
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
-                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE };
+                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE, quick: null };
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
@@ -51,6 +51,57 @@ function deduped(list) {
   return [...seen.values()];
 }
 
+
+// 快速組合：由餐點文字解析炸雞塊數與蛋撻顆數（資料每日更新自動適用）
+const COUNT_DEFS = [
+  ["青花椒脆雞", /青花椒(?:香麻|咔啦)?脆雞|青花香麻脆雞/g],
+  ["咔啦脆雞", /咔啦脆雞|咔啦爆脆雞|\?啦脆雞/g],
+  ["桶雞", /(?<!脆)雞\(桶\)/g],
+  ["蛋撻", /(?:原味|北海道特濃牛奶)?蛋撻/g],
+];
+function parseCounts(items) {
+  let s = (" " + (items || "")).split("*")[0].replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
+  const counts = {}, used = [];
+  for (const [name, re] of COUNT_DEFS) {
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(s))) {
+      const a = m.index, b = a + m[0].length;
+      if (used.some(([x, y]) => a < y && b > x)) continue;
+      used.push([a, b]);
+      const pre = s.slice(Math.max(0, a - 9), a), post = s.slice(b, b + 12);
+      const pm = pre.match(/(\d+)\s*(塊|個|顆|份|盒|條|杯)?\s*$/);
+      let qty = pm ? parseInt(pm[1]) : 1, mm;
+      if ((mm = post.match(/^(?:禮盒)?\((\d+)入\)/))) qty *= parseInt(mm[1]);
+      else if (name === "蛋撻" && /^禮盒/.test(post)) qty *= 6;
+      else if ((mm = post.match(/^x(\d+)/))) qty = (pm ? qty : 1) * parseInt(mm[1]);
+      counts[name] = (counts[name] || 0) + qty;
+    }
+  }
+  return counts;
+}
+function annotateCounts(c) {
+  const counts = parseCounts(c.items);
+  c._chicken = (counts["青花椒脆雞"] || 0) + (counts["咔啦脆雞"] || 0) + (counts["桶雞"] || 0);
+  c._tart = counts["蛋撻"] || 0;
+  return c;
+}
+const QUICK = [
+  { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
+  { id: "c2", label: "🍗 2雞", sub: "2塊雞・塔不限", chicken: 2, tart: null },
+  { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
+  { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "2塊雞＋2顆塔", chicken: 2, tart: 2 },
+  { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
+  { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
+  { id: "c18t18", label: "🍗🥧 18雞18塔", sub: "18塊雞＋18顆塔", chicken: 18, tart: 18 },
+  { id: "king", label: "👑 折扣王", sub: "原價5折以下", king: true },
+];
+const priceRatio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : null;
+function matchQuick(c, q) {
+  if (c.featured) return false; // 手動置頂活動不計入快速組合
+  if (q.king) { const r = priceRatio(c); return r !== null && r <= 0.5; }
+  return c._chicken === q.chicken && (q.tart === null || c._tart === q.tart);
+}
+
 function filtered() {
   let list = ALL;
   if (state.q) {
@@ -62,18 +113,21 @@ function filtered() {
   if (state.price) list = list.filter((c) => c.price != null && c.price >= state.price[0] && c.price <= state.price[1]);
   if (state.period) list = list.filter((c) => c.mealPeriods.includes(state.period));
   if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
+  const quickDef = QUICK.find((x) => x.id === state.quick);
+  if (quickDef) list = list.filter((c) => matchQuick(c, quickDef));
   const before = list.length;
   if (state.dedupe) list = deduped(list);
   // 折扣%排行：特價 ÷ 原價，比例越低（折扣越大）越前面；無原價放最後
-  const ratio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : Infinity;
+  const ratio = (c) => priceRatio(c) ?? Infinity;
+  const sortKey = (quickDef && quickDef.king) ? "discountPct" : state.sort;
   const by = {
     price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
     discountPct: (a, b) => (ratio(a) - ratio(b)) || ((a.price ?? 1e9) - (b.price ?? 1e9)) || String(a.code).localeCompare(String(b.code)),
     expiry: (a, b) => (a.endDate || "9999") < (b.endDate || "9999") ? -1 : 1,
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
-  }[state.sort];
+  }[sortKey];
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
-  const sorted = state.sort === "discountPct"
+  const sorted = sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
   return { list: sorted, before };
@@ -87,7 +141,28 @@ function chip(label, active, onClick, count, cls) {
   return b;
 }
 
+function renderQuick() {
+  const box = $("#quickBtns"); if (!box) return;
+  box.innerHTML = "";
+  for (const q of QUICK) {
+    const n = deduped(ALL.filter((c) => matchQuick(c, q))).length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "qbtn" + (state.quick === q.id ? " active" : "");
+    b.innerHTML = q.label + `<small>${q.sub}・${n}張</small>`;
+    b.onclick = () => {
+      state.quick = state.quick === q.id ? null : q.id;
+      state.shown = PAGE;
+      if (typeof gtag === "function")
+        gtag("event", "quick_combo_click", { combo: q.label, site: location.hostname });
+      render();
+    };
+    box.append(b);
+  }
+}
+
 function renderChips() {
+  renderQuick();
   const ic = $("#itemChips"); ic.innerHTML = "";
   for (const [name, re] of ITEMS) {
     const n = ALL.filter((c) => re.test(hay(c))).length;
@@ -132,7 +207,7 @@ function card(c) {
     : c.channels[0] === "delivery" ? "外送" : "自取";
   el.innerHTML = `
     <div class="card-top"><div class="card-name"></div>
-      ${c.discount ? `<div class="discount">${c.discount} 折${c.price != null && c.originalPrice > 0 ? `（${Math.round(c.price / c.originalPrice * 100)}%）` : ""}</div>` : ""}</div>
+      ${(c.discount || priceRatio(c) !== null) ? `<div class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</div>` : ""}</div>
     <p class="items"></p>
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
     <div class="price-row">
@@ -170,11 +245,11 @@ function render() {
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
   $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
-  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel;
+  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.quick;
   const clear = $("#clearAll");
   clear.hidden = !active;
   clear.textContent = "清除全部" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
-    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
   $("#loadMore").hidden = list.length <= state.shown;
@@ -221,7 +296,7 @@ async function init() {
     state.dedupe = e.target.checked; state.shown = PAGE; render();
   });
   $("#clearAll").onclick = () => {
-    Object.assign(state, { q: "", price: null, period: null, channel: null, shown: PAGE });
+    Object.assign(state, { q: "", price: null, period: null, channel: null, quick: null, shown: PAGE });
     state.items.clear(); state.excludes.clear();
     $("#searchInput").value = "";
     render();
@@ -231,7 +306,7 @@ async function init() {
     const res = await fetch("data/coupons.json");
     const data = await res.json();
     const today = new Date().toISOString().slice(0, 10);
-    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])];
+    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map(annotateCounts);
     const d = new Date(data.updatedAt);
     $("#metaInfo").textContent =
       `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
