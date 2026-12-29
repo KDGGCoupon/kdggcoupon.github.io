@@ -32,8 +32,7 @@ const MANUAL = [
 ];
 
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
-                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE,
-                combo: [], comboActive: false, comboMode: "exact" };
+                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE };
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
@@ -52,114 +51,6 @@ function deduped(list) {
   return [...seen.values()];
 }
 
-// ===== 下拉組合篩選（類別 → 品項 → 份數；摺疊區塊，點開才啟用）=====
-const COMBO_CATALOG = {
- "漢堡類":[
-  ["全部漢堡",null,"個"],["咔啦雞腿堡",/咔啦雞腿堡/g,"個"],["花生熔岩咔啦雞腿堡",/花生熔岩咔啦雞腿堡/g,"個"],
-  ["青花椒咔啦雞腿堡",/青花椒(?:香麻)?咔啦雞腿堡|青花椒雞腿堡/g,"個"],["雙層咔啦雞腿堡",/雙層咔啦雞腿堡/g,"個"],
-  ["原味脆雞堡",/原味脆雞堡/g,"個"],["花生脆雞堡",/花生脆雞堡/g,"個"],["末日漢堡",/末日漢堡/g,"個"]],
- "炸雞類":[
-  ["全部炸雞類",null,"塊"],["咔啦脆雞",/咔啦脆雞/g,"塊"],["青花椒脆雞",/青花椒(?:香麻|咔啦)脆雞/g,"塊"],
-  ["爆脆無骨雞腿霸",/爆脆無骨雞腿霸/g,"條"],["義式香草紙包雞",/香草紙包雞/g,"份"],["炸雞（未標口味・桶）",/(?<!脆)雞\(桶\)/g,"塊"]],
- "蛋撻類":[["全部蛋撻",null,"顆"],["原味蛋撻",/原味蛋撻|蛋撻/g,"顆"]],
- "點心類":[
-  ["全部點心",null,"份"],["上校雞塊",/上校雞塊/g,"塊"],["雙色轉轉QQ球",/雙色轉轉QQ球/g,"顆"],
-  ["香酥脆薯",/香酥脆薯/g,"份"],["薯餅",/薯餅/g,"份"],["魚圈圈",/[鱈]?魚圈圈/g,"份"]],
- "飯類":[["全部飯類",null,"份"],["雞汁風味飯",/雞汁風味飯/g,"份"],["蒜香白醬脆雞飯",/蒜香白醬脆雞飯/g,"份"],["青花椒醬脆雞飯",/青花椒醬脆雞飯/g,"份"]]
-};
-// 特定品項優先比對，避免「花生熔岩咔啦雞腿堡」同時被算成咔啦雞腿堡
-const COMBO_ORDER=["花生熔岩咔啦雞腿堡","青花椒咔啦雞腿堡","雙層咔啦雞腿堡","咔啦雞腿堡","原味脆雞堡","花生脆雞堡","末日漢堡",
-"青花椒脆雞","咔啦脆雞","爆脆無骨雞腿霸","義式香草紙包雞","炸雞（未標口味・桶）","原味蛋撻",
-"上校雞塊","雙色轉轉QQ球","香酥脆薯","薯餅","魚圈圈","雞汁風味飯","蒜香白醬脆雞飯","青花椒醬脆雞飯"];
-const COMBO_DEF={}; for(const cat in COMBO_CATALOG) for(const [n,re,u] of COMBO_CATALOG[cat]) if(re) COMBO_DEF[n]={cat,re,unit:u};
-
-function parseComboCounts(items){
-  let s=(" "+items).split("*")[0].replace(/蛋塔/g,"蛋撻").replace(/卡啦/g,"咔啦");
-  const counts={}, used=[];
-  for(const name of COMBO_ORDER){
-    const {re}=COMBO_DEF[name]; re.lastIndex=0; let m;
-    while((m=re.exec(s))){
-      const a=m.index,b=a+m[0].length;
-      if(used.some(([x,y])=>a<y&&b>x)) continue;
-      used.push([a,b]);
-      const pre=s.slice(Math.max(0,a-9),a), post=s.slice(b,b+12);
-      const pm=pre.match(/(\d+)\s*(塊|個|顆|份|盒|條|杯)?\s*$/);
-      let qty=pm?parseInt(pm[1]):1;
-      let mm;
-      if(mm=post.match(/^(?:禮盒)?\((\d+)入\)/)) qty=qty*parseInt(mm[1]);
-      else if(name==="原味蛋撻"&&/^禮盒/.test(post)) qty=qty*6;
-      else if(mm=post.match(/^分享盒\((\d+)塊\)/)) qty=parseInt(mm[1]);
-      else if(mm=post.match(/^(\d+)塊x(\d+)/)) qty=parseInt(mm[1])*parseInt(mm[2]);
-      else if(mm=post.match(/^x(\d+)/)) qty=(pm?qty:1)*parseInt(mm[1]);
-      counts[name]=(counts[name]||0)+qty;
-    }
-  }
-  return counts;
-}
-function comboCounts(c){ if(!c._comboCounts) c._comboCounts=parseComboCounts(c.items); return c._comboCounts; }
-function comboCatTotal(c,cat){let t=0;const counts=comboCounts(c);for(const n in counts)if(COMBO_DEF[n]&&COMBO_DEF[n].cat===cat)t+=counts[n];return t;}
-function comboMatch(c){
-  return state.combo.every(k=>{
-    const have=k.item.startsWith("全部")?comboCatTotal(c,k.cat):(comboCounts(c)[k.item]||0);
-    return state.comboMode==="exact"?have===k.qty:have>=k.qty;
-  });
-}
-function syncComboFromDom(){
-  const rowsEl=$("#comboRows");
-  state.combo=[...rowsEl.children].map(r=>({cat:r.querySelector(".combo-cat").value,
-    item:r.querySelector(".combo-item").value,qty:+r.querySelector(".combo-q").value}));
-}
-function comboChanged(){ syncComboFromDom(); state.comboActive=true; state.shown=PAGE; render(); }
-function makeComboRow(cat="炸雞類",item="全部炸雞類",qty=2){
-  const rowsEl=$("#comboRows");
-  const div=document.createElement("div");div.className="combo-row";
-  div.innerHTML=`<div><label>① 類別</label><select class="combo-cat"></select></div>
-   <div><label>② 品項</label><select class="combo-item"></select></div>
-   <div class="combo-qty"><label>③ 份數</label><select class="combo-q"></select></div>
-   <button type="button" class="combo-del" title="移除這列">✕</button>`;
-  const catSel=div.querySelector(".combo-cat"),itemSel=div.querySelector(".combo-item"),qSel=div.querySelector(".combo-q");
-  for(const c in COMBO_CATALOG)catSel.add(new Option(c,c));
-  catSel.value=cat;
-  const fillItems=()=>{itemSel.innerHTML="";for(const [n] of COMBO_CATALOG[catSel.value])itemSel.add(new Option(n,n));};
-  fillItems(); if([...itemSel.options].some(o=>o.value===item))itemSel.value=item;
-  const fillQty=()=>{const cur=qSel.value||qty;const unit=(COMBO_CATALOG[catSel.value].find(x=>x[0]===itemSel.value)||[])[2]||"份";
-    qSel.innerHTML="";for(const n of [1,2,3,4,5,6,8,9,10,12,16,20])qSel.add(new Option(n+" "+unit,n));
-    qSel.value=[...qSel.options].some(o=>o.value==cur)?cur:1;};
-  fillQty(); qSel.value=qty;
-  catSel.onchange=()=>{fillItems();fillQty();comboChanged();};
-  itemSel.onchange=()=>{fillQty();comboChanged();};
-  qSel.onchange=comboChanged;
-  div.querySelector(".combo-del").onclick=()=>{if(rowsEl.children.length>1)div.remove();comboChanged();};
-  rowsEl.append(div);
-}
-function resetComboRows(rows=[["炸雞類","全部炸雞類",2]]){
-  $("#comboRows").innerHTML="";
-  rows.forEach(r=>makeComboRow(...r));
-  syncComboFromDom();
-}
-function initCombo(){
-  const box=$("#comboBox"); if(!box) return;
-  resetComboRows();
-  const PRESETS=[["2塊炸雞類",[["炸雞類","全部炸雞類",2]]],
-   ["1炸雞＋1蛋撻",[["炸雞類","全部炸雞類",1],["蛋撻類","原味蛋撻",1]]],
-   ["1漢堡＋1蛋撻",[["漢堡類","全部漢堡",1],["蛋撻類","原味蛋撻",1]]],
-   ["2個咔啦雞腿堡",[["漢堡類","咔啦雞腿堡",2]]],
-   ["6顆蛋撻",[["蛋撻類","原味蛋撻",6]]]];
-  const pEl=$("#comboPresets");
-  for(const [label,rows] of PRESETS){const b=document.createElement("button");b.type="button";b.className="combo-preset";b.textContent=label;
-    b.onclick=()=>{resetComboRows(rows);state.comboActive=true;state.shown=PAGE;render();};pEl.append(b);}
-  $("#comboAddRow").onclick=()=>{makeComboRow("蛋撻類","原味蛋撻",1);comboChanged();};
-  $("#comboClear").onclick=()=>{state.comboActive=false;resetComboRows();state.shown=PAGE;render();};
-  const mE=$("#comboModeExact"),mA=$("#comboModeAtLeast");
-  const setMode=(mode)=>{state.comboMode=mode;mE.classList.toggle("on",mode==="exact");mA.classList.toggle("on",mode==="atleast");
-    if(state.comboActive){state.shown=PAGE;render();}};
-  mE.onclick=()=>setMode("exact"); mA.onclick=()=>setMode("atleast");
-  // 點開才啟用預設組合；收起不取消，摘要會標示篩選中
-  box.addEventListener("toggle",()=>{
-    if(box.open && !state.comboActive){state.comboActive=true;syncComboFromDom();state.shown=PAGE;render();}
-  });
-}
-
 function filtered() {
   let list = ALL;
   if (state.q) {
@@ -171,7 +62,6 @@ function filtered() {
   if (state.price) list = list.filter((c) => c.price != null && c.price >= state.price[0] && c.price <= state.price[1]);
   if (state.period) list = list.filter((c) => c.mealPeriods.includes(state.period));
   if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
-  if (state.comboActive && state.combo.length) list = list.filter(comboMatch);
   const before = list.length;
   if (state.dedupe) list = deduped(list);
   // 折扣%排行：特價 ÷ 原價，比例越低（折扣越大）越前面；無原價放最後
@@ -280,15 +170,11 @@ function render() {
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
   $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
-  const comboSummary=$("#comboSummary");
-  if(comboSummary) comboSummary.textContent = state.comboActive && state.combo.length
-    ? `🎯 組合篩選中：${state.combo.map(k=>`${k.item} ${k.qty}`).join("＋")}（${state.comboMode==="exact"?"剛好":"至少"}，點開修改）`
-    : "🎯 依組合找券：類別 → 品項 → 份數（點開使用）";
-  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.comboActive;
+  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel;
   const clear = $("#clearAll");
   clear.hidden = !active;
   clear.textContent = "清除全部" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
-    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.comboActive ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
   $("#loadMore").hidden = list.length <= state.shown;
@@ -328,7 +214,6 @@ function initBanner() {
 
 async function init() {
   initBanner();
-  initCombo();
   $("#searchInput").addEventListener("input", (e) => {
     state.q = e.target.value.trim(); state.shown = PAGE; render();
   });
@@ -338,8 +223,6 @@ async function init() {
   $("#clearAll").onclick = () => {
     Object.assign(state, { q: "", price: null, period: null, channel: null, shown: PAGE });
     state.items.clear(); state.excludes.clear();
-    state.comboActive = false; resetComboRows();
-    const comboBox=$("#comboBox"); if(comboBox) comboBox.open=false;
     $("#searchInput").value = "";
     render();
   };
