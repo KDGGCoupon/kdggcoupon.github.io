@@ -40,7 +40,7 @@ main{max-width:720px;margin:0 auto;padding:12px}
 .items{margin:8px 0;color:#333;line-height:1.55;word-break:break-word}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag{background:#f0f0f0;border-radius:6px;padding:2px 8px;font-size:12px;color:#555}
-.price-row{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.price-row{display:flex;align-items:baseline;gap:6px 10px;margin:8px 0;flex-wrap:wrap}.price-row .price,.price-row .orig,.price-row .dates{white-space:nowrap}
 .price{font-size:26px;font-weight:800;color:var(--red)}
 .orig{color:var(--muted);text-decoration:line-through}
 .dates{color:var(--muted);font-size:13px}
