@@ -26,6 +26,19 @@
   <h1>肯德基優惠碼</h1>
   <p class="subtitle">吃炸雞要省錢，來找肯德雞雞</p>
   <p class="sister"><a href="https://psk.kdggcoupon.com/">🍕 必勝客優惠碼看這裡 →</a><a href="https://deals.kdggcoupon.com/">🎁 其他優惠總整理 →</a></p>
+
+<p class="fav-wrap" style="margin:8px 0 2px;text-align:center"><button type="button" id="favBtn" style="background:#ffd400;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)">❤️ 加入我的最愛</button></p>
+<script>
+(function(){var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+document.getElementById('favBtn').addEventListener('click',function(){
+if(deferred){deferred.prompt();deferred=null;return;}
+var ua=navigator.userAgent,msg;
+if(/iPhone|iPad|iPod/.test(ua)){msg='加入我的最愛：\n點下方「分享」按鈕（方框加箭頭）→「加入主畫面」，之後點桌面圖示就能快速打開！';}
+else if(/Android/.test(ua)){msg='加入我的最愛：\n點瀏覽器右上「⋮」選單 →「加到主畫面」或「加入書籤」，之後就能快速打開！';}
+else if(/Mac/.test(ua)){msg='加入我的最愛：按 Cmd + D 加入書籤，之後就能快速打開！';}
+else{msg='加入我的最愛：按 Ctrl + D 加入書籤，之後就能快速打開！';}
+alert(msg);});})();
+</script>
   <p class="meta" id="metaInfo">資料載入中…</p>
 </header>
 
