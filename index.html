@@ -30,14 +30,31 @@
 <p class="fav-wrap" style="margin:8px 0 2px;text-align:center"><button type="button" id="favBtn" style="background:#ffd400;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)">❤️ 加入我的最愛</button></p>
 <script>
 (function(){var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
-document.getElementById('favBtn').addEventListener('click',function(){
+var btn=document.getElementById('favBtn');
+var menu=document.createElement('div');
+menu.id='favMenu';menu.style.cssText='display:none;margin:8px auto 2px;text-align:center';
+menu.innerHTML='<button type="button" id="favAdd" style="background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;margin:2px">❤️ 加入我的最愛</button> <button type="button" id="favCopy" style="background:#fff;color:#5b4300;border:2px solid #e6b800;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;margin:2px">📋 複製網址</button><div id="favToast" style="display:none;margin-top:6px;font-size:14px;font-weight:700"></div>';
+btn.parentNode.insertBefore(menu,btn.nextSibling);
+btn.addEventListener('click',function(){menu.style.display=menu.style.display==='none'?'block':'none';});
+document.getElementById('favAdd').addEventListener('click',function(){
 if(deferred){deferred.prompt();deferred=null;return;}
 var ua=navigator.userAgent,msg;
-if(/iPhone|iPad|iPod/.test(ua)){msg='加入我的最愛：\n點下方「分享」按鈕（方框加箭頭）→「加入主畫面」，之後點桌面圖示就能快速打開！';}
-else if(/Android/.test(ua)){msg='加入我的最愛：\n點瀏覽器右上「⋮」選單 →「加到主畫面」或「加入書籤」，之後就能快速打開！';}
+if(/Line\//i.test(ua)){msg='你正在用 LINE 瀏覽器：
+點右上「⋯」→「用預設瀏覽器開啟」，再加入我的最愛；或點「複製網址」貼到 Safari／Chrome／Edge 開啟後加入。';}
+else if(/iPhone|iPad|iPod/.test(ua)){msg='加入我的最愛：
+點下方「分享」按鈕（方框加箭頭）→「加入主畫面」，之後點桌面圖示就能快速打開！';}
+else if(/Android/.test(ua)){msg='加入我的最愛：
+點瀏覽器右上「⋮」選單 →「加到主畫面」或「加入書籤」，之後就能快速打開！';}
 else if(/Mac/.test(ua)){msg='加入我的最愛：按 Cmd + D 加入書籤，之後就能快速打開！';}
 else{msg='加入我的最愛：按 Ctrl + D 加入書籤，之後就能快速打開！';}
-alert(msg);});})();
+alert(msg);});
+document.getElementById('favCopy').addEventListener('click',function(){
+var url=location.href.split('?')[0].split('#')[0];
+var toast=document.getElementById('favToast');
+function done(ok){toast.style.display='block';toast.textContent=ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 就能加入我的最愛':'複製失敗，請長按網址手動複製：'+url;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{done(document.execCommand('copy'));}catch(e){done(false);}document.body.removeChild(ta);}
+});})();
 </script>
   <p class="meta" id="metaInfo">資料載入中…</p>
 </header>
