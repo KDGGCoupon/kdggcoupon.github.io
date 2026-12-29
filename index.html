@@ -67,20 +67,21 @@ overlay.innerHTML='<div style="background:#fff;border-radius:22px;max-width:430p
 document.body.appendChild(overlay);
 var toast=overlay.querySelector('#favToast');
 function showToast(t){toast.style.display='block';toast.textContent=t;}
-function open(){overlay.style.display='flex';toast.style.display='none';var ib=overlay.querySelector('#favInstall');ib.style.display=deferred?'block':'none';}
+function trackFav(n){if(typeof gtag==='function')gtag('event',n,{site:location.hostname});}
+function open(){trackFav('add_favorite_click');overlay.style.display='flex';toast.style.display='none';var ib=overlay.querySelector('#favInstall');ib.style.display=deferred?'block':'none';}
 function close(){overlay.style.display='none';}
 btn.addEventListener('click',open);
 overlay.querySelector('#favClose').addEventListener('click',close);
 overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-overlay.querySelector('#favInstall').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;close();}});
+overlay.querySelector('#favInstall').addEventListener('click',function(){trackFav('add_favorite_install');if(deferred){deferred.prompt();deferred=null;close();}});
 function copyUrl(done){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){fallback();});}
  else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done(ok);}
 }
-overlay.querySelector('#favCopy').addEventListener('click',function(){copyUrl(function(ok){showToast(ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 開啟後就能加入我的最愛':'複製失敗，請長按下方網址手動複製');});});
-overlay.querySelector('#favShare').addEventListener('click',function(){
+overlay.querySelector('#favCopy').addEventListener('click',function(){trackFav('add_favorite_copy');copyUrl(function(ok){showToast(ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 開啟後就能加入我的最愛':'複製失敗，請長按下方網址手動複製');});});
+overlay.querySelector('#favShare').addEventListener('click',function(){trackFav('add_favorite_share');
  var data={title:document.title,text:document.title,url:url};
  if(navigator.share){navigator.share(data).catch(function(){});}
  else{copyUrl(function(ok){showToast(ok?'✅ 網址已複製，可以貼給朋友了':'複製失敗，請長按下方網址手動複製');});}
