@@ -22,7 +22,7 @@ const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "�
 const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$200 以上", [201, 1e9]]];
 const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
-const SORTS = [["金額低→高", "price"], ["折扣高→低", "discount"], ["即將到期", "expiry"], ["最新上架", "newest"]];
+const SORTS = [["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
 const PAGE = 60;
 // 手動置頂的特殊活動（英文字母代碼掃描抓不到的，如買一送一）；到期自動消失
 const MANUAL = [
@@ -64,13 +64,19 @@ function filtered() {
   if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
   const before = list.length;
   if (state.dedupe) list = deduped(list);
+  // 折扣%排行：特價 ÷ 原價，比例越低（折扣越大）越前面；無原價放最後
+  const ratio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : Infinity;
   const by = {
     price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
-    discount: (a, b) => (a.discount ?? 99) - (b.discount ?? 99),
+    discountPct: (a, b) => (ratio(a) - ratio(b)) || ((a.price ?? 1e9) - (b.price ?? 1e9)) || String(a.code).localeCompare(String(b.code)),
     expiry: (a, b) => (a.endDate || "9999") < (b.endDate || "9999") ? -1 : 1,
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
   }[state.sort];
-  return { list: [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b)), before };
+  // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
+  const sorted = state.sort === "discountPct"
+    ? [...list].sort(by)
+    : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
+  return { list: sorted, before };
 }
 
 function chip(label, active, onClick, count, cls) {
@@ -126,7 +132,7 @@ function card(c) {
     : c.channels[0] === "delivery" ? "外送" : "自取";
   el.innerHTML = `
     <div class="card-top"><div class="card-name"></div>
-      ${c.discount ? `<div class="discount">${c.discount} 折</div>` : ""}</div>
+      ${c.discount ? `<div class="discount">${c.discount} 折${c.price != null && c.originalPrice > 0 ? `（${Math.round(c.price / c.originalPrice * 100)}%）` : ""}</div>` : ""}</div>
     <p class="items"></p>
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
     <div class="price-row">
