@@ -24,7 +24,7 @@ const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
 const SORTS = [["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
 const PAGE = 60;
-// 手動置頂的特殊活動（英文字母代碼掃描抓不到的，如買一送一）；到期自動消失
+// 手動置頂的特殊活動；到期自動消失
 const MANUAL = [
   { code: "FA264", name: "🔥 末日漢堡買1送1（限時3天）", items: "末日漢堡x2（黑色麵包＋咔啦雞腿排）",
     price: 115, originalPrice: 230, discount: 5.0, mealPeriods: ["regular"],
