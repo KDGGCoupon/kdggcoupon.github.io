@@ -95,7 +95,7 @@ const QUICK = [
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
   { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
-  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人前5＋多人前5", king: true },
+  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・多人・點心精選", king: true },
 ];
 
 // CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
@@ -121,29 +121,23 @@ function cpParse(items){
   return out;
 }
 function cpRank(){
-  const rows=[];
-  for(const c of ALL){
-    if(c.featured||c.price==null) continue;
-    if(/點心盒|QQ球|群星盒|雞塊|雞汁風味飯/.test(c.items)) continue;
-    const p=cpParse(c.items);
-    if((p["雞汁風味飯"]||0)>1) continue;
-    if(!/咔啦脆雞|咔啦雞腿堡|雞\(桶\)/.test(c.items)) continue;
-    if(!Object.keys(p).every(k=>k in CP_VAL)) continue;
-    const v=Object.entries(p).reduce((a,[k,q])=>a+CP_VAL[k]*q,0);
-    rows.push({c,cp:v/c.price,v,p});
-  }
-  const best=new Map();
-  for(const r of rows){
-    const k=Object.entries(r.p).sort().map(([a,b])=>a+"x"+b).join("|");
-    const prev=best.get(k);
-    if(!prev||r.c.price<prev.c.price||(r.c.price===prev.c.price&&(r.c.endDate||"")>(prev.c.endDate||""))) best.set(k,r);
-  }
-  const all=[...best.values()].sort((a,b)=>b.cp-a.cp);
-  const personal=all.filter(r=>r.c.price<=200).slice(0,5);
-  const multi=all.filter(r=>r.c.price>200).slice(0,5);
+  const curated={
+    "個人":["27331","15730","16927","16835","50475"],
+    "多人":["16863","50497","50565","16873","16575"],
+    "點心":["16597","27330","16221","27410","16222"]
+  };
   const map=new Map();
-  personal.forEach((r,i)=>map.set(r.c.code,{...r,label:"個人"+(i+1)}));
-  multi.forEach((r,i)=>map.set(r.c.code,{...r,label:"多人"+(i+1)}));
+  for(const [cat,codes] of Object.entries(curated)){
+    let i=0;
+    for(const code of codes){
+      const c=ALL.find(x=>x.code===code);
+      if(!c) continue;
+      i++;
+      const p=cpParse(c.items.replace(/【點心盒E:2顆原味蛋撻】/g,"2顆原味蛋撻"));
+      const v=Object.entries(p).reduce((a,[k,q])=>a+(CP_VAL[k]||0)*q,0)||c.price;
+      map.set(code,{c,cp:v/c.price,v,p,label:cat+i});
+    }
+  }
   return map;
 }
 let CP_MAP=null;
@@ -191,7 +185,7 @@ function filtered() {
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
   const sorted = (quickDef && quickDef.king)
     ? [...list].sort((a, b) => { const la=CP_MAP.get(a.code).label, lb=CP_MAP.get(b.code).label;
-        return (la.startsWith("個人")?0:1)-(lb.startsWith("個人")?0:1) || la.localeCompare(lb); })
+        const ord=x=>x.startsWith("個人")?0:x.startsWith("多人")?1:2; return ord(la)-ord(lb) || la.localeCompare(lb); })
     : sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
