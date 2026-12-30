@@ -213,11 +213,20 @@ function chip(label, active, onClick, count, cls) {
 function renderQuick() {
   const box = $("#quickBtns"); if (!box) return;
   box.innerHTML = "";
+  // 我的口袋名單：快速組合上方自己一排（整排寬）
+  let pocketRow = $("#pocketRow");
+  if (!pocketRow) {
+    pocketRow = document.createElement("div");
+    pocketRow.id = "pocketRow"; pocketRow.className = "pocket-row";
+    const sec = box.closest("section") || box;
+    sec.parentNode.insertBefore(pocketRow, sec);
+  }
+  pocketRow.innerHTML = "";
   for (const q of QUICK) {
     const n = deduped(ALL.filter((c) => matchQuick(c, q))).length;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "qbtn" + (state.quick === q.id ? " active" : "");
+    b.className = "qbtn" + (q.pocket ? " pocket-qbtn" : "") + (state.quick === q.id ? " active" : "");
     b.innerHTML = q.label + `<small>${q.sub}・${n}張</small>`;
     b.onclick = () => {
       state.quick = state.quick === q.id ? null : q.id;
@@ -226,7 +235,7 @@ function renderQuick() {
         gtag("event", "quick_combo_click", { combo: q.label, site: location.hostname });
       render();
     };
-    box.append(b);
+    (q.pocket ? pocketRow : box).append(b);
   }
 }
 

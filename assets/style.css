@@ -97,3 +97,7 @@ main{padding:10px}
 .dedupe-row{padding:9px 12px;margin:6px 0}
 .chip{padding:6px 11px}
 .qbtn{padding:8px 5px}
+
+/* 我的口袋名單：快速組合上方整排 */
+.pocket-row{margin:14px 0 -6px}
+.pocket-row .pocket-qbtn{width:100%;height:auto}
