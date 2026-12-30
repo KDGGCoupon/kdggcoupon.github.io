@@ -58,6 +58,7 @@ const COUNT_DEFS = [
   ["咔啦脆雞", /咔啦脆雞|咔啦爆脆雞|\?啦脆雞/g],
   ["桶雞", /(?<!脆)雞\(桶\)/g],
   ["蛋撻", /(?:原味|北海道特濃牛奶)?蛋撻/g],
+  ["咔啦雞腿堡", /咔啦雞腿堡/g],
 ];
 function parseCounts(items) {
   let s = (" " + (items || "")).split("*")[0].replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
@@ -83,6 +84,7 @@ function annotateCounts(c) {
   const counts = parseCounts(c.items);
   c._chicken = (counts["青花椒脆雞"] || 0) + (counts["咔啦脆雞"] || 0) + (counts["桶雞"] || 0);
   c._tart = counts["蛋撻"] || 0;
+  c._burger = counts["咔啦雞腿堡"] || 0;
   return c;
 }
 const QUICK = [
@@ -92,14 +94,14 @@ const QUICK = [
   { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "2塊雞＋2顆塔", chicken: 2, tart: 2 },
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
-  { id: "c18t18", label: "🍗🥧 18雞18塔", sub: "18塊雞＋18顆塔", chicken: 18, tart: 18 },
-  { id: "king", label: "👑 折扣王", sub: "原價5折以下", king: true },
+  { id: "c1b1", label: "🍗🍔 1雞1堡", sub: "1塊雞＋1個咔啦雞腿堡", chicken: 1, tart: null, burger: 1 },
+  { id: "king", label: "👑 折扣王", sub: "原價5.1折以下", king: true },
 ];
 const priceRatio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : null;
 function matchQuick(c, q) {
   if (c.featured) return false; // 手動置頂活動不計入快速組合
-  if (q.king) { const r = priceRatio(c); return r !== null && r <= 0.5; }
-  return c._chicken === q.chicken && (q.tart === null || c._tart === q.tart);
+  if (q.king) { const r = priceRatio(c); return r !== null && r <= 0.51; }
+  return c._chicken === q.chicken && (q.tart === null || c._tart === q.tart) && (q.burger == null || c._burger === q.burger);
 }
 
 function filtered() {
