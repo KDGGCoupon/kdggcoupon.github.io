@@ -124,7 +124,7 @@ function cpRank(){
   const rows=[];
   for(const c of ALL){
     if(c.featured||c.price==null) continue;
-    if(/點心盒|QQ球|群星盒/.test(c.items)) continue;
+    if(/點心盒|QQ球|群星盒|雞塊|雞汁風味飯/.test(c.items)) continue;
     const p=cpParse(c.items);
     if((p["雞汁風味飯"]||0)>1) continue;
     if(!/咔啦脆雞|咔啦雞腿堡|雞\(桶\)/.test(c.items)) continue;
