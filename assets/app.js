@@ -239,7 +239,7 @@ function card(c) {
       orderBtn.innerHTML = "代碼已複製，貼上即可 ✓<small>已複製 " + c.code + "，在官網優惠券頁貼上輸入</small>";
       orderBtn.classList.add("done");
     }
-    window.open("https://www.kfcclub.com.tw/coupon", "_blank", "noopener");
+    window.open("https://revw.shop/track/clicks/9452/c627c2bc9b0622d8fa8dec23d62e9e44246b4bcd63b2a0f90e64b70771401de3c021e7e5593c99616c?subid_1=https%3A%2F%2Fwww.kfcclub.com.tw%2Fcoupon&t=https%253A%252F%252Fwww.kfcclub.com.tw%252Fcoupon", "_blank", "noopener");
   };
   return el;
 }
