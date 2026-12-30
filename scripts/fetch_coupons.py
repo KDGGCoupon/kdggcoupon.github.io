@@ -106,6 +106,43 @@ def verified_override(code, fd):
     return None
 
 
+# 「買X送Y」券的 Intro 原價／市價只指其中一部分，不是整組原價，
+# 直接當 originalPrice 會出現特價>=原價（2026-12-30 查證）：
+# - 27377/27394：單點紙包雞=NT$131 送蛋撻+綠茶(小)(市價NT$82)，
+#   82 是贈品價值，整組原價 131+82=213（同內容 16351/16559/16609
+#   官網原價皆為 213 佐證）。
+# - 16486/16505：漢堡+綠茶=NT$138(原價NT$138) 送脆薯(小)(省NT$41)，
+#   138 是付費餐原價，整組原價 138+41=179。
+# - 16411/16416：買10顆QQ球送10顆=NT$59(原價NT$59)，59 是 10 顆
+#   原價（16412 的 10顆+綠茶原價 92=59+33 佐證），整組原價 118。
+# 僅在售價與解析原價都與查證當下相同時套用，官網 Intro 一變就
+# 不再套用，回到解析值並由下方 orig<=price 防呆處理。
+ORIGINAL_PRICE_OVERRIDES = {
+    "27377": {"price": 131, "parsed_orig": 82, "original": 213},
+    "27394": {"price": 131, "parsed_orig": 82, "original": 213},
+    "16486": {"price": 138, "parsed_orig": 138, "original": 179},
+    "16505": {"price": 138, "parsed_orig": 138, "original": 179},
+    "16411": {"price": 59, "parsed_orig": 59, "original": 118},
+    "16416": {"price": 59, "parsed_orig": 59, "original": 118},
+}
+
+
+def fix_original_price(code, price, orig):
+    """修正部分原價誤當整組原價；無法查證時寧可不顯示原價。
+
+    原價<=售價代表 Intro 的原價／市價只指贈品或付費部分（如上），
+    顯示出來會變成 16.0 折之類的荒謬折扣、也污染折扣%排行，
+    故查證更正表以外的這類券一律 originalPrice=None、不計折扣。
+    官網日後若改成整組原價（>售價），會自動恢復顯示。
+    """
+    override = ORIGINAL_PRICE_OVERRIDES.get(str(code))
+    if override and price == override["price"] and orig == override["parsed_orig"]:
+        return override["original"]
+    if orig and price and orig <= price:
+        return None
+    return orig
+
+
 def parse_intro(intro):
     """從 Intro 解析餐點內容、價格、原價。例：咔啦脆雞x6+原味蛋撻x6 $399(原價$720)
 
@@ -215,6 +252,7 @@ def build_coupon(code, voucher, today, today_date):
     if override:
         price = override["price"]
         items = override["items"]
+    orig = fix_original_price(code, price, orig)
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None

@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-30T01:00:10+08:00",
- "count": 820,
+ "updatedAt": "2026-12-30T08:43:33+08:00",
+ "count": 795,
  "coupons": [
   {
    "code": "15730",
@@ -2167,8 +2167,8 @@
    "name": "特賣會圓形",
    "items": "買10顆雙色轉轉QQ球 送10顆雙色轉轉QQ球",
    "price": 59,
-   "originalPrice": 59,
-   "discount": null,
+   "originalPrice": 118,
+   "discount": 5.0,
    "mealPeriods": [
     "regular"
    ],
@@ -2247,8 +2247,8 @@
    "name": "悠遊卡熱銷",
    "items": "買10顆雙色轉轉QQ球 送10顆雙色轉轉QQ球",
    "price": 59,
-   "originalPrice": 59,
-   "discount": null,
+   "originalPrice": 118,
+   "discount": 5.0,
    "mealPeriods": [
     "regular"
    ],
@@ -2433,23 +2433,6 @@
    ],
    "startDate": "2026-09-09",
    "endDate": "2027-01-31"
-  },
-  {
-   "code": "16430",
-   "name": "Yahoo一日三餐",
-   "items": "1個花生脆雞堡+2份薯餅+(5選1):經典冰奶茶或可樂(中)或七喜(中)或冰檸檬紅茶(中)或無糖綠茶(中)",
-   "price": 99,
-   "originalPrice": 183,
-   "discount": 5.4,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-09",
-   "endDate": "2026-12-29"
   },
   {
    "code": "16431",
@@ -3256,8 +3239,8 @@
    "name": "特賣會七夕",
    "items": "買1個青花椒香麻咔啦雞腿堡+1杯冰無糖綠茶(小) 送1份香酥脆薯(小)",
    "price": 138,
-   "originalPrice": 138,
-   "discount": null,
+   "originalPrice": 179,
+   "discount": 7.7,
    "mealPeriods": [
     "regular"
    ],
@@ -3544,8 +3527,8 @@
    "name": "遠傳送薯條",
    "items": "買A餐:1個青花椒香麻咔啦雞腿堡+1杯無糖綠茶(小) 送1份香酥脆薯(小)",
    "price": 138,
-   "originalPrice": 138,
-   "discount": null,
+   "originalPrice": 179,
+   "discount": 7.7,
    "mealPeriods": [
     "regular"
    ],
@@ -5855,6 +5838,22 @@
    "endDate": "2027-01-31"
   },
   {
+   "code": "16689",
+   "name": "富邦產險浪漫",
+   "items": "1份香草紙包雞+1塊咔啦脆雞+1杯冰無糖綠茶(小)",
+   "price": 159,
+   "originalPrice": 235,
+   "discount": 6.8,
+   "mealPeriods": [
+    "regular"
+   ],
+   "channels": [
+    "pickup"
+   ],
+   "startDate": "2026-08-12",
+   "endDate": "2027-01-31"
+  },
+  {
    "code": "16692",
    "name": "全家福袋開運",
    "items": "6塊咔啦脆雞(桶)+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
@@ -5901,22 +5900,6 @@
    ],
    "startDate": "2026-12-02",
    "endDate": "2027-06-30"
-  },
-  {
-   "code": "16708",
-   "name": "台新銀行午茶",
-   "items": "【點心盒E:2顆原味蛋撻】+1瓶1.25L可樂",
-   "price": 89,
-   "originalPrice": 144,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
   },
   {
    "code": "16709",
@@ -6031,39 +6014,6 @@
    "endDate": "2027-03-31"
   },
   {
-   "code": "16716",
-   "name": "寶島眼鏡快樂",
-   "items": "5塊咔啦脆雞(桶)+8塊上校雞塊+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
-   "price": 388,
-   "originalPrice": 619,
-   "discount": 6.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-03",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16717",
-   "name": "遠雄一日三餐",
-   "items": "2個原味脆雞堡+2杯冰無糖綠茶(小)",
-   "price": 99,
-   "originalPrice": 178,
-   "discount": 5.6,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-09",
-   "endDate": "2026-12-29"
-  },
-  {
    "code": "16718",
    "name": "遠雄送金繽紛",
    "items": "6塊咔啦脆雞(桶)+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+【點心盒E:2顆原味蛋撻】+2杯冰無糖綠茶(小)",
@@ -6078,155 +6028,6 @@
    ],
    "startDate": "2026-11-10",
    "endDate": "2027-02-28"
-  },
-  {
-   "code": "16720",
-   "name": "超狂雙堡A",
-   "items": "2個原味脆雞堡+2杯冰無糖綠茶(小)",
-   "price": 99,
-   "originalPrice": 178,
-   "discount": 5.6,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16721",
-   "name": "超狂雙堡B",
-   "items": "2個花生脆雞堡+2杯冰無糖綠茶(小)",
-   "price": 111,
-   "originalPrice": 196,
-   "discount": 5.7,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16722",
-   "name": "超狂雙堡C",
-   "items": "2個原味脆雞堡+2份薯餅",
-   "price": 118,
-   "originalPrice": 192,
-   "discount": 6.1,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16723",
-   "name": "超狂雙堡D",
-   "items": "2個花生脆雞堡+2份薯餅",
-   "price": 133,
-   "originalPrice": 210,
-   "discount": 6.3,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16724",
-   "name": "超狂雙堡E",
-   "items": "2個原味脆雞堡+2個草苺起司冰淇淋大福",
-   "price": 158,
-   "originalPrice": 222,
-   "discount": 7.1,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16725",
-   "name": "中秋雙雞A",
-   "items": "2塊咔啦脆雞+1份香草紙包雞+8塊上校雞塊+ 【點心盒E:2顆原味蛋撻】",
-   "price": 300,
-   "originalPrice": 469,
-   "discount": 6.4,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16726",
-   "name": "中秋雙雞B",
-   "items": "4塊咔啦脆雞+1份香草紙包雞",
-   "price": 300,
-   "originalPrice": 415,
-   "discount": 7.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16727",
-   "name": "台新銀行冠軍",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯百事可樂(小)",
-   "price": 156,
-   "originalPrice": 248,
-   "discount": 6.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16728",
-   "name": "台新銀行美味",
-   "items": "1塊青花椒香麻脆雞+1個咔啦雞腿堡+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 160,
-   "originalPrice": 255,
-   "discount": 6.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
   },
   {
    "code": "16729",
@@ -6245,38 +6046,6 @@
    "endDate": "2027-04-30"
   },
   {
-   "code": "16730",
-   "name": "台新銀行快樂",
-   "items": "1塊青花椒香麻脆雞+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 99,
-   "originalPrice": 160,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16731",
-   "name": "台新銀行開心",
-   "items": "1個咔啦雞腿堡+1顆原味蛋撻+1杯百事可樂(小)",
-   "price": 109,
-   "originalPrice": 177,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
    "code": "16732",
    "name": "台新銀行簡單",
    "items": "6塊咔啦脆雞(桶)+2份香酥脆薯(小)",
@@ -6291,38 +6060,6 @@
    ],
    "startDate": "2026-09-03",
    "endDate": "2027-04-30"
-  },
-  {
-   "code": "16733",
-   "name": "Cmoney好運",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯冰無糖綠茶(中)",
-   "price": 158,
-   "originalPrice": 253,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16734",
-   "name": "Cmoney奇蹟",
-   "items": "1塊咔啦脆雞+1份香草紙包雞+1杯無糖綠茶(小)",
-   "price": 158,
-   "originalPrice": 235,
-   "discount": 6.7,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
   },
   {
    "code": "16735",
@@ -6501,118 +6238,6 @@
    "endDate": "2027-04-30"
   },
   {
-   "code": "16746",
-   "name": "新竹購物節26A",
-   "items": "8塊上校雞塊+1顆草苺起司冰淇淋大福+1杯冰無糖紅茶(小)",
-   "price": 109,
-   "originalPrice": 186,
-   "discount": 5.9,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16747",
-   "name": "新竹購物節26B",
-   "items": "2塊青花椒香麻脆雞+2塊咔啦脆雞+【點心盒E:2顆原味蛋撻】+1瓶1.25L可樂",
-   "price": 299,
-   "originalPrice": 441,
-   "discount": 6.8,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16748",
-   "name": "新竹購物節26C",
-   "items": "1個咔啦雞腿堡+1份香酥脆薯(大)+1杯冰無糖紅茶(小)",
-   "price": 135,
-   "originalPrice": 194,
-   "discount": 7.0,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16749",
-   "name": "新竹購物節26D",
-   "items": "2塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒E:2顆原味蛋撻】+2杯冰無糖紅茶(小)",
-   "price": 288,
-   "originalPrice": 433,
-   "discount": 6.7,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16750",
-   "name": "諮商心理師26A",
-   "items": "1塊咔啦脆雞+8塊上校雞塊+1杯冰無糖紅茶(小)",
-   "price": 120,
-   "originalPrice": 202,
-   "discount": 5.9,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-03",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16751",
-   "name": "諮商心理師26B",
-   "items": "1個咔啦雞腿堡+1份香酥脆薯(大)+1杯冰無糖紅茶(小)",
-   "price": 135,
-   "originalPrice": 194,
-   "discount": 7.0,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-03",
-   "endDate": "2026-12-29"
-  },
-  {
-   "code": "16752",
-   "name": "諮商心理師26C",
-   "items": "【2塊青花椒香麻脆雞+3塊咔啦脆雞(桶)】+【點心盒E:2顆原味蛋撻】+超蝦點心拼盤(黃金超蝦塊+魚圈圈+雙色轉轉QQ球+薯條(大))+2杯立頓檸檬風味紅茶(小)",
-   "price": 489,
-   "originalPrice": 776,
-   "discount": 6.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-03",
-   "endDate": "2026-12-29"
-  },
-  {
    "code": "16753",
    "name": "宏泰人壽絕讚",
    "items": "1塊咔啦脆雞+1個花生熔岩咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
@@ -6675,22 +6300,6 @@
    ],
    "startDate": "2026-10-14",
    "endDate": "2027-03-31"
-  },
-  {
-   "code": "16757",
-   "name": "特賣會入秋",
-   "items": "1塊咔啦脆雞+1個咔啦雞腿堡+1個原味蛋撻+1杯可樂(小)",
-   "price": 156,
-   "originalPrice": 248,
-   "discount": 6.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-02",
-   "endDate": "2026-12-29"
   },
   {
    "code": "16758",
@@ -10790,23 +10399,6 @@
    "endDate": "2027-01-10"
   },
   {
-   "code": "26931",
-   "name": "寵物公園99",
-   "items": "2個原味脆雞堡+2杯冰無糖綠茶(小)",
-   "price": 99,
-   "originalPrice": 178,
-   "discount": 5.6,
-   "mealPeriods": [
-    "breakfast",
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-03",
-   "endDate": "2026-12-29"
-  },
-  {
    "code": "26932",
    "name": "寵物公園炸雞餐",
    "items": "5塊雞(桶)+8塊上校雞塊+1份香酥脆薯(小)+2杯冰無糖綠茶(小)",
@@ -11932,8 +11524,8 @@
    "name": "香味四溢1送2",
    "items": "單點買1份香草紙包雞送1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 131,
-   "originalPrice": 82,
-   "discount": null,
+   "originalPrice": 213,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -12204,8 +11796,8 @@
    "name": "宜睿智慧特餐",
    "items": "單點買1份香草紙包雞送1顆原味蛋撻+1杯冰無糖綠茶(小)",
    "price": 131,
-   "originalPrice": 82,
-   "discount": null,
+   "originalPrice": 213,
+   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
