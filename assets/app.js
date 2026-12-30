@@ -95,12 +95,72 @@ const QUICK = [
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
   { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
-  { id: "king", label: "👑 折扣王・站長推薦", sub: "5.1折以下＋1堡1塔$95以下", king: true },
+  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人前5＋多人前5", king: true },
 ];
+
+// CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
+const CP_VAL = {"咔啦雞腿堡":95,"雙層咔啦雞腿堡":145,"花生熔岩咔啦雞腿堡":127,"青花椒咔啦雞腿堡":105,"原味脆雞堡":56,"花生脆雞堡":65,
+"咔啦脆雞":62,"咔啦脆雞(桶)":62,"青花椒香麻脆雞":62,"青花椒咔啦脆雞":62,"青花椒香麻脆雞(桶)":62,"雞(桶)":62,
+"爆脆無骨雞腿霸":62,"爆脆無骨雞腿霸(不辣)":62,"香草紙包雞":131,"原味蛋撻":42.8,"原味蛋撻禮盒":257,"原味蛋撻禮盒(6入)":257,
+"原味蛋撻(6入)":257,"原味蛋撻(12入)":257,"薯餅":40,"香酥脆薯(小)":41,"香酥脆薯(中)":52,"香酥脆薯(大)":69,"薯條(大))":69,
+"上校雞塊":12.25,"上校雞塊分享盒(20塊)":210,"雙色轉轉QQ球":5.9,"玉米濃湯(小)":15,"玉米濃湯(大)":20,"雞汁風味飯":50,
+"冰無糖綠茶(小)":10,"冰無糖綠茶(中)":12,"冰無糖紅茶(小)":10,"冰無糖紅茶(中)":12,"百事可樂(小)":10,"百事可樂(中)":12,
+"無糖綠茶(小)":10,"無糖綠茶(中)":12,"1.25L可樂乙瓶":10,"瓶1.25L可樂":10,"魚圈圈":59,"鱈魚圈圈":59,"紅藜燕麥脆雞粥":48,"黃金超蝦塊":19.7};
+function cpParse(items){
+  const out={};
+  const s=items.replace(/【[^:：]*[:：]/g,"").replace(/】/g,"");
+  for(let part of s.split("+")){
+    part=part.trim(); if(!part) continue;
+    if(part.startsWith("1.25L")){out["1.25L可樂乙瓶"]=(out["1.25L可樂乙瓶"]||0)+1;continue;}
+    let m=part.match(/^(.+?)x(\d+)$/);
+    if(m){out[m[1].trim()]=(out[m[1].trim()]||0)+ +m[2];continue;}
+    m=part.match(/^(\d+(?:\.\d+)?)\s*(?:塊|顆|個|份|杯|盒|條|支)?\s*(.+)$/);
+    const qty=m?parseFloat(m[1]):1, name=(m?m[2]:part).trim();
+    out[name]=(out[name]||0)+qty;
+  }
+  return out;
+}
+function cpRank(){
+  const rows=[];
+  for(const c of ALL){
+    if(c.featured||c.price==null) continue;
+    if(/點心盒|QQ球|群星盒/.test(c.items)) continue;
+    const p=cpParse(c.items);
+    if((p["雞汁風味飯"]||0)>1) continue;
+    if(!/咔啦脆雞|咔啦雞腿堡|雞\(桶\)/.test(c.items)) continue;
+    if(!Object.keys(p).every(k=>k in CP_VAL)) continue;
+    const v=Object.entries(p).reduce((a,[k,q])=>a+CP_VAL[k]*q,0);
+    rows.push({c,cp:v/c.price,v,p});
+  }
+  const best=new Map();
+  for(const r of rows){
+    const k=Object.entries(r.p).sort().map(([a,b])=>a+"x"+b).join("|");
+    const prev=best.get(k);
+    if(!prev||r.c.price<prev.c.price||(r.c.price===prev.c.price&&(r.c.endDate||"")>(prev.c.endDate||""))) best.set(k,r);
+  }
+  const all=[...best.values()].sort((a,b)=>b.cp-a.cp);
+  const personal=all.filter(r=>r.c.price<=200).slice(0,5);
+  const multi=all.filter(r=>r.c.price>200).slice(0,5);
+  const map=new Map();
+  personal.forEach((r,i)=>map.set(r.c.code,{...r,label:"個人"+(i+1)}));
+  multi.forEach((r,i)=>map.set(r.c.code,{...r,label:"多人"+(i+1)}));
+  return map;
+}
+let CP_MAP=null;
+function cpUnit(r){
+  const parts=[];
+  const alloc=(val,qty)=>Math.round(r.c.price*(val/r.v)/qty);
+  for(const [k,q] of Object.entries(r.p)){
+    if(/雞腿堡/.test(k)) parts.push("🍔 漢堡約 $"+alloc(CP_VAL[k]*q,q));
+    else if(/咔啦脆雞|雞\(桶\)/.test(k)) parts.push("🍗 炸雞約 $"+alloc(CP_VAL[k]*q,q)+(q>1?"/塊":""));
+    else if(/原味蛋撻/.test(k)){const tq=q*(/禮盒|\(12入\)|\(6入\)/.test(k)?6:1);parts.push("🥧 蛋撻約 $"+alloc(CP_VAL[k]*q,tq)+(tq>1?"/顆":""));}
+  }
+  return [...new Set(parts)].join(" ・ ");
+}
 const priceRatio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : null;
 function matchQuick(c, q) {
   if (c.featured) return false; // 手動置頂活動不計入快速組合
-  if (q.king) { const r = priceRatio(c); return (r !== null && r <= 0.51) || (c._burger === 1 && c._tart === 1 && c.price != null && c.price <= 95); }
+  if (q.king) { if(!CP_MAP) CP_MAP=cpRank(); return CP_MAP.has(c.code); }
   return (q.chicken === null || c._chicken === q.chicken) && (q.tart === null || c._tart === q.tart) && (q.burger == null || c._burger === q.burger);
 }
 
@@ -129,9 +189,9 @@ function filtered() {
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
   }[sortKey];
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
-  const isRec = (c) => c._burger === 1 && c._tart === 1 && c.price != null && c.price <= 95;
   const sorted = (quickDef && quickDef.king)
-    ? [...list].sort((a, b) => (isRec(b) ? 1 : 0) - (isRec(a) ? 1 : 0) || by(a, b))
+    ? [...list].sort((a, b) => { const la=CP_MAP.get(a.code).label, lb=CP_MAP.get(b.code).label;
+        return (la.startsWith("個人")?0:1)-(lb.startsWith("個人")?0:1) || la.localeCompare(lb); })
     : sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
@@ -214,6 +274,7 @@ function card(c) {
     <div class="card-top"><div class="card-name"></div>
       ${(c.discount || priceRatio(c) !== null) ? `<div class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</div>` : ""}</div>
     <p class="items"></p>
+    ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
     <div class="price-row">
       ${c.price != null ? `<span class="price">$${c.price}</span>` : ""}
