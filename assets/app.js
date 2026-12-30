@@ -95,12 +95,12 @@ const QUICK = [
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
   { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
-  { id: "king", label: "👑 折扣王", sub: "原價5.1折以下", king: true },
+  { id: "king", label: "👑 折扣王・站長推薦", sub: "5.1折以下＋1堡1塔$95以下", king: true },
 ];
 const priceRatio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : null;
 function matchQuick(c, q) {
   if (c.featured) return false; // 手動置頂活動不計入快速組合
-  if (q.king) { const r = priceRatio(c); return r !== null && r <= 0.51; }
+  if (q.king) { const r = priceRatio(c); return (r !== null && r <= 0.51) || (c._burger === 1 && c._tart === 1 && c.price != null && c.price <= 95); }
   return (q.chicken === null || c._chicken === q.chicken) && (q.tart === null || c._tart === q.tart) && (q.burger == null || c._burger === q.burger);
 }
 
