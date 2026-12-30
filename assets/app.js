@@ -87,7 +87,14 @@ function annotateCounts(c) {
   c._burger = counts["咔啦雞腿堡"] || 0;
   return c;
 }
+// 我的口袋名單：收藏存手機 localStorage，上限20
+const POCKET_KEY="kdgg_pocket";
+function pocketList(){try{const a=JSON.parse(localStorage.getItem(POCKET_KEY)||"[]");return Array.isArray(a)?a.slice(0,20):[];}catch{return[];}}
+function pocketSave(a){try{localStorage.setItem(POCKET_KEY,JSON.stringify(a.slice(0,20)));}catch{}}
+function pocketHas(code){return pocketList().includes(code);}
+function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=>x!==code);else{a.unshift(code);a=a.slice(0,20);}pocketSave(a);return a;}
 const QUICK = [
+  { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
   { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
   { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
   { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
@@ -153,7 +160,9 @@ function cpUnit(r){
 }
 const priceRatio = (c) => (c.price != null && c.originalPrice > 0) ? c.price / c.originalPrice : null;
 function matchQuick(c, q) {
+  if (q.pocket) return pocketHas(c.code);
   if (c.featured) return false; // 手動置頂活動不計入快速組合
+  if (false) return pocketHas(c.code);
   if (q.king) { if(!CP_MAP) CP_MAP=cpRank(); return CP_MAP.has(c.code); }
   return (q.chicken === null || c._chicken === q.chicken) && (q.tart === null || c._tart === q.tart) && (q.burger == null || c._burger === q.burger);
 }
@@ -183,7 +192,8 @@ function filtered() {
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
   }[sortKey];
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
-  const sorted = (quickDef && quickDef.king)
+  const sorted = (quickDef && quickDef.pocket) ? [...list].sort((a,b)=>pocketList().indexOf(a.code)-pocketList().indexOf(b.code))
+    : (quickDef && quickDef.king)
     ? [...list].sort((a, b) => { const la=CP_MAP.get(a.code).label, lb=CP_MAP.get(b.code).label;
         const ord=x=>x.startsWith("單人")?0:x.startsWith("多人")?1:2; return ord(la)-ord(lb) || la.localeCompare(lb); })
     : sortKey === "discountPct"
@@ -265,7 +275,7 @@ function card(c) {
   const channelTag = c.channels.length > 1 ? "自取・外送"
     : c.channels[0] === "delivery" ? "外送" : "自取";
   el.innerHTML = `
-    <div class="card-top"><div class="card-name"></div>
+    <div class="card-top"><div class="card-name"></div><button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
       ${(c.discount || priceRatio(c) !== null) ? `<div class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</div>` : ""}</div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
@@ -280,6 +290,10 @@ function card(c) {
     <button class="order-btn">前往點餐 ↗<small>同時複製代碼，到官網貼上即可</small></button>`;
   el.querySelector(".card-name").textContent = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
+  const pocketBtn = el.querySelector(".pocket-btn");
+  const syncPocket = () => { const on = pocketHas(c.code); pocketBtn.textContent = on ? "★" : "☆"; pocketBtn.classList.toggle("on", on); pocketBtn.setAttribute("aria-label", on ? "從我的口袋名單移除" : "加入我的口袋名單"); };
+  syncPocket();
+  pocketBtn.onclick = () => { pocketToggle(c.code); if (state.quick === "pocket") render(); else { syncPocket(); renderQuick(); } };
   const copyBtn = el.querySelector(".copy-btn");
   copyBtn.onclick = async () => {
     if (await copyText(c.code)) {
@@ -313,7 +327,9 @@ function render() {
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
   $("#loadMore").hidden = list.length <= state.shown;
-  $("#emptyMsg").hidden = list.length > 0;
+  const emptyEl = $("#emptyMsg");
+  emptyEl.hidden = list.length > 0;
+  if (!list.length) emptyEl.textContent = state.quick === "pocket" ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。" : "找不到符合的優惠券，試著清除部分篩選。";
 }
 
 function initBanner() {
