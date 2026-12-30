@@ -99,5 +99,5 @@ main{padding:10px}
 .qbtn{padding:8px 5px}
 
 /* 我的口袋名單：快速組合上方整排 */
-.pocket-row{margin:14px 0 -6px}
+.pocket-row{margin:12px 0 10px}
 .pocket-row .pocket-qbtn{width:100%;height:auto}

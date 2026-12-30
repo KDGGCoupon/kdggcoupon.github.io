@@ -213,13 +213,14 @@ function chip(label, active, onClick, count, cls) {
 function renderQuick() {
   const box = $("#quickBtns"); if (!box) return;
   box.innerHTML = "";
-  // 我的口袋名單：快速組合上方自己一排（整排寬）
+  // ⭐ 我的口袋名單：搜尋框上方自己一排（最上面）
   let pocketRow = $("#pocketRow");
   if (!pocketRow) {
     pocketRow = document.createElement("div");
     pocketRow.id = "pocketRow"; pocketRow.className = "pocket-row";
-    const sec = box.closest("section") || box;
-    sec.parentNode.insertBefore(pocketRow, sec);
+    const sb = document.querySelector(".searchbar");
+    if (sb && sb.parentNode) sb.parentNode.insertBefore(pocketRow, sb);
+    else { const sec = box.closest("section") || box; sec.parentNode.insertBefore(pocketRow, sec); }
   }
   pocketRow.innerHTML = "";
   for (const q of QUICK) {
