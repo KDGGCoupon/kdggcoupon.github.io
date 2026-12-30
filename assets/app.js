@@ -145,9 +145,9 @@ function cpUnit(r){
   const parts=[];
   const alloc=(val,qty)=>{const n=Math.round(r.c.price*(val/r.v)/qty); return isFinite(n)?n:Math.round(r.c.price/qty);};
   for(const [k,q] of Object.entries(r.p)){
-    if(/雞腿堡/.test(k)) parts.push("🍔 漢堡約 $"+alloc(CP_VAL[k]*q,q));
-    else if(/咔啦脆雞|雞\(桶\)/.test(k)) parts.push("🍗 炸雞約 $"+alloc(CP_VAL[k]*q,q)+(q>1?"/塊":""));
-    else if(/原味蛋撻/.test(k)){const tq=q*(/禮盒|\(12入\)|\(6入\)/.test(k)?6:1);parts.push("🥧 蛋撻約 $"+alloc(CP_VAL[k]*q,tq)+(tq>1?"/顆":""));}
+    if(/雞腿堡/.test(k)) parts.push("🍔 漢堡約 $"+alloc((CP_VAL[k]||62)*q,q));
+    else if(/咔啦脆雞|雞\(桶\)/.test(k)) parts.push("🍗 炸雞約 $"+alloc((CP_VAL[k]||62)*q,q)+(q>1?"/塊":""));
+    else if(/原味蛋撻/.test(k)){const tq=q*(/禮盒|\(12入\)|\(6入\)/.test(k)?6:1);parts.push("🥧 蛋撻約 $"+alloc((CP_VAL[k]||42.8)*q,tq)+(tq>1?"/顆":""));}
   }
   return [...new Set(parts)].join(" ・ ");
 }
