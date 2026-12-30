@@ -129,7 +129,10 @@ function filtered() {
     newest: (a, b) => (b.startDate || "") < (a.startDate || "") ? -1 : 1,
   }[sortKey];
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
-  const sorted = sortKey === "discountPct"
+  const isRec = (c) => c._burger === 1 && c._tart === 1 && c.price != null && c.price <= 95;
+  const sorted = (quickDef && quickDef.king)
+    ? [...list].sort((a, b) => (isRec(b) ? 1 : 0) - (isRec(a) ? 1 : 0) || by(a, b))
+    : sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
   return { list: sorted, before };
