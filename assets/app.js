@@ -89,10 +89,10 @@ function annotateCounts(c) {
 }
 const QUICK = [
   { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
-  { id: "c2", label: "🍗 2雞", sub: "2塊雞・塔不限", chicken: 2, tart: null },
   { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
   { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "2塊雞＋2顆塔", chicken: 2, tart: 2 },
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
+  { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
   { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
   { id: "king", label: "👑 折扣王", sub: "原價5.1折以下", king: true },
