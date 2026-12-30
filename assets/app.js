@@ -391,7 +391,7 @@ async function init() {
   try {
     const res = await fetch("data/coupons.json");
     const data = await res.json();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map(annotateCounts);
     const d = new Date(data.updatedAt);
     $("#metaInfo").textContent =
