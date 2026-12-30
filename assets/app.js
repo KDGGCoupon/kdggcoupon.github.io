@@ -122,7 +122,7 @@ function cpParse(items){
 }
 function cpRank(){
   const curated={
-    "個人":["27331","15730","16927","16835","50475"],
+    "單人":["27331","15730","16927","16835","50475"],
     "多人":["16863","50497","50565","16873","16575"],
     "點心":["16597","27330","16221","27410","16222"]
   };
@@ -133,7 +133,7 @@ function cpRank(){
       const c=ALL.find(x=>x.code===code);
       if(!c) continue;
       i++;
-      const p=cpParse(c.items.replace(/【點心盒E:2顆原味蛋撻】/g,"2顆原味蛋撻"));
+      const p=cpParse(c.items.replace(/【點心盒E:2顆原味蛋撻】/g,"2顆原味蛋撻").replace(/"\(外送服務費39元\)外送\/外帶 ?/g,"").replace(/"/g,"").replace(/\(3盒\)/g,""));
       const v=Object.entries(p).reduce((a,[k,q])=>a+(CP_VAL[k]||0)*q,0)||c.price;
       map.set(code,{c,cp:v/c.price,v,p,label:cat+i});
     }
@@ -143,7 +143,7 @@ function cpRank(){
 let CP_MAP=null;
 function cpUnit(r){
   const parts=[];
-  const alloc=(val,qty)=>Math.round(r.c.price*(val/r.v)/qty);
+  const alloc=(val,qty)=>{const n=Math.round(r.c.price*(val/r.v)/qty); return isFinite(n)?n:Math.round(r.c.price/qty);};
   for(const [k,q] of Object.entries(r.p)){
     if(/雞腿堡/.test(k)) parts.push("🍔 漢堡約 $"+alloc(CP_VAL[k]*q,q));
     else if(/咔啦脆雞|雞\(桶\)/.test(k)) parts.push("🍗 炸雞約 $"+alloc(CP_VAL[k]*q,q)+(q>1?"/塊":""));
@@ -185,7 +185,7 @@ function filtered() {
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
   const sorted = (quickDef && quickDef.king)
     ? [...list].sort((a, b) => { const la=CP_MAP.get(a.code).label, lb=CP_MAP.get(b.code).label;
-        const ord=x=>x.startsWith("個人")?0:x.startsWith("多人")?1:2; return ord(la)-ord(lb) || la.localeCompare(lb); })
+        const ord=x=>x.startsWith("單人")?0:x.startsWith("多人")?1:2; return ord(la)-ord(lb) || la.localeCompare(lb); })
     : sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
