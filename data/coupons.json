@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-30T08:43:33+08:00",
- "count": 795,
+ "updatedAt": "2026-12-31T01:00:25+08:00",
+ "count": 778,
  "coupons": [
   {
    "code": "15730",
@@ -657,166 +657,6 @@
    ],
    "startDate": "2026-06-17",
    "endDate": "2027-01-31"
-  },
-  {
-   "code": "16212",
-   "name": "夏天雙堡",
-   "items": "1個原味脆雞堡+1個花生脆雞堡+2杯冰無糖綠茶(小)",
-   "price": 126,
-   "originalPrice": 187,
-   "discount": 6.7,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-21",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16213",
-   "name": "夏天雙冠",
-   "items": "1塊青花椒咔啦脆雞+1個咔啦脆雞+2顆原味蛋撻",
-   "price": 152,
-   "originalPrice": 247,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16214",
-   "name": "夏天雙人",
-   "items": "上校雞塊分享盒(20塊)+【點心盒E:2顆原味蛋撻】 +【點心盒E:2顆原味蛋撻】",
-   "price": 258,
-   "originalPrice": 406,
-   "discount": 6.4,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16216",
-   "name": "最強食雞",
-   "items": "2個咔啦脆雞+1顆原味蛋撻+2個咔啦脆雞+1顆原味蛋撻",
-   "price": 244,
-   "originalPrice": 382,
-   "discount": 6.4,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16217",
-   "name": "夏日金囍",
-   "items": "1份雙色轉轉QQ球+1杯冰無糖綠茶(小)",
-   "price": 38,
-   "originalPrice": 92,
-   "discount": 4.1,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16218",
-   "name": "夏午霸氣",
-   "items": "1塊爆脆無骨雞腿霸+1杯冰無糖綠茶(小)",
-   "price": 54,
-   "originalPrice": 104,
-   "discount": 5.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16219",
-   "name": "夏午海味",
-   "items": "黃金超蝦塊3塊+1杯冰無糖綠茶(小)",
-   "price": 54,
-   "originalPrice": 92,
-   "discount": 5.9,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16220",
-   "name": "夏午茶杯",
-   "items": "1杯經典冰奶茶或1杯冰無糖綠茶(中)或1杯立頓檸檬風味紅茶(中)或1杯百事可樂(中)或1杯七喜(中){5選2}(原)",
-   "price": 38,
-   "originalPrice": null,
-   "discount": null,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16221",
-   "name": "夏午薯日",
-   "items": "1份香酥脆薯(小)+1杯冰無糖綠茶(小)",
-   "price": 33,
-   "originalPrice": 74,
-   "discount": 4.5,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16222",
-   "name": "夏午魚樂",
-   "items": "1個鱈魚圈圈+1杯冰無糖綠茶(小)",
-   "price": 40,
-   "originalPrice": 92,
-   "discount": 4.3,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-05-20",
-   "endDate": "2026-12-30"
   },
   {
    "code": "16224",
@@ -1587,54 +1427,6 @@
    "endDate": "2027-01-31"
   },
   {
-   "code": "16351",
-   "name": "新光銀行絕讚",
-   "items": "1份香草紙包雞+1顆原味蛋撻+1杯冰無糖綠茶(小)",
-   "price": 129,
-   "originalPrice": 213,
-   "discount": 6.1,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-01",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16352",
-   "name": "新光銀行10件",
-   "items": "4塊咔啦脆雞+1盒原味蛋撻禮盒(6入)",
-   "price": 355,
-   "originalPrice": 578,
-   "discount": 6.1,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-01",
-   "endDate": "2026-12-30"
-  },
-  {
-   "code": "16353",
-   "name": "新光銀行好康",
-   "items": "1個原味脆雞堡+【點心盒B:10顆雙色轉轉QQ球+1份香酥脆薯(小)】 +1杯冰無糖綠茶(小)",
-   "price": 111,
-   "originalPrice": 189,
-   "discount": 5.9,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-01",
-   "endDate": "2026-12-30"
-  },
-  {
    "code": "16356",
    "name": "中華電信仲夏",
    "items": "5塊青花椒香麻脆雞(桶)+2杯冰無糖綠茶(小)",
@@ -2067,22 +1859,6 @@
    "endDate": "2027-01-31"
   },
   {
-   "code": "16405",
-   "name": "遠傳仲夏導",
-   "items": "5塊咔啦脆雞(桶)+【群星盒H:4塊上校雞塊+1顆原味蛋撻+1份香酥脆薯(小)】+2杯冰無糖綠茶(小)",
-   "price": 350,
-   "originalPrice": 560,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-16",
-   "endDate": "2026-12-31"
-  },
-  {
    "code": "16406",
    "name": "Goodlife金夏",
    "items": "2塊青花椒咔啦脆雞+1個青花椒咔啦雞腿堡+ 【點心盒E:2顆原味蛋撻】+1份香酥脆薯(小)+2杯冰無糖紅茶(小)",
@@ -2297,22 +2073,6 @@
    "price": 289,
    "originalPrice": 470,
    "discount": 6.1,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-15",
-   "endDate": "2027-01-31"
-  },
-  {
-   "code": "16420",
-   "name": "中華電信秋月圓",
-   "items": "1盒原味蛋撻(6入)+1份上校雞塊分享盒(20塊)+1.25L可樂乙瓶",
-   "price": 339,
-   "originalPrice": 550,
-   "discount": 6.2,
    "mealPeriods": [
     "regular"
    ],
@@ -3601,22 +3361,6 @@
    ],
    "startDate": "2026-07-29",
    "endDate": "2027-02-28"
-  },
-  {
-   "code": "16510",
-   "name": "遠傳99獨享導",
-   "items": "8塊上校雞塊+1份雙色轉轉QQ球+1杯冰無糖綠茶(小)",
-   "price": 99,
-   "originalPrice": 190,
-   "discount": 5.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-07-29",
-   "endDate": "2026-12-30"
   },
   {
    "code": "16511",
@@ -7071,22 +6815,6 @@
    ],
    "startDate": "2026-09-17",
    "endDate": "2026-12-31"
-  },
-  {
-   "code": "16815",
-   "name": "Line購物暖心導",
-   "items": "1份香酥脆薯(大)+1顆原味蛋撻+(5選1):1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)",
-   "price": 97,
-   "originalPrice": 158,
-   "discount": 6.1,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-09-16",
-   "endDate": "2026-12-30"
   },
   {
    "code": "16816",
