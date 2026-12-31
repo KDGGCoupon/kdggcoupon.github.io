@@ -155,6 +155,8 @@ def clean_items(code, items):
     items = re.sub(r"^\((\d+)選(\d+)\)[:：]\s*", r"飲品\1選\2（共\2杯）：", items)
     items = re.sub(r"^(\d+)選(\d+)[)）][:：]\s*", r"飲品\1選\2（共\2杯）：", items)
     items = re.sub(r"(\d+)杯(原味蛋撻|蛋撻)", r"\1顆\2", items)
+    items = re.sub(r"\{([^{}]*)\}", r"(\1)", items).replace("()", "")
+    items = re.sub(r"\{\s*$", "", items)
     items = items.strip(' ="')
     while items.count("(") > items.count(")"):
         items += ")"

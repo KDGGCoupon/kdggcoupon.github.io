@@ -52,6 +52,7 @@ function cleanItems(c) {
   items = items.replace(/^\((\d+)選(\d+)\)[:：]\s*/, "飲品$1選$2（共$2杯）：");
   items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
   items = items.replace(/(\d+)杯(原味蛋撻|蛋撻)/g, "$1顆$2");
+  items = items.replace(/\{([^{}]*)\}/g, "($1)").replace(/\(\)/g, "").replace(/\{\s*$/, "");
   // 券面「省N」與原價-售價不一致時以差額為準（16623：434-266=168，非省140）
   if (c.originalPrice && c.price && c.originalPrice > c.price)
     items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
