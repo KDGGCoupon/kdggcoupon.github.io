@@ -34,7 +34,7 @@ const state = { q: "", items: new Set(), excludes: new Set(), price: null,
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
-const BOGO_RE = /買\s*(\d+)\s*(?:杯|份|盒|顆|塊|個)?[^+]*?送\s*\1\s*(?:杯|份|盒|顆|塊|個)/;
+const BOGO_RE = /買\s*(1|10)\s*(?:杯|份|盒|顆|塊|個)?[^+]*?送\s*\1\s*(?:杯|份|盒|顆|塊|個)/;
 function matchSearch(c, qRaw) {
   const q = qRaw.replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦").toLowerCase();
   if (/^(買一送一|買1送1|買一送1|bogo|1\+1)$/.test(q)) return BOGO_RE.test(hay(c)) || /買一送一/.test(hay(c));
