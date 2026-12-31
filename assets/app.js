@@ -24,6 +24,7 @@ const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
 const SORTS = [["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
 const PAGE = 60;
+const TODAY_TPE = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
 // 手動置頂的特殊活動；到期自動消失
 const MANUAL = [];
 
@@ -297,12 +298,12 @@ function card(c) {
     : c.channels[0] === "delivery" ? "外送" : "自取";
   el.innerHTML = `
     <div class="price-row price-first">
-      ${c.price != null ? `<span class="price">$${c.price}</span>` : ""}
+      ${c.price != null ? `<span class="price">$${c.price}</span>` : `<span class="price-varies">價格依所選商品而定</span>`}
       ${c.originalPrice ? `<span class="orig">原價 $${c.originalPrice}</span>` : ""}
       ${(c.discount || priceRatio(c) !== null) ? `<span class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</span>` : ""}
       <button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
     </div>
-    ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}</div>` : ""}
+    ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}${c.endDate === TODAY_TPE ? `<span class="today-badge">🔥 今日到期</span>` : ""}</div>` : `<div class="dates-row muted">📅 效期未提供（以官網為準）</div>`}
     <div class="card-name"></div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
@@ -340,7 +341,7 @@ function render() {
     state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
-  $("#loadMore").hidden = list.length <= state.shown;
+  $("#loadMore").hidden = !list.length || list.length <= state.shown;
   const emptyEl = $("#emptyMsg");
   emptyEl.hidden = list.length > 0;
   if (!list.length) emptyEl.textContent = state.quick === "pocket" ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。" : "找不到符合的優惠券，試著清除部分篩選。";
