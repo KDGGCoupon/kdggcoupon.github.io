@@ -425,7 +425,7 @@ async function init() {
   };
   $("#loadMore").onclick = () => { state.shown += PAGE; render(); };
   try {
-    const res = await fetch("data/coupons.json");
+    const res = await fetch("data/coupons.json",{cache:"no-cache"});
     const data = await res.json();
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
