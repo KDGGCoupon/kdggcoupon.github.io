@@ -91,6 +91,7 @@ function pocketHas(code){return pocketList().includes(code);}
 function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=>x!==code);else{a.unshift(code);a=a.slice(0,20);}pocketSave(a);return a;}
 const QUICK = [
   { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
+  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・多人・點心精選", king: true },
   { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
   { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
   { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
@@ -98,7 +99,6 @@ const QUICK = [
   { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
   { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
   { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
-  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・多人・點心精選", king: true },
 ];
 
 // CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
