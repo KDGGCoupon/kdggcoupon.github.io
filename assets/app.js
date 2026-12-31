@@ -309,7 +309,7 @@ function card(c) {
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
     <div class="code-row"><div class="code">${c.code}</div></div>
-    <button class="order-btn">複製代碼並前往點餐 ↗<small>代碼同時複製，到官網貼上即可</small></button>`;
+    <button class="order-btn">複製代碼並前往點餐 ↗</button>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
   const pocketBtn = el.querySelector(".pocket-btn");
