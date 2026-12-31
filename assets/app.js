@@ -36,6 +36,15 @@ let ALL = [];
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
 const itemRe = Object.fromEntries(ITEMS);
 
+
+function cleanItems(c) {
+  let items = (c.items || "").replace(/\?啦/g, "咔啦").trim();
+  items = items.replace(/^(?:外送服務費\d+元|全天候供應)[)）]\s*/, "");
+  items = items.replace(/^\d+選\d+[)）][:：]\s*/, "").replace(/^[ =]+/, "");
+  while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
+  return items;
+}
+
 function dedupeKey(c) {
   return (c.items.replace(/[\s　]/g, "").replace(/蛋塔/g, "蛋撻") + "|" + c.price);
 }
@@ -398,7 +407,7 @@ async function init() {
     const data = await res.json();
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
-    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => (!c.items && ITEM_FIX[c.code] ? { ...c, items: ITEM_FIX[c.code] } : c)).map(annotateCounts);
+    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
     const d = new Date(data.updatedAt);
     $("#metaInfo").textContent =
       `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;

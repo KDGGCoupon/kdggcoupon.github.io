@@ -143,6 +143,24 @@ def fix_original_price(code, price, orig):
     return orig
 
 
+ITEM_FIX = {"16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)"}
+
+
+def clean_items(code, items):
+    """修官網 Intro 亂字與截斷（2026-12-31 Cue 稽核）：
+    ?啦->咔啦；開頭殘段如「外送服務費39元)」「全天候供應)」「5選2):」去掉；
+    結尾括號不平衡補齊；16191 官網品項空白以查證內容補。"""
+    items = (items or "").replace("?啦", "咔啦").strip()
+    items = re.sub(r"^(?:外送服務費\d+元|全天候供應)[)）]\s*", "", items)
+    items = re.sub(r"^\d+選\d+[)）][:：]\s*", "", items)
+    items = items.strip(" =")
+    while items.count("(") > items.count(")"):
+        items += ")"
+    if not items and str(code) in ITEM_FIX:
+        items = ITEM_FIX[str(code)]
+    return items
+
+
 def parse_intro(intro):
     """從 Intro 解析餐點內容、價格、原價。例：咔啦脆雞x6+原味蛋撻x6 $399(原價$720)
 
@@ -247,6 +265,7 @@ def build_coupon(code, voucher, today, today_date):
     if end and end < today_date.isoformat():
         return None  # 已過期
     items, intro_price, orig = parse_intro(fd.get("Intro"))
+    items = clean_items(code, items)
     price = checkout_price(fd, intro_price)
     override = verified_override(code, fd)
     if override:
