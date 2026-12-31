@@ -33,14 +33,22 @@ const state = { q: "", items: new Set(), excludes: new Set(), price: null,
                 period: null, channel: null, day: null, sort: "price", dedupe: true, shown: PAGE, quick: null };
 let ALL = [];
 
-const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
+const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
+const BOGO_RE = /買\s*(\d+)\s*(?:杯|份|盒|顆|塊|個)?[^+]*?送\s*\1\s*(?:杯|份|盒|顆|塊|個)/;
+function matchSearch(c, qRaw) {
+  const q = qRaw.replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦").toLowerCase();
+  if (/^(買一送一|買1送1|買一送1|bogo|1\+1)$/.test(q)) return BOGO_RE.test(hay(c)) || /買一送一/.test(hay(c));
+  return hay(c).toLowerCase().includes(q) || c.code.includes(q);
+}
 const itemRe = Object.fromEntries(ITEMS);
 
 
 function cleanItems(c) {
   let items = (c.items || "").replace(/\?啦/g, "咔啦").trim();
   items = items.replace(/^(?:外送服務費\d+元|全天候供應)[)）]\s*/, "");
-  items = items.replace(/^\d+選\d+[)）][:：]\s*/, "").replace(/^[ =]+/, "");
+  items = items.replace(/^\((\d+)選(\d+)\)[:：]\s*/, "飲品$1選$2（共$2杯）：");
+  items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
+  items = items.replace(/(\d+)杯(原味蛋撻|蛋撻)/g, "$1顆$2");
   while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
   return items;
 }
@@ -103,13 +111,13 @@ function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=
 const QUICK = [
   { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
   { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・團體・點心類推薦餐", king: true },
-  { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
-  { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
-  { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
-  { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "2塊雞＋2顆塔", chicken: 2, tart: 2 },
-  { id: "c6", label: "🍗 6雞", sub: "6塊雞・塔不限", chicken: 6, tart: null },
-  { id: "t6", label: "🥧 6塔", sub: "6顆蛋撻・雞不限", chicken: null, tart: 6 },
-  { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "6塊雞＋6顆塔", chicken: 6, tart: 6 },
+  { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "含1堡＋1塔，可能另有配餐", chicken: null, tart: 1, burger: 1 },
+  { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "含1雞＋1塔，可能另有配餐", chicken: 1, tart: 1 },
+  { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "含2雞＋1塔，可能另有配餐", chicken: 2, tart: 1 },
+  { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "含2雞＋2塔，可能另有配餐", chicken: 2, tart: 2 },
+  { id: "c6", label: "🍗 6雞", sub: "含6雞・塔不限，可能另有配餐", chicken: 6, tart: null },
+  { id: "t6", label: "🥧 6塔", sub: "含6塔・雞不限，可能另有配餐", chicken: null, tart: 6 },
+  { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "含6雞＋6塔，可能另有配餐", chicken: 6, tart: 6 },
 ];
 
 // CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
@@ -180,8 +188,7 @@ function matchQuick(c, q) {
 function filtered() {
   let list = ALL;
   if (state.q) {
-    const q = state.q.replace(/蛋塔/g, "蛋撻").toLowerCase();
-    list = list.filter((c) => hay(c).toLowerCase().includes(q) || c.code.includes(q));
+    list = list.filter((c) => matchSearch(c, state.q));
   }
   for (const name of state.items) list = list.filter((c) => itemRe[name].test(hay(c)));
   for (const name of state.excludes) list = list.filter((c) => !itemRe[name].test(hay(c)));
@@ -235,7 +242,7 @@ function renderQuick() {
   }
   pocketRow.innerHTML = "";
   for (const q of QUICK) {
-    const n = deduped(ALL.filter((c) => matchQuick(c, q))).length;
+    const n = countOf(ALL.filter((c) => matchQuick(c, q)));
     const b = document.createElement("button");
     b.type = "button";
     b.className = "qbtn" + (q.pocket ? " pocket-qbtn" : "") + (state.quick === q.id ? " active" : "");
@@ -251,11 +258,13 @@ function renderQuick() {
   }
 }
 
+const countOf = (list) => state.dedupe ? deduped(list).length : list.length;
+let META_DATE = "";
 function renderChips() {
   renderQuick();
   const ic = $("#itemChips"); ic.innerHTML = "";
   for (const [name, re] of ITEMS) {
-    const n = ALL.filter((c) => re.test(hay(c))).length;
+    const n = countOf(ALL.filter((c) => re.test(hay(c))));
     if (!n) continue;
     ic.append(chip(name, state.items.has(name),
       () => state.items.has(name) ? state.items.delete(name) : state.items.add(name), n));
@@ -270,18 +279,18 @@ function renderChips() {
     pc.append(chip(label, state.price === val, () => state.price = val));
   const per = $("#periodChips"); per.innerHTML = "";
   for (const [label, val] of PERIODS) {
-    const n = val ? ALL.filter((c) => c.mealPeriods.includes(val)).length : null;
+    const n = val ? countOf(ALL.filter((c) => c.mealPeriods.includes(val))) : null;
     per.append(chip(label, state.period === val, () => state.period = val, n));
   }
   const ch = $("#channelChips"); ch.innerHTML = "";
   for (const [label, val] of CHANNELS) {
-    const n = val ? ALL.filter((c) => c.channels.includes(val)).length : null;
+    const n = val ? countOf(ALL.filter((c) => c.channels.includes(val))) : null;
     ch.append(chip(label, state.channel === val, () => state.channel = val, n));
   }
   const dc = $("#dayChips"); if (dc) { dc.innerHTML = "";
     for (const [label, val] of DAYS) {
-      const n = val === "holiday" ? ALL.filter((c) => !/平日限定|平日專屬|週一至週五/.test(hay(c))).length
-        : val === "weekday" ? ALL.filter((c) => !/假日限定|假日專屬|週末限定/.test(hay(c))).length : null;
+      const n = val === "holiday" ? countOf(ALL.filter((c) => !/平日限定|平日專屬|週一至週五/.test(hay(c))))
+        : val === "weekday" ? countOf(ALL.filter((c) => !/假日限定|假日專屬|週末限定/.test(hay(c)))) : null;
       dc.append(chip(label, state.day === val, () => state.day = val, n));
     } }
   const sc = $("#sortChips"); sc.innerHTML = "";
@@ -345,6 +354,7 @@ function render() {
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
   $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
+  if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}`;
   const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick;
   const clear = $("#clearAll");
   clear.hidden = !active;
@@ -391,6 +401,10 @@ function initBanner() {
 
 async function init() {
   initBanner();
+  const jump = document.querySelector(".jump-coupons"), resultRow = $("#resultRow");
+  if (jump && resultRow && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => jump.classList.toggle("hide", e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: "0px 0px -40% 0px" }).observe(resultRow);
+  }
   $("#searchInput").addEventListener("input", (e) => {
     state.q = e.target.value.trim(); state.shown = PAGE; render();
   });
@@ -411,8 +425,8 @@ async function init() {
     const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
     ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
     const d = new Date(data.updatedAt);
-    $("#metaInfo").textContent =
-      `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+    META_DATE = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+    $("#metaInfo").textContent = `去重後 ${deduped(ALL).length} 張優惠券・更新於 ${META_DATE}`;
   } catch {
     $("#metaInfo").textContent = "資料載入失敗，請重新整理";
   }

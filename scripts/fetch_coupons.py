@@ -152,8 +152,10 @@ def clean_items(code, items):
     結尾括號不平衡補齊；16191 官網品項空白以查證內容補。"""
     items = (items or "").replace("?啦", "咔啦").strip()
     items = re.sub(r"^(?:外送服務費\d+元|全天候供應)[)）]\s*", "", items)
-    items = re.sub(r"^\d+選\d+[)）][:：]\s*", "", items)
-    items = items.strip(" =")
+    items = re.sub(r"^\((\d+)選(\d+)\)[:：]\s*", r"飲品\1選\2（共\2杯）：", items)
+    items = re.sub(r"^(\d+)選(\d+)[)）][:：]\s*", r"飲品\1選\2（共\2杯）：", items)
+    items = re.sub(r"(\d+)杯(原味蛋撻|蛋撻)", r"\1顆\2", items)
+    items = items.strip(' ="')
     while items.count("(") > items.count(")"):
         items += ")"
     if not items and str(code) in ITEM_FIX:
