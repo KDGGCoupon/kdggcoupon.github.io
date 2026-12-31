@@ -102,7 +102,7 @@ function pocketHas(code){return pocketList().includes(code);}
 function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=>x!==code);else{a.unshift(code);a=a.slice(0,20);}pocketSave(a);return a;}
 const QUICK = [
   { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
-  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・多人・點心精選", king: true },
+  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・團體・點心推薦餐", king: true },
   { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
   { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
   { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
@@ -136,11 +136,13 @@ function cpParse(items){
 }
 function cpRank(){
   const curated={
-    "單人":["27331","15730","16927","16835","50475"],
-    "多人":["16863","50497","50565","16873","16575"],
-    "點心":["16597","27330","16221","27410","16222"]
+    "個人推薦餐":["27331","15730","16927","16835","50475"],
+    "團體推薦餐":["16863","50497","50565","16873","16575"],
+    "點心推薦餐":["16597","27330","16221","27410","16222"]
   };
+  const NUM=["一","二","三","四","五","六","七","八","九","十"];
   const map=new Map();
+  let catIdx=0;
   for(const [cat,codes] of Object.entries(curated)){
     let i=0;
     for(const code of codes){
@@ -149,8 +151,9 @@ function cpRank(){
       i++;
       const p=cpParse(c.items.replace(/【點心盒E:2顆原味蛋撻】/g,"2顆原味蛋撻").replace(/"\(外送服務費39元\)外送\/外帶 ?/g,"").replace(/"/g,"").replace(/\(3盒\)/g,""));
       const v=Object.entries(p).reduce((a,[k,q])=>a+(CP_VAL[k]||0)*q,0)||c.price;
-      map.set(code,{c,cp:v/c.price,v,p,label:cat+i});
+      map.set(code,{c,cp:v/c.price,v,p,label:cat+(NUM[i-1]||i)+"號",ord:catIdx*100+i});
     }
+    catIdx++;
   }
   return map;
 }
@@ -203,8 +206,7 @@ function filtered() {
   // 折扣%排行要純依比例排，置頂卡也照比例位置；其他排序維持置頂優先
   const sorted = (quickDef && quickDef.pocket) ? [...list].sort((a,b)=>pocketList().indexOf(a.code)-pocketList().indexOf(b.code))
     : (quickDef && quickDef.king)
-    ? [...list].sort((a, b) => { const la=CP_MAP.get(a.code).label, lb=CP_MAP.get(b.code).label;
-        const ord=x=>x.startsWith("單人")?0:x.startsWith("多人")?1:2; return ord(la)-ord(lb) || la.localeCompare(lb); })
+    ? [...list].sort((a, b) => CP_MAP.get(a.code).ord - CP_MAP.get(b.code).ord)
     : sortKey === "discountPct"
     ? [...list].sort(by)
     : [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || by(a, b));
