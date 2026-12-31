@@ -388,7 +388,8 @@ async function init() {
     const res = await fetch("data/coupons.json");
     const data = await res.json();
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
-    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map(annotateCounts);
+    const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
+    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => (!c.items && ITEM_FIX[c.code] ? { ...c, items: ITEM_FIX[c.code] } : c)).map(annotateCounts);
     const d = new Date(data.updatedAt);
     $("#metaInfo").textContent =
       `目前共有 ${ALL.length} 張優惠券・更新於 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
