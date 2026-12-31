@@ -102,7 +102,7 @@ function pocketHas(code){return pocketList().includes(code);}
 function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=>x!==code);else{a.unshift(code);a=a.slice(0,20);}pocketSave(a);return a;}
 const QUICK = [
   { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
-  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・團體・點心推薦餐", king: true },
+  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・團體・點心類推薦餐", king: true },
   { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "1個咔啦雞腿堡＋1顆塔", chicken: null, tart: 1, burger: 1 },
   { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "1塊雞＋1顆塔", chicken: 1, tart: 1 },
   { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "2塊雞＋1顆塔", chicken: 2, tart: 1 },
@@ -138,7 +138,7 @@ function cpRank(){
   const curated={
     "個人推薦餐":["27331","15730","16927","16835","50475"],
     "團體推薦餐":["16863","50497","50565","16873","16575"],
-    "點心推薦餐":["16597","27330","16221","27410","16222"]
+    "點心類推薦餐":["16597","27330","16221","27410","16222"]
   };
   const NUM=["一","二","三","四","五","六","七","八","九","十"];
   const map=new Map();
