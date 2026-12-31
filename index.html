@@ -129,31 +129,32 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
     <p class="quick-note">雞＝炸雞塊數、塔＝蛋撻顆數、堡＝咔啦雞腿堡；有寫塔的雞塔都要剛好，只寫雞的蛋撻不限。折扣王・站長推薦＝原價 5.1 折以下，或 1堡1塔 $95 以下。</p>
   </section>
 
-  <section class="filter-group">
-    <h2>想吃的品項（可多選）</h2>
-    <div class="chips" id="itemChips"></div>
-  </section>
+  <details class="filter-group collapsible">
+    <summary>🕐 時段・通路<span class="sel-badge" id="timeBadge" hidden></span></summary>
+    <div class="chips" id="dayChips"></div>
+    <div class="chips" id="periodChips"></div>
+    <div class="chips" id="channelChips"></div>
+  </details>
 
-  <details class="filter-group">
-    <summary>不想要的品項（排除）</summary>
+  <details class="filter-group collapsible">
+    <summary>🍗 想吃的品項（可多選）<span class="sel-badge" id="itemBadge" hidden></span></summary>
+    <div class="chips" id="itemChips"></div>
+  </details>
+
+  <details class="filter-group collapsible">
+    <summary>🚫 不想要的品項（排除）<span class="sel-badge" id="excludeBadge" hidden></span></summary>
     <div class="chips" id="excludeChips"></div>
   </details>
 
-  <section class="filter-group">
-    <h2>價格</h2>
+  <details class="filter-group collapsible">
+    <summary>💲 價格<span class="sel-badge" id="priceBadge" hidden></span></summary>
     <div class="chips" id="priceChips"></div>
-  </section>
+  </details>
 
-  <section class="filter-group">
-    <h2>時段・通路</h2>
-    <div class="chips" id="periodChips"></div>
-    <div class="chips" id="channelChips"></div>
-  </section>
-
-  <section class="filter-group">
-    <h2>排序</h2>
+  <details class="filter-group collapsible">
+    <summary>↕️ 排序<span class="sel-badge" id="sortBadge" hidden></span></summary>
     <div class="chips" id="sortChips"></div>
-  </section>
+  </details>
 
   <div class="result-row">
     <span id="resultCount"></span>

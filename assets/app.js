@@ -27,8 +27,9 @@ const PAGE = 60;
 // 手動置頂的特殊活動；到期自動消失
 const MANUAL = [];
 
+const DAYS = [["全部", null], ["平日可用", "weekday"], ["假日可用", "holiday"]];
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
-                period: null, channel: null, sort: "price", dedupe: true, shown: PAGE, quick: null };
+                period: null, channel: null, day: null, sort: "price", dedupe: true, shown: PAGE, quick: null };
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻");
@@ -174,6 +175,8 @@ function filtered() {
   if (state.price) list = list.filter((c) => c.price != null && c.price >= state.price[0] && c.price <= state.price[1]);
   if (state.period) list = list.filter((c) => c.mealPeriods.includes(state.period));
   if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
+  if (state.day === "holiday") list = list.filter((c) => !/平日限定|平日專屬|週一至週五/.test(hay(c)));
+  if (state.day === "weekday") list = list.filter((c) => !/假日限定|假日專屬|週末限定/.test(hay(c)));
   const quickDef = QUICK.find((x) => x.id === state.quick);
   if (quickDef) list = list.filter((c) => matchQuick(c, quickDef));
   const before = list.length;
@@ -263,9 +266,21 @@ function renderChips() {
     const n = val ? ALL.filter((c) => c.channels.includes(val)).length : null;
     ch.append(chip(label, state.channel === val, () => state.channel = val, n));
   }
+  const dc = $("#dayChips"); if (dc) { dc.innerHTML = "";
+    for (const [label, val] of DAYS) {
+      const n = val === "holiday" ? ALL.filter((c) => !/平日限定|平日專屬|週一至週五/.test(hay(c))).length
+        : val === "weekday" ? ALL.filter((c) => !/假日限定|假日專屬|週末限定/.test(hay(c))).length : null;
+      dc.append(chip(label, state.day === val, () => state.day = val, n));
+    } }
   const sc = $("#sortChips"); sc.innerHTML = "";
   for (const [label, val] of SORTS)
     sc.append(chip(label, state.sort === val, () => state.sort = val));
+  const badge = (id, n) => { const el = $(id); if (!el) return; el.hidden = !n; el.textContent = n ? `已選 ${n}` : ""; };
+  badge("#timeBadge", (state.day ? 1 : 0) + (state.period ? 1 : 0) + (state.channel ? 1 : 0));
+  badge("#itemBadge", state.items.size);
+  badge("#excludeBadge", state.excludes.size);
+  badge("#priceBadge", state.price ? 1 : 0);
+  badge("#sortBadge", state.sort !== "price" ? 1 : 0);
 }
 
 async function copyText(t) {
@@ -325,11 +340,11 @@ function render() {
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
   $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
-  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.quick;
+  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick;
   const clear = $("#clearAll");
   clear.hidden = !active;
   clear.textContent = "清除全部" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
-    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
   $("#loadMore").hidden = list.length <= state.shown;
@@ -378,7 +393,7 @@ async function init() {
     state.dedupe = e.target.checked; state.shown = PAGE; render();
   });
   $("#clearAll").onclick = () => {
-    Object.assign(state, { q: "", price: null, period: null, channel: null, quick: null, shown: PAGE });
+    Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "price", quick: null, shown: PAGE });
     state.items.clear(); state.excludes.clear();
     $("#searchInput").value = "";
     render();

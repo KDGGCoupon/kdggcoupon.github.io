@@ -101,3 +101,13 @@ main{padding:10px}
 /* 我的口袋名單：快速組合上方整排 */
 .pocket-row{margin:12px 0 10px}
 .pocket-row .pocket-qbtn{width:100%;height:auto}
+
+/* 篩選收合：點標題才展開，標題明顯可點 */
+details.collapsible{margin:10px 0}
+details.collapsible>summary{list-style:none;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d8d8d8;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:800;color:#222;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.collapsible>summary::-webkit-details-marker{display:none}
+details.collapsible>summary::after{content:"點開 ▾";margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--red);background:#fff3f4;border-radius:999px;padding:4px 10px}
+details.collapsible[open]>summary{border-color:var(--red);border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.collapsible[open]>summary::after{content:"收起 ▴"}
+details.collapsible>.chips,details.collapsible>div{padding:10px 2px 2px}
+.sel-badge{flex:none;background:var(--red);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
