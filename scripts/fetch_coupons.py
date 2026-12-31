@@ -274,6 +274,9 @@ def build_coupon(code, voucher, today, today_date):
         price = override["price"]
         items = override["items"]
     orig = fix_original_price(code, price, orig)
+    # 券面「省N」與原價-售價不一致時以差額為準（16623：434-266=168，非省140）
+    if orig and price and orig > price:
+        items = re.sub(r"\(\$?省[\d,]+\)", f"($省{orig - price})", items)
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None

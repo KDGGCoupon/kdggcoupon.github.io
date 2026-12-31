@@ -153,4 +153,5 @@ details.collapsible>.chips,details.collapsible>div{padding:10px 2px 2px}
 /* Cue五點：浮動鈕接近結果區收起、桌面縮小不擋快速組合 */
 .jump-coupons{transition:opacity .2s,transform .2s}
 .jump-coupons.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
-@media (min-width:721px){.jump-coupons{width:fit-content;margin-left:auto;margin-right:auto;padding:10px 30px;font-size:16px;bottom:14px}}
+/* 桌面版不浮動，避免 sticky 浮鈕遮住快速組合文字；手機版維持黏底部 */
+@media (min-width:721px){.jump-coupons{position:static;width:fit-content;margin-left:auto;margin-right:auto;padding:10px 30px;font-size:16px}}
