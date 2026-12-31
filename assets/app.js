@@ -296,32 +296,25 @@ function card(c) {
   const channelTag = c.channels.length > 1 ? "自取・外送"
     : c.channels[0] === "delivery" ? "外送" : "自取";
   el.innerHTML = `
-    <div class="card-top"><div class="card-name"></div><button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
-      ${(c.discount || priceRatio(c) !== null) ? `<div class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</div>` : ""}</div>
+    <div class="price-row price-first">
+      ${c.price != null ? `<span class="price">$${c.price}</span>` : ""}
+      ${c.originalPrice ? `<span class="orig">原價 $${c.originalPrice}</span>` : ""}
+      ${(c.discount || priceRatio(c) !== null) ? `<span class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</span>` : ""}
+      <button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
+    </div>
+    ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}</div>` : ""}
+    <div class="card-name"></div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
-    <div class="price-row">
-      ${c.price != null ? `<span class="price">$${c.price}</span>` : ""}
-      ${c.originalPrice ? `<span class="orig">原價 $${c.originalPrice}</span>` : ""}
-      <span class="dates">${c.startDate || ""} ~ ${c.endDate || ""}</span>
-    </div>
-    <div class="code-row"><div class="code">${c.code}</div>
-      <button class="copy-btn">複製代碼</button></div>
-    <button class="order-btn">前往點餐 ↗<small>同時複製代碼，到官網貼上即可</small></button>`;
-  el.querySelector(".card-name").textContent = c.name || c.code;
+    <div class="code-row"><div class="code">${c.code}</div></div>
+    <button class="order-btn">複製代碼並前往點餐 ↗<small>代碼同時複製，到官網貼上即可</small></button>`;
+  el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
   const pocketBtn = el.querySelector(".pocket-btn");
   const syncPocket = () => { const on = pocketHas(c.code); pocketBtn.textContent = on ? "★" : "☆"; pocketBtn.classList.toggle("on", on); pocketBtn.setAttribute("aria-label", on ? "從我的口袋名單移除" : "加入我的口袋名單"); };
   syncPocket();
   pocketBtn.onclick = () => { pocketToggle(c.code); if (state.quick === "pocket") render(); else { syncPocket(); renderQuick(); } };
-  const copyBtn = el.querySelector(".copy-btn");
-  copyBtn.onclick = async () => {
-    if (await copyText(c.code)) {
-      copyBtn.textContent = "已複製 ✓"; copyBtn.classList.add("done");
-      setTimeout(() => { copyBtn.textContent = "複製代碼"; copyBtn.classList.remove("done"); }, 2000);
-    }
-  };
   const orderBtn = el.querySelector(".order-btn");
   orderBtn.onclick = async () => {
     const ok = await copyText(c.code);
