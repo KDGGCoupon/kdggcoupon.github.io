@@ -14,7 +14,12 @@ const ITEMS = [
   // 小飲/中飲只認飲料品名後的尺寸，脆薯(小)、脆雞堡(小)、玉米濃湯(小)不算（16804 誤篩修正）
   ["小飲", /(?:茶|可樂|七喜|汽水|果汁|咖啡|拿鐵|美式|雪碧|芬達|豆漿)\(小\)|小杯[^+]*?(?:茶|可樂|七喜|汽水|果汁|咖啡)/],
   ["中飲", /(?:茶|可樂|七喜|汽水|果汁|咖啡|拿鐵|美式|雪碧|芬達|豆漿)\(中\)|中杯[^+]*?(?:茶|可樂|七喜|汽水|果汁|咖啡)/],
+  // 飲品任選：套餐內原本可選飲品（5選1、5選2、6選1），不等於飲料可換/升級（2027-01-02 規格）
+  ["🥤 飲品任選", /\(\d選\d\)|飲品\d選\d|飲品任選/],
 ];
+const DRINK_CHOICE_RE = /\(\d選\d\)|飲品\d選\d|飲品任選/;
+// 飲料可換：僅已核實免費/加價替換（data/beverage-options.json），目前無已核實券，不以任選推定
+const BEVERAGE_SWAP_VERIFIED = {};
 const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "地瓜球", "小濃湯"];
 const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$201 以上", [201, 1e9]]];
 const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
@@ -35,6 +40,8 @@ const BOGO_RE = /買\s*(1|10)\s*(?:杯|份|盒|顆|塊|個)?[^+]*?送\s*\1\s*(?:
 function matchSearch(c, qRaw) {
   const q = qRaw.replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦").toLowerCase();
   if (/^(買一送一|買1送1|買一送1|bogo|1\+1)$/.test(q)) return BOGO_RE.test(hay(c)) || /買一送一/.test(hay(c));
+  if (/^(飲品任選|飲料任選)$/.test(q)) return DRINK_CHOICE_RE.test(hay(c));
+  if (/^(飲料換購|換購|可換飲料|飲料可換|換飲料|免費更換|加價更換)$/.test(q)) return !!BEVERAGE_SWAP_VERIFIED[c.code];
   return hay(c).toLowerCase().includes(q) || c.code.includes(q);
 }
 const itemRe = Object.fromEntries(ITEMS);
@@ -714,7 +721,7 @@ function card(c) {
     <div class="card-name"></div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
-    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
+    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${DRINK_CHOICE_RE.test(c.items||"")?`<span class="tag">🥤 飲品任選</span>`:""}${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn">複製代碼並前往點餐 ↗</button>
