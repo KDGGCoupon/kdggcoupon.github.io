@@ -56,18 +56,23 @@
   },
   "swapVerified": [],
   "swapPending": "目前公開券面無換購/更換/升級敘述，已核實0張；待官方點餐頁逐券核實，不納入飲料可換篩選。飲品任選不等於飲料可換。",
-  "version": "v127",
+  "version": "v128",
   "swapVerifiedSchema": {
     "code": "代碼",
-    "beverage_option_type": "swap_free|swap_paid",
+    "beverage_option_type": "swap_free|swap_paid|choice|fixed|unknown",
     "beverage_original": "原飲料/尺寸",
     "beverage_replacements": [
       "可換飲料/尺寸"
     ],
     "beverage_surcharge": "加價金額（免費填0）",
-    "limits": "通路/時段限制",
+    "limits": "適用通路/時段/門市限制",
     "beverage_source_url": "官方來源",
-    "beverage_checked_at": "YYYY-MM-DD",
-    "beverage_confidence": "verified"
+    "beverage_checked_at": "YYYY-MM-DDTHH:mm+08:00",
+    "beverage_confidence": "verified",
+    "coupon_name": "券名稱",
+    "valid_period": "券版本/有效期間",
+    "beverage_surcharge_currency": "TWD",
+    "beverage_source_type": "official_coupon|official_order_page",
+    "verification_note": "佐證備註"
   }
 }

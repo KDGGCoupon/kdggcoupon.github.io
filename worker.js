@@ -1637,11 +1637,50 @@ function imageResponse(img) {
   });
 }
 
+// v128：分享連結 ?f= 帶飲料可換/飲品任選時，伺服器端改寫 OG 標題描述，
+// LINE 等爬蟲不跑 JS 也能看到正確主題；零筆不宣稱有券。
+function decodeFilterParam(v) {
+  try {
+    const b64 = v.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64 + "=".repeat((4 - b64.length % 4) % 4));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch { return null; }
+}
+function sharePreview(snap) {
+  if (!snap || typeof snap !== "object") return null;
+  const swap = ["any", "free", "paid"].includes(snap.beverageSwap) ? snap.beverageSwap : null;
+  const choice = Array.isArray(snap.items) && snap.items.some((x) => String(x).includes("飲品任選"));
+  if (!swap && !choice) return null;
+  if (swap && choice) return { title: "肯德基飲料可換＋飲品任選優惠券｜KDGG 肯德雞雞",
+    desc: "同時符合飲料可換與飲品任選條件的肯德基優惠券；只列已核實可換券，飲品任選不等於飲料可換，目前可能沒有符合且已核實的券。" };
+  if (swap === "free") return { title: "肯德基飲料可換優惠券（免費更換）｜KDGG 肯德雞雞",
+    desc: "查看已核實可免費更換飲料的優惠券與適用條件；目前可能沒有符合且已核實的券，飲品任選不等於飲料可換。" };
+  if (swap === "paid") return { title: "肯德基飲料可換優惠券（加價更換）｜KDGG 肯德雞雞",
+    desc: "查看已核實可加價更換飲料的優惠券；實際品項與金額依券面條件，目前可能沒有符合且已核實的券。" };
+  if (swap) return { title: "肯德基飲料可換優惠券｜KDGG 肯德雞雞",
+    desc: "目前沒有符合條件且已核實的飲料換購券；可查看飲品任選或調整篩選。飲品任選不等於飲料可換。" };
+  return { title: "肯德基飲品任選優惠券｜KDGG 肯德雞雞",
+    desc: "套餐內飲品可任選的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。" };
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const img = IMAGES[url.pathname];
     if (img) return imageResponse(img);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if ((url.pathname === "/" || url.pathname === "/index.html") && url.searchParams.has("f")) {
+      const pv = sharePreview(decodeFilterParam(url.searchParams.get("f") || ""));
+      if (pv && res.headers.get("content-type")?.includes("text/html")) {
+        return new HTMLRewriter()
+          .on("title", { element(e) { e.setInnerContent(pv.title); } })
+          .on('meta[property="og:title"], meta[name="twitter:title"]',
+            { element(e) { e.setAttribute("content", pv.title); } })
+          .on('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]',
+            { element(e) { e.setAttribute("content", pv.desc); } })
+          .transform(res);
+      }
+    }
+    return res;
   }
 };

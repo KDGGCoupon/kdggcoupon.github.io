@@ -385,9 +385,11 @@ function filterInternalUrl(snap) {
 // 分享標題依篩選主題產生（規格 §8 P1）：飲料可換不暗示待確認券已核實
 function filterShareTitle(snap, n) {
   const swap = snap && snap.beverageSwap;
-  if (swap === "free") return `肯德基可換飲料優惠券（免費更換）共 ${n} 張｜KDGG 肯德雞雞`;
-  if (swap === "paid") return `肯德基可換飲料優惠券（加價更換）共 ${n} 張｜KDGG 肯德雞雞`;
-  if (swap) return `肯德基可換飲料優惠券共 ${n} 張｜KDGG 肯德雞雞`;
+  const choice = snap && snap.items && snap.items.some((x) => x.includes("飲品任選"));
+  if (swap && choice) return `肯德基飲料可換＋飲品任選優惠券${n ? `共 ${n} 張` : ""}｜KDGG 肯德雞雞`;
+  if (swap === "free") return `肯德基飲料可換優惠券（免費更換）${n ? `共 ${n} 張` : ""}｜KDGG 肯德雞雞`;
+  if (swap === "paid") return `肯德基飲料可換優惠券（加價更換）${n ? `共 ${n} 張` : ""}｜KDGG 肯德雞雞`;
+  if (swap) return `肯德基飲料可換優惠券${n ? `共 ${n} 張` : ""}｜KDGG 肯德雞雞`;
   if (snap && snap.items && snap.items.some((x) => x.includes("飲品任選")))
     return `肯德基飲品任選優惠券共 ${n} 張｜KDGG 肯德雞雞`;
   return `肯德基優惠券篩選結果共 ${n} 張｜KDGG 肯德雞雞`;
@@ -401,8 +403,12 @@ function updateSharePreviewMeta() {
   for (const sel of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     const m = document.querySelector(sel); if (m) m.setAttribute("content", title);
   }
+  const n = filtered().list.length;
   const desc = snap.beverageSwap
-    ? "只列已核實可免費或加價更換飲料的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。"
+    ? (n === 0 ? "目前沒有符合條件且已核實的飲料換購券；可查看飲品任選或調整篩選。飲品任選不等於飲料可換。"
+      : snap.beverageSwap === "free" ? "查看已核實可免費更換飲料的優惠券與適用條件；飲品任選不等於飲料可換，以官網結帳為準。"
+      : snap.beverageSwap === "paid" ? "查看已核實可加價更換飲料的優惠券；實際品項與金額依券面條件，以官網結帳為準。"
+      : "只列已核實可免費或加價更換飲料的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。")
     : "套餐內飲品可任選的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。";
   for (const sel of ['meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[name="description"]']) {
     const m = document.querySelector(sel); if (m) m.setAttribute("content", desc);
@@ -732,9 +738,15 @@ async function shareCurrentResults(btn) {
     text = `${filterShareTitle(snap, n)}\n${url}`; type = snap.beverageSwap ? "beverage_swap" : "filter";
   }
   trackShare(type, { count: n });
+  const orig = btn.dataset.label || btn.textContent;
+  if (navigator.share) {
+    try { await navigator.share({ title: text.split("\n")[0], text, url });
+      btn.textContent = "已分享 ✓"; setTimeout(() => { btn.textContent = orig; }, 2000); return;
+    } catch (e) { if (e && e.name === "AbortError") return; }
+  }
   const ok = await copyShare(text, url);
   btn.textContent = ok ? "已複製分享連結 ✓" : "請手動複製網址";
-  setTimeout(() => { btn.textContent = "🔗 分享結果"; }, 2000);
+  setTimeout(() => { btn.textContent = orig; }, 2000);
 }
 function renderPocketShareBar() {
   let bar = document.getElementById("pocketShareBar");
@@ -1015,7 +1027,7 @@ function render() {
     msg.textContent = pocketEmpty
       ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。"
       : state.beverageSwap
-      ? "目前沒有已核實可換飲料的優惠券。飲品任選（套餐內選飲料）不等於飲料可換；查到官方證據後會列在這裡，先看飲品任選吧。"
+      ? "目前沒有符合條件且已核實的飲料換購券（依目前全部條件交集篩選）。這不代表沒有此類優惠，只是未核實的券不會列為可換；飲品任選（套餐內選飲料）不等於飲料可換。查到官方證據後會列在這裡。"
       : state.q
       ? `找不到符合『${state.q}』的優惠券。`
       : "目前 0 張，條件可能太嚴格。";
@@ -1046,6 +1058,21 @@ function render() {
         b.textContent = "清除全部篩選";
         b.onclick = clearAllFilters;
         actions.append(b);
+      }
+      if (state.beverageSwap) {
+        const vc = document.createElement("button"); vc.type = "button";
+        vc.textContent = "🥤 查看飲品任選";
+        vc.onclick = () => { state.beverageSwap = null;
+          const k = Object.keys(itemRe).find((x) => x.includes("飲品任選"));
+          if (k) state.items.add(k); state.shown = PAGE; render(); scrollToResults(); };
+        actions.append(vc);
+      }
+      if (conds.length || state.q) {
+        const sh = document.createElement("button"); sh.type = "button";
+        sh.textContent = "🔗 分享此篩選"; sh.dataset.label = "🔗 分享此篩選";
+        sh.setAttribute("aria-label", "分享目前篩選結果連結，不用先儲存");
+        sh.onclick = () => shareCurrentResults(sh);
+        actions.append(sh);
       }
       const relax = document.createElement("button"); relax.type = "button";
       relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters;
