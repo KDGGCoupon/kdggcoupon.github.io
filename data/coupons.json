@@ -1,6 +1,6 @@
 {
- "updatedAt": "2027-01-01T01:02:53+08:00",
- "count": 725,
+ "updatedAt": "2027-01-02T00:52:31+08:00",
+ "count": 724,
  "coupons": [
   {
    "code": "15730",
@@ -128,22 +128,6 @@
     "pickup"
    ],
    "startDate": "2026-06-04",
-   "endDate": "2027-01-31"
-  },
-  {
-   "code": "16117",
-   "name": "聯邦銀行雙料",
-   "items": "1塊爆脆無骨雞腿霸+1個咔啦雞腿堡+【點心盒F:1顆原味蛋撻+1份香酥脆薯(小)】+1杯冰無糖綠茶(小)",
-   "price": 178,
-   "originalPrice": 289,
-   "discount": 6.2,
-   "mealPeriods": [
-    "regular"
-   ],
-   "channels": [
-    "pickup"
-   ],
-   "startDate": "2026-06-03",
    "endDate": "2027-01-31"
   },
   {
