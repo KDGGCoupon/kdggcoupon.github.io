@@ -643,14 +643,25 @@ function renderChips() {
     ic.append(chip(name, state.items.has(name),
       () => state.items.has(name) ? state.items.delete(name) : state.items.add(name), n));
   }
-  // 飲料可換主篩選（獨立於飲品任選）：已核實 0 張也顯示，點了看空結果說明；
+  // 飲料可換主篩選（獨立於飲品任選）：已核實 0 張時標「查證中」並加說明列，
+  // 放品項區最後、不與飲品任選並排，避免點了才發現是死路；點了仍看空結果說明與分享。
   // 免費/加價子條件只在有已核實資料時出現，不放零結果空選項（規格 §3.2/§8）
   const swapN = countOf(ALL.filter((c) => matchBeverageSwap(c, "any")));
-  const swapChip = chip("🔄 飲料可換", Boolean(state.beverageSwap),
+  if (!swapN) {
+    const note = document.createElement("p");
+    note.className = "chip-note";
+    note.textContent = "飲料更換查證中：目前還沒有確認可免費或加價更換飲料的券，下面先不要選它。";
+    ic.append(note);
+  }
+  const swapChip = chip(swapN ? "🔄 飲料可換" : "🔄 飲料可換（查證中）", Boolean(state.beverageSwap),
     () => { state.beverageSwap = state.beverageSwap ? null : "any";
       if (state.beverageSwap && typeof gtag === "function")
         gtag("event", "beverage_swap_filter_apply", { site: SITE_KEY, swap_type: "any" }); }, swapN);
-  swapChip.setAttribute("aria-label", `飲料可換，只列已核實可免費或加價更換飲料的券，共 ${swapN} 張；飲品任選不算`);
+  swapChip.classList.add("swap-chip");
+  if (!swapN) swapChip.classList.add("swap-pending");
+  swapChip.setAttribute("aria-label", swapN
+    ? `飲料可換，只列已核實可免費或加價更換飲料的券，共 ${swapN} 張；飲品任選不算`
+    : "飲料可換查證中，目前已核實 0 張，點了會看說明；飲品任選不算飲料可換");
   ic.append(swapChip);
   for (const mode of ["free", "paid"]) {
     const n = countOf(ALL.filter((c) => matchBeverageSwap(c, mode)));
@@ -988,6 +999,54 @@ function renderLandingBanner() {
   }
   banner.hidden = false;
 }
+let META_ISO = "";
+function updateDataDateAlert() {
+  const el = $("#dataDateAlert"); if (!el) return;
+  if (!META_ISO || META_ISO === TODAY_TPE) { el.hidden = true; el.textContent = ""; return; }
+  const [, m, d] = META_ISO.split("-").map(Number);
+  el.textContent = `⚠️ 資料更新於 ${m}/${d}，不是今天的資料；優惠可能已變動，點餐前請以官網為準。`;
+  el.hidden = false;
+}
+// 首屏價值：CP之王精選前 3 張緊湊預覽（價格/效期直接用券資料，不另估）；
+function renderCpPreview(hasFilter) {
+  const box = $("#cpPreview"); if (!box) return;
+  if (!ALL.length || hasFilter || sharedPocket || landingInvalid) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!CP_MAP) CP_MAP = cpRank();
+  const top = [...CP_MAP.values()]
+    .filter((r) => !r.c.endDate || r.c.endDate >= TODAY_TPE)
+    .sort((a, b) => a.ord - b.ord).slice(0, 3);
+  if (!top.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = "";
+  const head = document.createElement("div"); head.className = "cp-preview-head";
+  const title = document.createElement("h2"); title.textContent = "👑 今天最划算・CP之王前 3 張";
+  const all = document.createElement("button"); all.type = "button"; all.className = "cp-preview-all";
+  all.textContent = "看全部 CP之王 →";
+  all.onclick = () => { sharedPocket = null; landingInvalid = false; state.quick = "king"; state.shown = PAGE; render(); scrollToResults(); };
+  head.append(title, all); box.append(head);
+  for (const r of top) {
+    const c = r.c;
+    const row = document.createElement("button"); row.type = "button"; row.className = "cp-row";
+    const price = document.createElement("span"); price.className = "cp-price";
+    price.textContent = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    const main = document.createElement("span"); main.className = "cp-main";
+    const line1 = document.createElement("span"); line1.className = "cp-line1";
+    line1.textContent = `${r.label}・代碼 ${c.code}${c.endDate ? "・至 " + c.endDate : "・效期未提供"}`;
+    const line2 = document.createElement("span"); line2.className = "cp-line2";
+    line2.textContent = cleanItems(c) || c.name || c.code;
+    main.append(line1, line2);
+    const go = document.createElement("span"); go.className = "cp-go"; go.textContent = "看這張 ›";
+    row.append(price, main, go);
+    row.setAttribute("aria-label", `看 ${r.label} 代碼 ${c.code}，${price.textContent}`);
+    row.onclick = () => {
+      sharedPocket = null; landingInvalid = false;
+      state.q = c.code; state.shown = PAGE;
+      const input = $("#searchInput"); if (input) input.value = c.code;
+      render(); scrollToResults();
+    };
+    box.append(row);
+  }
+  box.hidden = false;
+}
 function render() {
   renderChips();
   renderPocketShareBar();
@@ -999,6 +1058,7 @@ function render() {
     ? `朋友分享的口袋名單・共 ${list.length} 張` : `共找到 ${list.length} 張優惠券`;
   if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}（每日約 00:00 自動更新）`;
   const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick || state.beverageSwap;
+  renderCpPreview(Boolean(active));
   updateSharePreviewMeta();
   const clear = $("#clearAll");
   clear.hidden = !active;
@@ -1136,8 +1196,10 @@ async function init() {
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
     ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
-    const d = new Date(data.updatedAt);
-    META_DATE = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+    META_ISO = new Date(data.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
+    const [my, mm, md] = META_ISO.split("-").map(Number);
+    META_DATE = `${my}/${mm}/${md}`;
+    updateDataDateAlert();
     $("#metaInfo").textContent = `去重後 ${deduped(ALL).length} 張優惠券・更新於 ${META_DATE}（每日約 00:00 自動更新）`;
     // v131 SEO P0：資料載入成功才移除 worker 注入的初始 HTML 摘要，改由卡片渲染，避免重複；
     // 載入失敗（catch）保留摘要，訪客仍可讀首批優惠。
