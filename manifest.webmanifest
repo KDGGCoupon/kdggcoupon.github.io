@@ -1,0 +1,19 @@
+{
+  "name": "KDGG 肯德雞雞｜肯德基優惠碼整理",
+  "short_name": "肯德基券",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c8102e",
+  "lang": "zh-Hant",
+  "description": "800 多張肯德基優惠券一次查：搜餐點、篩品項、看價格折數，一鍵複製代碼點餐。",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

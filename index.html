@@ -13,8 +13,25 @@
 <meta property="og:url" content="https://kdggcoupon.com/">
 <meta property="og:image" content="https://kdggcoupon.com/assets/logo.png">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="KDGG 肯德雞雞">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="KDGG 肯德雞雞吉祥物">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/style.css?v=587bb5d67b">
+<meta name="twitter:title" content="肯德基優惠碼整理｜每日更新快速查">
+<meta name="twitter:description" content="800 多張肯德基優惠券一次查：搜餐點、篩品項、看價格折數，一鍵複製代碼點餐。">
+<meta name="twitter:image" content="https://kdggcoupon.com/assets/logo.png">
+<meta name="twitter:image:alt" content="KDGG 肯德雞雞吉祥物">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta name="apple-mobile-web-app-title" content="肯德基券">
+<meta name="application-name" content="肯德基券">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="assets/style.css?v=8c865848b2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X91MT5QYYF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X91MT5QYYF');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KDGG 肯德雞雞","url":"https://kdggcoupon.com/"}</script>
@@ -161,6 +178,10 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
   <div class="cards" id="cards"></div>
   <button id="loadMore" hidden>載入更多</button>
   <p class="empty" id="emptyMsg" hidden>找不到符合的優惠券，試著清除部分篩選。</p>
+  <aside class="cross-tip" aria-label="跨站省錢提示">
+    <p>💡 想確認原價再決定用哪張券？<a href="https://deals.kdggcoupon.com/menu-kfc.html" onclick="if(typeof gtag==='function')gtag('event','cross_tip_click',{site:location.hostname,dest:'deals_menu_kfc'})">查肯德基完整價目表 →</a></p>
+    <p>☕ 順手省咖啡錢：<a href="https://deals.kdggcoupon.com/" onclick="if(typeof gtag==='function')gtag('event','cross_tip_click',{site:location.hostname,dest:'deals_coffee'})">超商咖啡寄杯與優惠總整理 →</a></p>
+  </aside>
 
   <section aria-label="肯德基優惠碼熱門主題" style="margin:28px 0 8px;font-size:14px;line-height:1.7;color:#444">
     <h2 style="font-size:17px;color:#222">肯德基 KFC 蛋塔（蛋撻）優惠碼怎麼找</h2>
@@ -179,7 +200,7 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
   <p>本站為非官方整理站，與肯德基（富利餐飲）無關。資料來自肯德基官網系統，每日自動更新；實際價格、供應時段與門市接受情形以肯德基官方公告與門市為準。</p>
 </footer>
 
-<script src="assets/app.js?v=6a01e057b7"></script>
+<script src="assets/app.js?v=7dc56e7152"></script>
 <button id="backTop" type="button" aria-label="回到上方" title="回到上方">↑ 回到上方</button>
 <script>(function(){var b=document.getElementById('backTop'),timer=null,lastY=window.scrollY;function hide(){b.classList.remove('show');clearTimeout(timer);}window.addEventListener('scroll',function(){var y=window.scrollY,dy=y-lastY;lastY=y;if(y>600&&dy<-6){b.classList.add('show');clearTimeout(timer);timer=setTimeout(hide,1400);}else if(dy>6||y<=600){hide();}},{passive:true});b.addEventListener('click',function(){hide();var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});})();</script>
 </body>

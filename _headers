@@ -11,3 +11,8 @@
   Cache-Control: no-cache, must-revalidate
 /data/*.json
   Cache-Control: no-cache, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+/kfc-*
+  Cache-Control: no-cache, must-revalidate

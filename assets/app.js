@@ -540,7 +540,8 @@ function pocketShareText() {
     let name = (c.name || "").replace(/\s+/g, " ").trim();
     if (name.startsWith(code)) name = name.slice(code.length).trim();
     if (name.length > 26) name = name.slice(0, 26) + "…";
-    lines.push(`• ${code} ${price}${name ? " " + name : ""}${c.endDate ? "（至 " + c.endDate + "）" : ""}`);
+    const save = (c.originalPrice && c.price != null && c.originalPrice > c.price) ? `現省 $${c.originalPrice - c.price}・` : "";
+    lines.push(`• ${save}${price}・代碼 ${code}${name ? " " + name : ""}${c.endDate ? "（至 " + c.endDate + "）" : ""}`);
   }
   lines.push("https://kdggcoupon.com/");
   return lines.join("\n");
@@ -617,8 +618,10 @@ function card(c) {
   const shareBtn = el.querySelector(".share-btn");
   shareBtn.onclick = async () => {
     const priceText = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    const saveText = (c.originalPrice && c.price != null && c.originalPrice > c.price)
+      ? `現省 $${c.originalPrice - c.price}（原價 $${c.originalPrice}）・` : "";
     const shareUrl = location.origin + location.pathname + "?q=" + encodeURIComponent(c.code);
-    const text = `${c.name || c.code} ${priceText}（代碼 ${c.code}）｜${shareUrl}`;
+    const text = [`${saveText}${priceText}・代碼 ${c.code}`, c.name || c.code, shareUrl].join("\n");
     const ok = await copyText(text);
     if (typeof gtag === "function")
       gtag("event", "share_coupon_click", { code: c.code, site: location.hostname });
