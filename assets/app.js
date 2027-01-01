@@ -432,6 +432,30 @@ function renderQuick() {
     if (q.pocket) pocketRow.classList.toggle("compact", n === 0);
     (q.pocket ? pocketRow : box).append(b);
   }
+  // R6：快速組合標題旁「🛵 外送 (N)」捷徑，一鍵只看可外送（再點取消）；不佔快速組合格子
+  const sec = box.closest("section");
+  const h2 = sec ? sec.querySelector("h2") : null;
+  if (h2) {
+    let head = sec.querySelector(".quick-head");
+    if (!head) {
+      head = document.createElement("div"); head.className = "quick-head";
+      h2.parentNode.insertBefore(head, h2); head.append(h2);
+    }
+    let db = document.getElementById("deliveryShortcut");
+    if (!db) { db = document.createElement("button"); db.type = "button"; db.id = "deliveryShortcut"; head.append(db); }
+    const dn = countOf(ALL.filter((c) => (c.channels || []).includes("delivery")));
+    db.className = "delivery-shortcut" + (state.channel === "delivery" ? " active" : "");
+    db.textContent = `🛵 外送 (${dn})`;
+    db.setAttribute("aria-pressed", String(state.channel === "delivery"));
+    db.setAttribute("aria-label", `只看可外送的優惠券，共 ${dn} 張，再點一次取消`);
+    db.onclick = () => {
+      state.channel = state.channel === "delivery" ? null : "delivery";
+      state.shown = PAGE;
+      if (typeof gtag === "function")
+        gtag("event", "delivery_shortcut_click", { on: state.channel === "delivery", site: location.hostname });
+      render(); scrollToResults();
+    };
+  }
   // 存篩選補滿快速組合第 8 格（4×2）；已存的常用篩選排在格子下方
   renderSavedFilters(box);
 }
@@ -505,6 +529,47 @@ function restrictionTags(c) {
   if (/假日|週末/.test(t)) tags.push("假日／週末限定");
   return [...new Set(tags)];
 }
+// R6：口袋名單分享（精簡摘要一鍵複製）
+function pocketShareText() {
+  const codes = pocketList();
+  const lines = [`⭐ 我的口袋名單（KDGG 肯德雞雞）共 ${codes.length} 張`];
+  for (const code of codes) {
+    const c = ALL.find((x) => x.code === code);
+    if (!c) { lines.push(`• ${code}（已過期）`); continue; }
+    const price = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    let name = (c.name || "").replace(/\s+/g, " ").trim();
+    if (name.startsWith(code)) name = name.slice(code.length).trim();
+    if (name.length > 26) name = name.slice(0, 26) + "…";
+    lines.push(`• ${code} ${price}${name ? " " + name : ""}${c.endDate ? "（至 " + c.endDate + "）" : ""}`);
+  }
+  lines.push("https://kdggcoupon.com/");
+  return lines.join("\n");
+}
+function renderPocketShareBar() {
+  let bar = document.getElementById("pocketShareBar");
+  if (!bar) {
+    bar = document.createElement("div"); bar.id = "pocketShareBar"; bar.className = "pocket-share-bar";
+    const row = $("#resultRow");
+    if (row && row.parentNode) row.parentNode.insertBefore(bar, row);
+  }
+  if (!bar) return;
+  bar.hidden = state.quick !== "pocket";
+  if (bar.hidden) return;
+  const n = pocketList().length;
+  bar.innerHTML = "";
+  const b = document.createElement("button"); b.type = "button"; b.className = "pocket-share-btn";
+  b.textContent = n ? `📤 分享口袋名單（${n} 張）` : "📤 分享口袋名單（先收藏幾張券）";
+  b.disabled = !n;
+  b.onclick = async () => {
+    const ok = await copyText(pocketShareText());
+    if (typeof gtag === "function") gtag("event", "pocket_share_click", { site: location.hostname, count: n });
+    b.textContent = ok ? "✅ 已複製，貼給朋友吧" : "複製失敗，請再試一次";
+    setTimeout(() => { b.textContent = `📤 分享口袋名單（${pocketList().length} 張）`; }, 2000);
+  };
+  const hint = document.createElement("small"); hint.textContent = "一鍵複製代碼＋價格摘要";
+  bar.append(b, hint);
+}
+
 function card(c) {
   const el = document.createElement("article");
   el.className = "card" + (c.featured ? " featured" : "");
@@ -608,6 +673,7 @@ function openReport(site,c){
 
 function render() {
   renderChips();
+  renderPocketShareBar();
   const { list, before } = filtered();
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
