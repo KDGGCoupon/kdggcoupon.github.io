@@ -400,3 +400,16 @@ details.filter-group{margin:3px 0}
 .empty .empty-cond{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
 .empty .empty-cond button{margin-top:0;background:#fff7e6;border-color:#e6b800;color:#7a5a00}
 .empty .empty-note{font-size:14px;margin-top:8px}
+
+/* 分享落地：提示橫幅／分享結果／手動複製 */
+.landing-banner{clear:both;background:#fff8e1;border:1.5px solid #e6b800;border-radius:12px;padding:12px 14px;margin:10px 0 2px}
+.landing-banner[hidden]{display:none}
+.landing-banner p{margin:0 0 8px;font-weight:800;line-height:1.55;color:#5b4300}
+.landing-btn{min-height:44px;border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:900;cursor:pointer;margin:0 8px 4px 0}
+.landing-btn.primary{background:var(--red);color:#fff}
+.landing-btn:disabled{background:#1e9e4a;border-color:#1e9e4a;color:#fff;cursor:default}
+.search-result-bar{flex-wrap:wrap}
+#searchResultText{flex:1 1 110px}
+.search-result-bar button{padding:8px 13px;font-size:15px}
+#shareResults{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.manual-copy-text{width:100%;box-sizing:border-box;border:1.5px solid #bbb;border-radius:10px;padding:10px;font-size:14px;line-height:1.5;word-break:break-all;margin:0 0 12px}

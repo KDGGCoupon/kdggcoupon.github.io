@@ -31,7 +31,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="assets/style.css?v=e34f01db52">
+<link rel="stylesheet" href="assets/style.css?v=a62ebe4c04">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X91MT5QYYF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X91MT5QYYF');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KDGG 肯德雞雞","url":"https://kdggcoupon.com/"}</script>
@@ -99,9 +99,12 @@ function copyUrl(done){
 }
 overlay.querySelector('#favCopy').addEventListener('click',function(){trackFav('add_favorite_copy');copyUrl(function(ok){showToast(ok?'✅ 網址複製成功！貼到 Safari／Chrome／Edge 開啟後就能加入書籤／主畫面':'複製失敗，請長按下方網址手動複製');});});
 overlay.querySelector('#favShare').addEventListener('click',function(){trackFav('add_favorite_share');
- var data={title:document.title,text:document.title,url:url};
+ var shareUrl=url+'?utm_source=share&utm_medium=community&utm_campaign=2027jan_kdgg_home';
+ if(typeof gtag==='function')gtag('event','share_click',{site:'kdgg',content_type:'home',page_path:location.pathname});
+ var data={title:document.title,text:document.title,url:shareUrl};
  if(navigator.share){navigator.share(data).catch(function(){});}
- else{copyUrl(function(ok){showToast(ok?'✅ 網址已複製，可以貼給朋友了':'複製失敗，請長按下方網址手動複製');});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareUrl).then(function(){showToast('✅ 網址已複製，可以貼給朋友了');},function(){showToast('複製失敗，請長按下方網址手動複製');});}
+ else{showToast('複製失敗，請長按下方網址手動複製');}
 });
 })();
 </script>
@@ -205,7 +208,7 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
   <p>本站為非官方整理站，與肯德基（富利餐飲）無關。資料來自肯德基官網系統，每日自動更新；實際價格、供應時段與門市接受情形以肯德基官方公告與門市為準。</p>
 </footer>
 
-<script src="assets/app.js?v=46687e4792"></script>
+<script src="assets/app.js?v=94106890bc"></script>
 <button id="backTop" type="button" aria-label="回到上方" title="回到上方">↑ 回到上方</button>
 <script>(function(){var b=document.getElementById('backTop'),timer=null,lastY=window.scrollY;function hide(){b.classList.remove('show');clearTimeout(timer);}window.addEventListener('scroll',function(){var y=window.scrollY,dy=y-lastY;lastY=y;if(y>600&&dy<-6){b.classList.add('show');clearTimeout(timer);timer=setTimeout(hide,1400);}else if(dy>6||y<=600){hide();}},{passive:true});b.addEventListener('click',function(){hide();var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});})();</script>
 </body>

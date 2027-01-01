@@ -197,6 +197,11 @@ function matchQuick(c, q) {
 }
 
 function filtered() {
+  if (sharedPocket) {
+    // 朋友分享的口袋名單：照分享順序顯示仍在架的券，不套自己的收藏
+    const list = sharedPocket.map((code) => ALL.find((c) => c.code === code)).filter(Boolean);
+    return { list, before: list.length };
+  }
   let list = ALL;
   if (state.q) {
     list = list.filter((c) => matchSearch(c, state.q));
@@ -240,21 +245,73 @@ function chip(label, active, onClick, count, cls) {
   const b = document.createElement("button");
   b.className = "chip" + (active ? " active" : "") + (cls ? " " + cls : "");
   b.innerHTML = label + (count != null ? `<small>${count}</small>` : "");
-  b.onclick = () => { onClick(); state.shown = PAGE; render(); };
+  b.onclick = () => { sharedPocket = null; landingInvalid = false; onClick(); state.shown = PAGE; render(); };
   return b;
 }
 
 const SITE_KEY = "kdgg";
+// 分享落地：?q=代碼/關鍵字、?f=篩選、?pocket=代碼,代碼（朋友的口袋名單，不覆蓋自己的收藏）
+let sharedPocket = null;      // 分享連結帶來的代碼陣列；null = 非口袋分享落地
+let landingInvalid = false;   // 分享連結格式失效（?f= 解不開／?pocket= 無有效代碼）
+let landingFromShare = false; // 本次開啟帶 q/f/pocket 參數，載入後直接捲到結果
+function shareUrl(params, content) {
+  const u = new URL(location.origin + location.pathname);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  u.searchParams.set("utm_source", "share");
+  u.searchParams.set("utm_medium", "community");
+  u.searchParams.set("utm_campaign",
+    "2027jan_kdgg_" + String(content || "general").toLowerCase().replace(/[^a-z0-9_]/g, "_"));
+  u.hash = "resultRow";
+  return u.toString();
+}
+function trackShare(contentType, extra) {
+  if (typeof gtag === "function")
+    gtag("event", "share_click",
+      { site: SITE_KEY, content_type: contentType, page_path: location.pathname, ...(extra || {}) });
+}
+// 複製失敗時顯示可手動複製的網址（長按／全選），不只丟一句失敗
+function showManualCopy(url) {
+  document.querySelectorAll(".manual-copy-modal").forEach((el) => el.remove());
+  const box = document.createElement("div"); box.className = "report-modal manual-copy-modal";
+  box.innerHTML = `<div class="report-card" role="dialog" aria-modal="true" aria-label="手動複製分享網址">
+    <h3>複製失敗，請手動複製</h3>
+    <p>長按或全選下面網址複製，再貼給朋友：</p>
+    <textarea class="manual-copy-text" readonly rows="4"></textarea>
+    <button type="button" class="report-close">關閉</button></div>`;
+  box.querySelector(".manual-copy-text").value = url;
+  document.body.append(box);
+  const close = () => { document.removeEventListener("keydown", onKey); box.remove(); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  box.querySelector(".report-close").onclick = close;
+  box.onclick = (e) => { if (e.target === box) close(); };
+  const ta = box.querySelector(".manual-copy-text");
+  ta.focus(); ta.select();
+}
+async function copyShare(text, urlForManual) {
+  const ok = await copyText(text);
+  if (!ok) showManualCopy(urlForManual || text);
+  return ok;
+}
 function snapshotState() {
   return { q: state.q, items: [...state.items], excludes: [...state.excludes], price: state.price,
     period: state.period, channel: state.channel, day: state.day, sort: state.sort,
     quick: state.quick, dedupe: state.dedupe };
 }
-function applySnapshot(s) {
-  if (!s) return;
-  state.q = s.q || ""; state.items = new Set(s.items || []); state.excludes = new Set(s.excludes || []);
-  state.price = s.price || null; state.period = s.period || null; state.channel = s.channel || null;
-  state.day = s.day || null; state.sort = s.sort || "featured"; state.quick = s.quick || null;
+function applySnapshot(s, fromUrl) {
+  if (!s || typeof s !== "object") return;
+  // 網址帶來的篩選先白名單清洗，格式被改壞也不會讓頁面掛掉
+  state.q = typeof s.q === "string" ? s.q.slice(0, 60) : "";
+  state.items = new Set((Array.isArray(s.items) ? s.items : []).filter((n) => itemRe[n]));
+  state.excludes = new Set((Array.isArray(s.excludes) ? s.excludes : []).filter((n) => itemRe[n]));
+  state.price = (Array.isArray(s.price) && s.price.length === 2
+    && s.price.every((n) => typeof n === "number" && isFinite(n))) ? s.price : null;
+  state.period = ["breakfast", "regular"].includes(s.period) ? s.period : null;
+  state.channel = ["pickup", "delivery"].includes(s.channel) ? s.channel : null;
+  state.day = ["weekday", "holiday"].includes(s.day) ? s.day : null;
+  state.sort = SORTS.some(([, v]) => v === s.sort) ? s.sort : "featured";
+  state.quick = QUICK.some((x) => x.id === s.quick) ? s.quick : null;
+  if (fromUrl && state.quick === "pocket") state.quick = null; // 別人的口袋不能套到自己身上
   state.dedupe = s.dedupe !== false;
   const t = $("#dedupeToggle"); if (t) t.checked = state.dedupe;
 }
@@ -293,8 +350,17 @@ function decodeFilter(v) {
   catch { return null; }
 }
 function filterShareUrl(snap) {
-  const u = new URL(location.href); u.searchParams.set("f", encodeFilter(snap)); u.hash = "";
+  // 分享用：乾淨網址＋UTM，不帶原本網址上的其他參數
+  return shareUrl({ f: encodeFilter(snap) },
+    "filter_" + (snap && snap.quick && snap.quick !== "pocket" ? snap.quick : "general"));
+}
+function filterInternalUrl(snap) {
+  const u = new URL(location.origin + location.pathname);
+  u.searchParams.set("f", encodeFilter(snap));
   return u.toString();
+}
+function pocketShareUrl(codes) {
+  return shareUrl({ pocket: codes.join(",") }, "pocket");
 }
 function renderSavedFilters(box) {
   const saveBtn = document.createElement("button");
@@ -317,16 +383,24 @@ function renderSavedFilters(box) {
     b.type = "button"; b.className = "qbtn saved-qbtn";
     b.innerHTML = '<span class="q-label">⭐ ' + item.name.replace(/</g, "&lt;") + '</span><small>常用篩選</small>';
     b.onclick = () => {
+      sharedPocket = null; landingInvalid = false;
       applySnapshot(item.filters || item.snap);
-      history.replaceState(null, "", filterShareUrl(item.filters || item.snap));
+      history.replaceState(null, "", filterInternalUrl(item.filters || item.snap));
       state.shown = PAGE; render(); scrollToResults();
     };
     const actions = document.createElement("div"); actions.className = "saved-actions";
     const share = document.createElement("button"); share.type = "button"; share.textContent = "分享";
     share.onclick = async () => {
-      const url = filterShareUrl(item.filters || item.snap);
-      if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch {} }
-      share.textContent = (await copyText(url)) ? "已複製連結" : "複製失敗";
+      const snap = item.filters || item.snap;
+      const isPocket = snap && snap.quick === "pocket";
+      const url = isPocket ? pocketShareUrl(pocketList()) : filterShareUrl(snap);
+      trackShare(isPocket ? "pocket" : "filter");
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, url }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      share.textContent = (await copyShare(url, url)) ? "已複製連結" : "請手動複製";
+      setTimeout(() => { share.textContent = "分享"; }, 2000);
     };
     const del = document.createElement("button"); del.type = "button"; del.textContent = "刪除";
     del.onclick = () => {
@@ -356,16 +430,30 @@ function restoreInitialFilter() {
   const params = new URLSearchParams(location.search);
   const fromUrl = params.get("f");
   const qParam = params.get("q");
-  const snap = fromUrl ? decodeFilter(fromUrl)
-    : qParam != null ? null
-    : (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || "null"); } catch { return null; } })();
-  if (snap) applySnapshot(snap);
-  if (qParam != null) state.q = qParam.trim().slice(0, 60);
+  const pocketParam = params.get("pocket");
+  landingFromShare = fromUrl != null || qParam != null || pocketParam != null;
+  if (pocketParam != null) {
+    const codes = [...new Set(pocketParam.split(",")
+      .map((c) => c.trim()).filter((c) => /^[A-Za-z0-9]{3,10}$/.test(c)))].slice(0, 20);
+    if (codes.length) sharedPocket = codes; else landingInvalid = true;
+  } else if (fromUrl != null) {
+    const snap = decodeFilter(fromUrl);
+    if (snap && typeof snap === "object") applySnapshot(snap, true);
+    else landingInvalid = true;
+    if (qParam != null) state.q = qParam.trim().slice(0, 60);
+  } else if (qParam != null) {
+    state.q = qParam.trim().slice(0, 60);
+  } else {
+    try { applySnapshot(JSON.parse(localStorage.getItem(LAST_KEY) || "null")); } catch {}
+  }
   const input = $("#searchInput"); if (input) input.value = state.q || "";
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
 }
 function persistLastFilter() {
-  try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshotState())); } catch {}
+  // 分享落地（朋友的口袋／失效連結）不要覆蓋自己記住的上次篩選
+  if (!sharedPocket && !landingInvalid) {
+    try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshotState())); } catch {}
+  }
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
 }
 function relaxFilters() {
@@ -380,6 +468,14 @@ function wireCommonControls() {
   if (clear && input) clear.onclick = () => {
     input.value = ""; state.q = ""; state.shown = PAGE; render(); input.focus();
   };
+  const bar = $("#searchResultBar");
+  if (bar && !$("#shareResults")) {
+    const sb = document.createElement("button");
+    sb.type = "button"; sb.id = "shareResults"; sb.textContent = "🔗 分享結果";
+    sb.setAttribute("aria-label", "分享目前搜尋或篩選結果連結");
+    sb.onclick = () => shareCurrentResults(sb);
+    bar.append(sb);
+  }
   const jump = document.querySelector(".jump-coupons");
   if (jump) {
     const update = () => {
@@ -427,6 +523,7 @@ function renderQuick() {
       else b.removeAttribute("aria-label");
     }
     b.onclick = () => {
+      sharedPocket = null; landingInvalid = false;
       state.quick = state.quick === q.id ? null : q.id;
       state.shown = PAGE;
       if (typeof gtag === "function")
@@ -453,6 +550,7 @@ function renderQuick() {
     db.setAttribute("aria-pressed", String(state.channel === "delivery"));
     db.setAttribute("aria-label", `只看可外送的優惠券，共 ${dn} 張，再點一次取消`);
     db.onclick = () => {
+      sharedPocket = null; landingInvalid = false;
       state.channel = state.channel === "delivery" ? null : "delivery";
       state.shown = PAGE;
       if (typeof gtag === "function")
@@ -533,9 +631,9 @@ function restrictionTags(c) {
   if (/假日|週末/.test(t)) tags.push("假日／週末限定");
   return [...new Set(tags)];
 }
-// R6：口袋名單分享（精簡摘要一鍵複製）
-function pocketShareText() {
-  const codes = pocketList();
+// R6：口袋名單分享（精簡摘要一鍵複製，連結打開直接看這幾張券）
+function pocketShareText(codes) {
+  codes = codes || pocketList();
   const lines = [`⭐ 我的口袋名單（KDGG 肯德雞雞）共 ${codes.length} 張`];
   for (const code of codes) {
     const c = ALL.find((x) => x.code === code);
@@ -547,8 +645,29 @@ function pocketShareText() {
     const save = (c.originalPrice && c.price != null && c.originalPrice > c.price) ? `現省 $${c.originalPrice - c.price}・` : "";
     lines.push(`• ${save}${price}・代碼 ${code}${name ? " " + name : ""}${c.endDate ? "（至 " + c.endDate + "）" : ""}`);
   }
-  lines.push("https://kdggcoupon.com/");
+  lines.push(pocketShareUrl(codes));
   return lines.join("\n");
+}
+// 分享目前搜尋／篩選結果：只有關鍵字用 ?q=，有篩選條件用 ?f=，口袋用 ?pocket=
+async function shareCurrentResults(btn) {
+  const n = filtered().list.length;
+  let url, text, type;
+  if (sharedPocket || state.quick === "pocket") {
+    const codes = sharedPocket
+      ? sharedPocket.filter((code) => ALL.some((c) => c.code === code)) : pocketList();
+    url = pocketShareUrl(codes); text = pocketShareText(codes); type = "pocket";
+  } else if (state.q && !state.items.size && !state.excludes.size && !state.price
+      && !state.period && !state.channel && !state.day && !state.quick && state.sort === "featured") {
+    url = shareUrl({ q: state.q }, "search");
+    text = `肯德基優惠券搜尋「${state.q}」共 ${n} 張（KDGG 肯德雞雞）\n${url}`; type = "search";
+  } else {
+    url = filterShareUrl(snapshotState());
+    text = `肯德基優惠券篩選結果共 ${n} 張（KDGG 肯德雞雞）\n${url}`; type = "filter";
+  }
+  trackShare(type, { count: n });
+  const ok = await copyShare(text, url);
+  btn.textContent = ok ? "已複製分享連結 ✓" : "請手動複製網址";
+  setTimeout(() => { btn.textContent = "🔗 分享結果"; }, 2000);
 }
 function renderPocketShareBar() {
   let bar = document.getElementById("pocketShareBar");
@@ -566,9 +685,11 @@ function renderPocketShareBar() {
   b.textContent = n ? `📤 分享口袋名單（${n} 張）` : "📤 分享口袋名單（先收藏幾張券）";
   b.disabled = !n;
   b.onclick = async () => {
-    const ok = await copyText(pocketShareText());
+    const codes = pocketList();
+    const ok = await copyShare(pocketShareText(codes), pocketShareUrl(codes));
+    trackShare("pocket", { count: n });
     if (typeof gtag === "function") gtag("event", "pocket_share_click", { site: location.hostname, count: n });
-    b.textContent = ok ? "✅ 已複製，貼給朋友吧" : "複製失敗，請再試一次";
+    b.textContent = ok ? "✅ 已複製，貼給朋友吧" : "請手動複製網址";
     setTimeout(() => { b.textContent = `📤 分享口袋名單（${pocketList().length} 張）`; }, 2000);
   };
   const hint = document.createElement("small"); hint.textContent = "一鍵複製代碼＋價格摘要";
@@ -624,12 +745,14 @@ function card(c) {
     const priceText = c.price != null ? "$" + c.price : "價格依所選商品而定";
     const saveText = (c.originalPrice && c.price != null && c.originalPrice > c.price)
       ? `現省 $${c.originalPrice - c.price}（原價 $${c.originalPrice}）・` : "";
-    const shareUrl = location.origin + location.pathname + "?q=" + encodeURIComponent(c.code);
-    const text = [`${saveText}${priceText}・代碼 ${c.code}`, c.name || c.code, shareUrl].join("\n");
-    const ok = await copyText(text);
+    const url = shareUrl({ q: c.code }, "coupon_" + c.code);
+    const expiryText = c.endDate ? `效期至 ${c.endDate}` : "效期未提供（以官網為準）";
+    const text = [`${saveText}${priceText}・代碼 ${c.code}・${expiryText}`, c.name || c.code, url].join("\n");
+    const ok = await copyShare(text, url);
+    trackShare("coupon", { code: c.code });
     if (typeof gtag === "function")
       gtag("event", "share_coupon_click", { code: c.code, site: location.hostname });
-    shareBtn.textContent = ok ? "已複製分享文字 ✓" : "複製失敗，請再試一次";
+    shareBtn.textContent = ok ? "已複製分享文字 ✓" : "請手動複製網址";
     shareBtn.classList.toggle("done", ok);
     setTimeout(() => { shareBtn.textContent = "🔗 分享這張券"; shareBtn.classList.remove("done"); }, 1800);
   };
@@ -696,19 +819,72 @@ function clearSearchOnly() {
   render();
 }
 function clearAllFilters() {
+  sharedPocket = null; landingInvalid = false;
   Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, shown: PAGE });
   history.replaceState(null, "", location.pathname);
   state.items.clear(); state.excludes.clear();
   const input = $("#searchInput"); if (input) input.value = "";
   render();
 }
+// 分享落地提示：失效連結／代碼已下架／朋友的口袋名單，都給回首頁入口
+function couponGone() {
+  return Boolean(ALL.length && state.q && /^[A-Za-z0-9]{4,8}$/.test(state.q) && /\d/.test(state.q)
+    && !ALL.some((c) => c.code.toLowerCase() === state.q.toLowerCase())
+    && !ALL.some((c) => matchSearch(c, state.q)));
+}
+function renderLandingBanner() {
+  let banner = document.getElementById("landingBanner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "landingBanner"; banner.className = "landing-banner"; banner.setAttribute("role", "status");
+    const row = $("#resultRow");
+    if (row && row.parentNode) row.parentNode.insertBefore(banner, row);
+  }
+  if (!banner) return;
+  banner.innerHTML = "";
+  const addBtn = (label, onClick, primary) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "landing-btn" + (primary ? " primary" : ""); b.textContent = label; b.onclick = onClick;
+    banner.append(b); return b;
+  };
+  const msg = document.createElement("p");
+  if (landingInvalid) {
+    msg.textContent = "這個分享連結已失效，或內容已下架。先看目前全部優惠券吧。";
+    banner.append(msg);
+    addBtn("回首頁看全部優惠券", clearAllFilters, true);
+  } else if (sharedPocket && ALL.length) {
+    const found = sharedPocket.filter((code) => ALL.some((c) => c.code === code));
+    const missing = sharedPocket.length - found.length;
+    msg.textContent = found.length
+      ? `⭐ 朋友分享的口袋名單：共 ${found.length} 張${missing ? `（另有 ${missing} 張已過期或下架，不在最新清單中）` : ""}`
+      : "朋友分享的優惠券都已過期或下架，不在最新清單中。先看目前全部優惠券吧。";
+    banner.append(msg);
+    if (found.length) {
+      const add = addBtn("⭐ 加入我的口袋名單", () => {
+        pocketSave([...new Set([...found, ...pocketList()])].slice(0, 20));
+        add.textContent = "已加入我的口袋名單 ✓"; add.disabled = true;
+        renderQuick();
+      }, true);
+    }
+    addBtn("回首頁看全部優惠券", clearAllFilters, !found.length);
+  } else if (couponGone()) {
+    msg.textContent = `代碼 ${state.q} 已下架或已過期，不在最新清單中。`;
+    banner.append(msg);
+    addBtn("回首頁看全部優惠券", clearAllFilters, true);
+  } else {
+    banner.hidden = true; return;
+  }
+  banner.hidden = false;
+}
 function render() {
   renderChips();
   renderPocketShareBar();
+  renderLandingBanner();
   const { list, before } = filtered();
   $("#dedupeInfo").textContent = state.dedupe && before !== list.length
     ? `（${before} → ${list.length} 張）` : "";
-  $("#resultCount").textContent = `共找到 ${list.length} 張優惠券`;
+  $("#resultCount").textContent = sharedPocket
+    ? `朋友分享的口袋名單・共 ${list.length} 張` : `共找到 ${list.length} 張優惠券`;
   if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}`;
   const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick;
   const clear = $("#clearAll");
@@ -717,9 +893,10 @@ function render() {
     state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const bar = $("#searchResultBar");
   if (bar) {
-    bar.hidden = !(active && list.length > 0);
+    bar.hidden = !((active || sharedPocket) && list.length > 0);
     const bt = $("#searchResultText");
-    if (bt) bt.textContent = `符合 ${list.length} 張優惠券`;
+    if (bt) bt.textContent = sharedPocket
+      ? `朋友分享的口袋名單 ${list.length} 張` : `符合 ${list.length} 張優惠券`;
   }
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
@@ -742,8 +919,9 @@ function render() {
   const pocketExpiredOnly = state.quick === "pocket" && pocketList().length > 0
     && pocketList().every((code) => !ALL.some((c) => c.code === code))
     && !state.q && !state.items.size && !state.excludes.size && !state.price && !state.period && !state.channel && !state.day;
-  emptyEl.hidden = list.length > 0 || pocketExpiredOnly;
-  if (!list.length && !pocketExpiredOnly) {
+  emptyEl.hidden = list.length > 0 || pocketExpiredOnly || couponGone()
+    || landingInvalid || Boolean(sharedPocket);
+  if (!list.length && !pocketExpiredOnly && !couponGone() && !landingInvalid && !sharedPocket) {
     emptyEl.innerHTML = "";
     const msg = document.createElement("div");
     const pocketEmpty = state.quick === "pocket" && pocketList().length === 0;
@@ -784,6 +962,9 @@ function render() {
       const relax = document.createElement("button"); relax.type = "button";
       relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters;
       actions.append(relax);
+      const home = document.createElement("button"); home.type = "button";
+      home.textContent = "回首頁看全部"; home.onclick = clearAllFilters;
+      actions.append(home);
       emptyEl.append(actions);
       if (state.q && conds.length) {
         const note = document.createElement("p"); note.className = "empty-note";
@@ -800,6 +981,7 @@ async function init() {
   wireCommonControls(); restoreInitialFilter();
   // 黏底「直接看優惠券」顯示與否只由 wireCommonControls 判斷（過濾重複列還看得到時先收起，避免遮住快速組合）；不要再用第二套判斷互相覆蓋。
   $("#searchInput").addEventListener("input", (e) => {
+    sharedPocket = null; landingInvalid = false;
     state.q = e.target.value.trim(); state.shown = PAGE; render();
   });
   $("#dedupeToggle").addEventListener("change", (e) => {
@@ -823,5 +1005,11 @@ async function init() {
   }
   render();
   window.dispatchEvent(new Event("resize"));
+  if (landingFromShare) {
+    // 分享連結打開直接看對應結果，不用再自己往下滑找
+    const hit = state.q && ALL.find((c) => c.code.toLowerCase() === state.q.toLowerCase());
+    if (hit) document.title = `代碼 ${hit.code}${hit.price != null ? " $" + hit.price : ""}｜KDGG 肯德雞雞`;
+    scrollToResults();
+  }
 }
 init();
