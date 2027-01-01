@@ -1139,6 +1139,9 @@ async function init() {
     const d = new Date(data.updatedAt);
     META_DATE = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
     $("#metaInfo").textContent = `去重後 ${deduped(ALL).length} 張優惠券・更新於 ${META_DATE}（每日約 00:00 自動更新）`;
+    // v131 SEO P0：資料載入成功才移除 worker 注入的初始 HTML 摘要，改由卡片渲染，避免重複；
+    // 載入失敗（catch）保留摘要，訪客仍可讀首批優惠。
+    document.getElementById("ssrSummary")?.remove();
   } catch {
     $("#metaInfo").textContent = "資料載入失敗，請重新整理";
   }

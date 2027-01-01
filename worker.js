@@ -1688,6 +1688,145 @@ function sharePreview(snap, swapVerifiedCount) {
   }
   return { title, desc };
 }
+// === SSR v131 start ===
+// v131 SEO P0：首頁初始 HTML 注入重要優惠摘要（不執行 JS 也可讀）。
+// 排序/去重邏輯與 assets/app.js 預設清單（去重開啟、精選推薦、首批 60 張）一致；
+// app.js 資料載入成功後會移除 #ssrSummary 再渲染卡片，水合不重複；載入失敗則保留摘要。
+// CP之王精選代碼與 app.js cpRank() 的 curated 清單同步，改精選時兩邊一起改。
+const SSR_CP_CODES = new Set(["27331","15730","16927","16835","50475",
+  "16863","50497","50565","16873","16575","16597","27330","16221","27410","16222"]);
+const SSR_PAGE = 60;
+function escHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+// 與 app.js cleanItems() 相同（摘要文字須與卡片一致）
+function ssrCleanItems(c) {
+  let items = (c.items || "").replace(/\?啦/g, "咔啦").trim();
+  items = items.replace(/^(?:外送服務費\d+元|全天候供應)[)）]\s*/, "");
+  items = items.replace(/^\((\d+)選(\d+)\)[:：]\s*/, "飲品$1選$2（共$2杯）：");
+  items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
+  items = items.replace(/(\d+)杯(原味蛋撻|蛋撻)/g, "$1顆$2");
+  items = items.replace(/\{([^{}]*)\}/g, "($1)").replace(/\(\)/g, "").replace(/\{\s*$/, "");
+  if (c.originalPrice && c.price && c.originalPrice > c.price)
+    items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
+  while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
+  if (c.code === "16775" && items.includes("6選1") && !items.includes("待核實"))
+    items += "（飲品選項數量待核實，以官網結帳為準）";
+  return items;
+}
+// 與 app.js parseCounts()/annotateCounts() 相同（精選排序分數用）
+const SSR_COUNT_DEFS = [
+  ["青花椒脆雞", /青花椒(?:香麻|咔啦)?脆雞|青花香麻脆雞/g],
+  ["咔啦脆雞", /咔啦脆雞|咔啦爆脆雞|\?啦脆雞/g],
+  ["桶雞", /(?<!脆)雞\(桶\)/g],
+  ["蛋撻", /(?:原味|北海道特濃牛奶)?蛋撻/g],
+  ["咔啦雞腿堡", /咔啦雞腿堡/g],
+];
+function ssrCounts(items) {
+  let s = (" " + (items || "")).split("*")[0].replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
+  const counts = {}, used = [];
+  for (const [name, re] of SSR_COUNT_DEFS) {
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(s))) {
+      const a = m.index, b = a + m[0].length;
+      if (used.some(([x, y]) => a < y && b > x)) continue;
+      used.push([a, b]);
+      const pre = s.slice(Math.max(0, a - 9), a), post = s.slice(b, b + 12);
+      const pm = pre.match(/(\d+)\s*(塊|個|顆|份|盒|條|杯)?\s*$/);
+      let qty = pm ? parseInt(pm[1]) : 1, mm;
+      if ((mm = post.match(/^(?:禮盒)?\((\d+)入\)/))) qty *= parseInt(mm[1]);
+      else if (name === "蛋撻" && /^禮盒/.test(post)) qty *= 6;
+      else if ((mm = post.match(/^x(\d+)/))) qty = (pm ? qty : 1) * parseInt(mm[1]);
+      counts[name] = (counts[name] || 0) + qty;
+    }
+  }
+  return {
+    chicken: (counts["青花椒脆雞"] || 0) + (counts["咔啦脆雞"] || 0) + (counts["桶雞"] || 0),
+    tart: counts["蛋撻"] || 0,
+    burger: counts["咔啦雞腿堡"] || 0,
+  };
+}
+// 與 app.js dedupeKey()/deduped() 相同
+function ssrDeduped(list) {
+  const norm = (t) => (t || "").replace(/[\s　]/g, "").replace(/蛋塔/g, "蛋撻")
+    .split("+").map((part) => part.split("或").sort().join("或")).sort().join("+");
+  const groups = new Map();
+  for (const c of list) {
+    const k = norm(c.items) + "|" + c.price + "|" + (c.channels || []).join(",");
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(c);
+  }
+  return [...groups.values()].map((g) =>
+    [...g].sort((a, b) => String(b.endDate || "").localeCompare(String(a.endDate || "")))[0]);
+}
+function buildHomeSummary(data, todayTpe) {
+  const coupons = data && Array.isArray(data.coupons) ? data.coupons : [];
+  if (!coupons.length) return null;
+  const checkedDate = String(data.updatedAt || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedDate)) return null;
+  const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
+  const valid = coupons
+    .filter((c) => c && c.code
+      && (!c.endDate || c.endDate >= todayTpe)
+      && (!c.startDate || c.startDate <= todayTpe))
+    .map((c) => ({ ...c, items: ssrCleanItems(c) || ITEM_FIX[c.code] || c.items }));
+  if (!valid.length) return null;
+  const list = ssrDeduped(valid);
+  const score = (c) => {
+    const n = ssrCounts(c.items);
+    return (SSR_CP_CODES.has(c.code) ? 60 : 0)
+      + ((n.burger === 1 || n.chicken === 1) ? 30 : 0)
+      + ((n.chicken === 2 || n.burger >= 2) ? 22 : 0)
+      + (n.chicken > 0 ? 14 : 0) + (n.tart > 0 ? 10 : 0);
+  };
+  const sorted = [...list].sort((a, b) =>
+    score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9));
+  const first = sorted.slice(0, SSR_PAGE);
+  const itemsHtml = first.map((c) => {
+    const price = c.price != null
+      ? `價格 $${escHtml(c.price)}` + (c.originalPrice && c.originalPrice > c.price ? `（原價 $${escHtml(c.originalPrice)}）` : "")
+      : "價格未提供（依所選商品而定，以官網結帳為準）";
+    const expiry = c.endDate ? `效期至 ${escHtml(c.endDate)}` : "效期未提供（以官網為準）";
+    return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜查證日 ${checkedDate}</li>`;
+  }).join("");
+  const html = `<section id="ssrSummary" class="ssr-summary" aria-label="肯德基優惠券摘要">`
+    + `<h2>肯德基優惠券摘要</h2>`
+    + `<p class="ssr-meta">去重後共 ${list.length} 張優惠券，以下為預設清單首批 ${first.length} 張；查證日 ${checkedDate}，價格與效期以肯德基官網結帳為準。用上方搜尋與篩選可查全部優惠券，點任一優惠可查看該張券。</p>`
+    + `<ul class="ssr-list">${itemsHtml}</ul></section>`;
+  const [y, m, d] = checkedDate.split("-").map(Number);
+  return {
+    html,
+    codes: first.map((c) => c.code),
+    total: list.length,
+    checkedDate,
+    metaText: `去重後 ${list.length} 張優惠券・更新於 ${y}/${m}/${d}（每日約 00:00 自動更新）`,
+    resultText: `共找到 ${list.length} 張優惠券`,
+  };
+}
+// v131 SEO P1：sitemap lastmod 反映實質內容更新，不用 priority/changefreq。
+// 首頁 lastmod = 優惠資料 updatedAt 日期（每日資料實質更新才變），且不早於
+// 本次 SSR 摘要上線日；落地頁 lastmod = 各頁可見內容更新日，內容實質改版時才改這裡。
+const SITEMAP_HOME_FLOOR = "2027-01-02";
+const SITEMAP_LANDING = [
+  ["/kfc-1chicken-1tart/", "2027-01-01"],
+  ["/kfc-egg-tart/", "2027-01-01"],
+  ["/kfc-delivery/", "2027-01-01"],
+  ["/kfc-bogo/", "2027-01-01"],
+  ["/kfc-party-bucket/", "2027-01-01"],
+  ["/kfc-breakfast/", "2027-01-01"],
+];
+function buildSitemap(homeLastmod) {
+  const home = /^\d{4}-\d{2}-\d{2}$/.test(homeLastmod || "") && homeLastmod > SITEMAP_HOME_FLOOR
+    ? homeLastmod : SITEMAP_HOME_FLOOR;
+  const urls = [["/", home], ...SITEMAP_LANDING]
+    .map(([path, lastmod]) =>
+      `  <url>\n    <loc>https://kdggcoupon.com${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+// === SSR v131 end ===
+
 // v129：無斜線落地頁路徑 301 轉有斜線版（原 Cloudflare 資產預設 307）。
 const NO_SLASH_301 = new Set(["/kfc-1chicken-1tart","/kfc-egg-tart","/kfc-delivery","/kfc-bogo","/kfc-party-bucket","/kfc-breakfast"]);
 export default {
@@ -1698,25 +1837,64 @@ export default {
     }
     const img = IMAGES[url.pathname];
     if (img) return imageResponse(img);
+    // v131 P1：sitemap 由 worker 產生，首頁 lastmod 跟優惠資料 updatedAt；
+    // 資料讀不到時用下限日期，仍回合法 sitemap（不回 5xx）。
+    if (url.pathname === "/sitemap.xml") {
+      let homeLastmod = null;
+      try {
+        const d = await (await env.ASSETS.fetch(new Request(url.origin + "/data/coupons.json"))).json();
+        homeLastmod = String(d.updatedAt || "").slice(0, 10);
+      } catch { homeLastmod = null; }
+      return new Response(buildSitemap(homeLastmod), {
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "no-cache, must-revalidate",
+        },
+      });
+    }
     const res = await env.ASSETS.fetch(request);
-    if ((url.pathname === "/" || url.pathname === "/index.html") && url.searchParams.has("f")) {
-      const snap = decodeFilterParam(url.searchParams.get("f") || "");
-      let swapVerifiedCount = null;
-      if (snap && ["any", "free", "paid"].includes(snap.beverageSwap)) {
-        try {
-          const d = await (await env.ASSETS.fetch(new Request(url.origin + "/data/beverage-options.json"))).json();
-          swapVerifiedCount = Array.isArray(d.swapVerified) ? d.swapVerified.length : null;
-        } catch { swapVerifiedCount = null; }
+    if ((url.pathname === "/" || url.pathname === "/index.html")
+        && res.headers.get("content-type")?.includes("text/html")) {
+      // v131 P0：初始 HTML 注入優惠摘要；讀不到資料就回原頁，不擋首頁。
+      let summary = null;
+      try {
+        const d = await (await env.ASSETS.fetch(new Request(url.origin + "/data/coupons.json"))).json();
+        const todayTpe = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
+        summary = buildHomeSummary(d, todayTpe);
+      } catch { summary = null; }
+      let pv = null;
+      if (url.searchParams.has("f")) {
+        const snap = decodeFilterParam(url.searchParams.get("f") || "");
+        let swapVerifiedCount = null;
+        if (snap && ["any", "free", "paid"].includes(snap.beverageSwap)) {
+          try {
+            const d = await (await env.ASSETS.fetch(new Request(url.origin + "/data/beverage-options.json"))).json();
+            swapVerifiedCount = Array.isArray(d.swapVerified) ? d.swapVerified.length : null;
+          } catch { swapVerifiedCount = null; }
+        }
+        pv = sharePreview(snap, swapVerifiedCount);
       }
-      const pv = sharePreview(snap, swapVerifiedCount);
-      if (pv && res.headers.get("content-type")?.includes("text/html")) {
-        return new HTMLRewriter()
-          .on("title", { element(e) { e.setInnerContent(pv.title); } })
-          .on('meta[property="og:title"], meta[name="twitter:title"]',
-            { element(e) { e.setAttribute("content", pv.title); } })
-          .on('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]',
-            { element(e) { e.setAttribute("content", pv.desc); } })
-          .transform(res);
+      if (summary || pv) {
+        let rw = new HTMLRewriter();
+        if (pv) {
+          rw = rw
+            .on("title", { element(e) { e.setInnerContent(pv.title); } })
+            .on('meta[property="og:title"], meta[name="twitter:title"]',
+              { element(e) { e.setAttribute("content", pv.title); } })
+            .on('meta[property="og:description"], meta[name="twitter:description"], meta[name="description"]',
+              { element(e) { e.setAttribute("content", pv.desc); } });
+        }
+        if (summary) {
+          rw = rw
+            .on("#metaInfo", { element(e) { e.setInnerContent(summary.metaText); } })
+            .on("#resultCount", { element(e) { e.setInnerContent(summary.resultText); } })
+            .on("#cards", { element(e) { e.before(summary.html, { html: true }); } });
+        }
+        const out = new Response(rw.transform(res).body, res);
+        out.headers.set("Cache-Control", "no-cache, must-revalidate");
+        out.headers.delete("content-length");
+        out.headers.delete("etag");
+        return out;
       }
     }
     return res;

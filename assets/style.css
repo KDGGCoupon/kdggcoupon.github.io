@@ -413,3 +413,11 @@ details.filter-group{margin:3px 0}
 .search-result-bar button{padding:8px 13px;font-size:15px}
 #shareResults{background:#fff;color:var(--red);border:1.5px solid var(--red)}
 .manual-copy-text{width:100%;box-sizing:border-box;border:1.5px solid #bbb;border-radius:10px;padding:10px;font-size:14px;line-height:1.5;word-break:break-all;margin:0 0 12px}
+
+/* v131 SEO P0：worker 注入的初始 HTML 優惠摘要（JS 載入成功後由 app.js 移除） */
+.ssr-summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.ssr-summary h2{font-size:17px;margin:0 0 6px;color:#222}
+.ssr-meta{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0 0 8px}
+.ssr-list{margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:#333}
+.ssr-list li{margin:8px 0;word-break:break-word}
+.ssr-list a{color:var(--red);text-decoration:none}
