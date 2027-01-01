@@ -710,10 +710,7 @@ function initBanner() {
 
 async function init() {
   initBanner(); wireCommonControls(); restoreInitialFilter();
-  const jump = document.querySelector(".jump-coupons"), resultRow = $("#resultRow");
-  if (jump && resultRow && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => jump.classList.toggle("hide", e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: "0px 0px -40% 0px" }).observe(resultRow);
-  }
+  // 黏底「直接看優惠券」顯示與否只由 wireCommonControls 判斷（過濾重複列還看得到時先收起，避免遮住快速組合）；不要再用第二套判斷互相覆蓋。
   $("#searchInput").addEventListener("input", (e) => {
     state.q = e.target.value.trim(); state.shown = PAGE; render();
   });
@@ -741,5 +738,6 @@ async function init() {
     $("#metaInfo").textContent = "資料載入失敗，請重新整理";
   }
   render();
+  window.dispatchEvent(new Event("resize"));
 }
 init();

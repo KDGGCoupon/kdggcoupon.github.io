@@ -372,3 +372,38 @@ details.collapsible.trio-a[open],details.collapsible.trio-b[open],details.collap
 .site-header #favBtn{padding:0 20px!important;font-size:15px!important}
 .site-header .meta{margin-top:6px;font-size:12.5px;line-height:18px;min-height:18px}
 }
+
+/* ===== 2027-01-01 R5：手機首屏再壓縮，黏底按鈕不遮快速組合 ===== */
+@media(max-width:640px){
+/* 頁首：各列間距與字高收緊，互連／最愛仍維持 44px 觸控高 */
+.site-header{padding:5px 8px}
+.site-header .brand{height:40px;padding:2px 12px 2px 5px}
+.site-header .brand-logo{width:32px;height:32px}
+.site-header .brand-en{font-size:18px}
+.site-header .brand-zh{font-size:15px}
+.site-header h1{margin-top:3px;font-size:20px;line-height:25px}
+.site-header .subtitle{margin-top:1px;font-size:13px;line-height:16px}
+.site-header .sister{margin-top:4px}
+.site-header .fav-wrap{margin-top:4px!important}
+.site-header .meta{margin-top:3px;line-height:15px;min-height:15px}
+/* 推薦橫幅輪播點：縮小佔高，點本身仍清楚可見 */
+.banner-dots{margin-top:-14px;height:20px}
+.banner-dots button{width:32px;height:20px;margin:0 1px}
+/* 搜尋／口袋名單／介紹／過濾重複：間距收緊，說明文字不縮小 */
+main{padding-top:4px}
+.pocket-row{margin:4px 0}
+.pocket-row.compact{margin:3px 0}
+.searchbar{padding:3px 0}
+details.filter-group{margin:3px 0}
+.dedupe-row{padding:6px 10px;margin:3px 0;line-height:1.3}
+/* 快速組合：標題與格高收緊，格子仍高於 44px */
+.filter-group{margin:4px 0}
+.filter-group h2{margin:0 0 3px}
+.qbtn{min-height:54px}
+.qbtn.king-qbtn{min-height:48px}
+.filter-count-note{margin:4px 2px 0;line-height:1.45}
+/* 黏底按鈕略矮、貼底一點，給上方內容多留空隙 */
+.jump-coupons{min-height:46px;padding:8px 10px;margin:6px 0;bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+/* 回頂膠囊略下移，離黏底按鈕近一點但不重疊 */
+@media(max-width:720px){#backTop{bottom:calc(88px + env(safe-area-inset-bottom))!important}}
