@@ -510,7 +510,7 @@ function card(c) {
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn">複製代碼並前往點餐 ↗</button>
-    <button class="report-btn" type="button">優惠碼不能用？點此複製回報內容</button>`;
+    <button class="report-btn" type="button">優惠碼不能用？點此回報</button>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
   const pocketBtn = el.querySelector(".pocket-btn");
@@ -528,10 +528,7 @@ function card(c) {
   el.querySelectorAll("[data-alt-code]").forEach((b) => b.onclick = async () => {
     b.textContent = (await copyText(b.dataset.altCode)) ? "已複製 " + b.dataset.altCode : b.dataset.altCode;
   });
-  el.querySelector(".report-btn").onclick = async (e) => {
-    const ok = await copyText("KDGG 優惠碼不能用回報：代碼 " + c.code + "，餐點 " + (c.name || "") + "，價格 $" + c.price);
-    e.target.textContent = ok ? "已複製回報內容，請貼給站長" : "複製失敗，請記下代碼 " + c.code;
-  };
+  el.querySelector(".report-btn").onclick = () => openReport("KDGG", c);
   const orderBtn = el.querySelector(".order-btn");
   orderBtn.onclick = async () => {
     const ok = await copyText(c.code);
@@ -542,6 +539,35 @@ function card(c) {
     window.open("/go/kfc", "_blank", "noopener");
   };
   return el;
+}
+
+
+function openReport(site,c){
+  const key="report_cooldown_"+site+"_"+c.code;
+  const last=+localStorage.getItem(key)||0;
+  if(Date.now()-last<86400000){alert("這張券今天已回報過，謝謝你，站長會檢查。");return;}
+  const reasons=["不能用","價格錯","過期","其他"];
+  const box=document.createElement("div");box.className="report-modal";
+  box.innerHTML=`<div class="report-card" role="dialog" aria-label="回報優惠碼問題"><h3>回報 ${c.code}</h3><p>選一個原因送出，不用登入、不用填個資。</p><div class="report-reasons">${reasons.map(r=>`<button type="button" data-r="${r}">${r}</button>`).join("")}</div><input type="text" class="report-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="report-close">取消</button><p class="report-status"></p></div>`;
+  document.body.append(box);
+  box.querySelector(".report-close").onclick=()=>box.remove();
+  box.onclick=e=>{if(e.target===box)box.remove();};
+  box.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{
+    if(box.querySelector(".report-hp").value)return;
+    const status=box.querySelector(".report-status");status.textContent="送出中…";
+    box.querySelectorAll("button").forEach(x=>x.disabled=true);
+    try{
+      const res=await fetch("https://formsubmit.co/ajax/huang-muse-9741@muse.ai",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:`【${site}回報】代碼 ${c.code} ${b.dataset.r}`,site,code:c.code,reason:b.dataset.r,name:c.name||"",price:c.price??"",endDate:c.endDate||"",page:location.href,_captcha:"false",_template:"table"})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||String(data.success)==="false")throw new Error(data.message||res.status);
+      localStorage.setItem(key,String(Date.now()));
+      status.textContent="已送出，謝謝回報，站長會檢查。";
+      setTimeout(()=>box.remove(),1600);
+    }catch(err){
+      status.textContent="送出失敗，請稍後再試，或記下代碼 "+c.code+" 告訴站長。";
+      box.querySelectorAll("button").forEach(x=>x.disabled=false);
+    }
+  });
 }
 
 function render() {
