@@ -55,5 +55,19 @@
     ]
   },
   "swapVerified": [],
-  "swapPending": "目前公開券面無換購/更換/升級敘述，待官方點餐頁逐券核實，不納入飲料可換篩選。"
+  "swapPending": "目前公開券面無換購/更換/升級敘述，已核實0張；待官方點餐頁逐券核實，不納入飲料可換篩選。飲品任選不等於飲料可換。",
+  "version": "v127",
+  "swapVerifiedSchema": {
+    "code": "代碼",
+    "beverage_option_type": "swap_free|swap_paid",
+    "beverage_original": "原飲料/尺寸",
+    "beverage_replacements": [
+      "可換飲料/尺寸"
+    ],
+    "beverage_surcharge": "加價金額（免費填0）",
+    "limits": "通路/時段限制",
+    "beverage_source_url": "官方來源",
+    "beverage_checked_at": "YYYY-MM-DD",
+    "beverage_confidence": "verified"
+  }
 }

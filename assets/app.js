@@ -18,8 +18,18 @@ const ITEMS = [
   ["🥤 飲品任選", /\(\d選\d\)|飲品\d選\d|飲品任選/],
 ];
 const DRINK_CHOICE_RE = /\(\d選\d\)|飲品\d選\d|飲品任選/;
-// 飲料可換：僅已核實免費/加價替換（data/beverage-options.json），目前無已核實券，不以任選推定
-const BEVERAGE_SWAP_VERIFIED = {};
+// 飲料可換：僅已核實免費/加價替換（data/beverage-options.json swapVerified），
+// 目前無已核實券，不以任選推定（v127，規格 v1.1 §8 P0）
+let BEVERAGE_SWAP_VERIFIED = {};
+const swapInfo = (c) => BEVERAGE_SWAP_VERIFIED[c.code] || null;
+function matchBeverageSwap(c, mode) {
+  const info = swapInfo(c);
+  if (!info) return false;
+  if (mode === "free") return info.beverage_option_type === "swap_free";
+  if (mode === "paid") return info.beverage_option_type === "swap_paid";
+  return info.beverage_option_type === "swap_free" || info.beverage_option_type === "swap_paid";
+}
+const SWAP_LABEL = { any: "飲料可換", free: "飲料可換・免費更換", paid: "飲料可換・加價更換" };
 const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "地瓜球", "小濃湯"];
 const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$201 以上", [201, 1e9]]];
 const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
@@ -32,7 +42,8 @@ const MANUAL = [];
 
 const DAYS = [["全部", null], ["平日可用", "weekday"], ["假日可用", "holiday"]];
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
-                period: null, channel: null, day: null, sort: "featured", dedupe: true, shown: PAGE, quick: null };
+                period: null, channel: null, day: null, sort: "featured", dedupe: true, shown: PAGE, quick: null,
+                beverageSwap: null }; // null | "any" | "free" | "paid"
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
@@ -41,7 +52,9 @@ function matchSearch(c, qRaw) {
   const q = qRaw.replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦").toLowerCase();
   if (/^(買一送一|買1送1|買一送1|bogo|1\+1)$/.test(q)) return BOGO_RE.test(hay(c)) || /買一送一/.test(hay(c));
   if (/^(飲品任選|飲料任選)$/.test(q)) return DRINK_CHOICE_RE.test(hay(c));
-  if (/^(飲料換購|換購|可換飲料|飲料可換|換飲料|免費更換|加價更換)$/.test(q)) return !!BEVERAGE_SWAP_VERIFIED[c.code];
+  if (/^(免費更換)$/.test(q)) return matchBeverageSwap(c, "free");
+  if (/^(加價更換|加價升級)$/.test(q)) return matchBeverageSwap(c, "paid");
+  if (/^(飲料換購|換購|可換飲料|飲料可換|換飲料)$/.test(q)) return matchBeverageSwap(c, "any");
   return hay(c).toLowerCase().includes(q) || c.code.includes(q);
 }
 const itemRe = Object.fromEntries(ITEMS);
@@ -215,6 +228,7 @@ function filtered() {
   }
   for (const name of state.items) list = list.filter((c) => itemRe[name].test(hay(c)));
   for (const name of state.excludes) list = list.filter((c) => !itemRe[name].test(hay(c)));
+  if (state.beverageSwap) list = list.filter((c) => matchBeverageSwap(c, state.beverageSwap));
   if (state.price) list = list.filter((c) => c.price != null && c.price >= state.price[0] && c.price <= state.price[1]);
   if (state.period) list = list.filter((c) => c.mealPeriods.includes(state.period));
   if (state.channel) list = list.filter((c) => c.channels.includes(state.channel));
@@ -303,7 +317,7 @@ async function copyShare(text, urlForManual) {
 function snapshotState() {
   return { q: state.q, items: [...state.items], excludes: [...state.excludes], price: state.price,
     period: state.period, channel: state.channel, day: state.day, sort: state.sort,
-    quick: state.quick, dedupe: state.dedupe };
+    quick: state.quick, dedupe: state.dedupe, beverageSwap: state.beverageSwap };
 }
 function applySnapshot(s, fromUrl) {
   if (!s || typeof s !== "object") return;
@@ -319,17 +333,19 @@ function applySnapshot(s, fromUrl) {
   state.sort = SORTS.some(([, v]) => v === s.sort) ? s.sort : "featured";
   state.quick = QUICK.some((x) => x.id === s.quick) ? s.quick : null;
   if (fromUrl && state.quick === "pocket") state.quick = null; // 別人的口袋不能套到自己身上
+  state.beverageSwap = ["any", "free", "paid"].includes(s.beverageSwap) ? s.beverageSwap : null;
   state.dedupe = s.dedupe !== false;
   const t = $("#dedupeToggle"); if (t) t.checked = state.dedupe;
 }
 function hasActiveFilter(s) {
-  return Boolean(s.q || s.items.length || s.excludes.length || s.price || s.period || s.channel || s.day || s.quick);
+  return Boolean(s.q || s.items.length || s.excludes.length || s.price || s.period || s.channel || s.day || s.quick || s.beverageSwap);
 }
 function autoFilterName(s) {
   const parts = [];
   const q = QUICK.find((x) => x.id === s.quick);
   if (q) parts.push(q.label.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, ""));
   parts.push(...s.items);
+  if (s.beverageSwap) parts.push(SWAP_LABEL[s.beverageSwap] || "飲料可換");
   if (s.price) parts.push("$" + s.price[0] + "-" + (s.price[1] > 900 ? "以上" : s.price[1]));
   if (s.channel) parts.push(s.channel === "delivery" ? "外送" : "自取");
   if (s.day) parts.push(s.day === "holiday" ? "假日" : "平日");
@@ -365,6 +381,32 @@ function filterInternalUrl(snap) {
   const u = new URL(location.origin + location.pathname);
   u.searchParams.set("f", encodeFilter(snap));
   return u.toString();
+}
+// 分享標題依篩選主題產生（規格 §8 P1）：飲料可換不暗示待確認券已核實
+function filterShareTitle(snap, n) {
+  const swap = snap && snap.beverageSwap;
+  if (swap === "free") return `肯德基可換飲料優惠券（免費更換）共 ${n} 張｜KDGG 肯德雞雞`;
+  if (swap === "paid") return `肯德基可換飲料優惠券（加價更換）共 ${n} 張｜KDGG 肯德雞雞`;
+  if (swap) return `肯德基可換飲料優惠券共 ${n} 張｜KDGG 肯德雞雞`;
+  if (snap && snap.items && snap.items.some((x) => x.includes("飲品任選")))
+    return `肯德基飲品任選優惠券共 ${n} 張｜KDGG 肯德雞雞`;
+  return `肯德基優惠券篩選結果共 ${n} 張｜KDGG 肯德雞雞`;
+}
+function updateSharePreviewMeta() {
+  const snap = snapshotState();
+  const themed = snap.beverageSwap || snap.items.some((x) => x.includes("飲品任選"));
+  if (!themed) return;
+  const title = filterShareTitle(snap, filtered().list.length);
+  document.title = title;
+  for (const sel of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    const m = document.querySelector(sel); if (m) m.setAttribute("content", title);
+  }
+  const desc = snap.beverageSwap
+    ? "只列已核實可免費或加價更換飲料的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。"
+    : "套餐內飲品可任選的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。";
+  for (const sel of ['meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[name="description"]']) {
+    const m = document.querySelector(sel); if (m) m.setAttribute("content", desc);
+  }
 }
 function pocketShareUrl(codes) {
   return shareUrl({ pocket: codes.join(",") }, "pocket");
@@ -403,7 +445,7 @@ function renderSavedFilters(box) {
       const url = isPocket ? pocketShareUrl(pocketList()) : filterShareUrl(snap);
       trackShare(isPocket ? "pocket" : "filter");
       if (navigator.share) {
-        try { await navigator.share({ title: document.title, url }); return; }
+        try { await navigator.share({ title: filterShareTitle(snap, filtered().list.length), url }); return; }
         catch (e) { if (e && e.name === "AbortError") return; }
       }
       share.textContent = (await copyShare(url, url)) ? "已複製連結" : "請手動複製";
@@ -464,7 +506,7 @@ function persistLastFilter() {
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
 }
 function relaxFilters() {
-  state.quick = null; state.day = null;
+  state.quick = null; state.day = null; state.beverageSwap = null;
   if (state.excludes) state.excludes.clear();
   if (state.price !== undefined) state.price = null;
   if (state.sel) for (const id of ["exclude", "price", "drink"]) if (state.sel[id]) state.sel[id].clear();
@@ -580,6 +622,23 @@ function renderChips() {
     ic.append(chip(name, state.items.has(name),
       () => state.items.has(name) ? state.items.delete(name) : state.items.add(name), n));
   }
+  // 飲料可換主篩選（獨立於飲品任選）：已核實 0 張也顯示，點了看空結果說明；
+  // 免費/加價子條件只在有已核實資料時出現，不放零結果空選項（規格 §3.2/§8）
+  const swapN = countOf(ALL.filter((c) => matchBeverageSwap(c, "any")));
+  const swapChip = chip("🔄 飲料可換", Boolean(state.beverageSwap),
+    () => { state.beverageSwap = state.beverageSwap ? null : "any";
+      if (state.beverageSwap && typeof gtag === "function")
+        gtag("event", "beverage_swap_filter_apply", { site: SITE_KEY, swap_type: "any" }); }, swapN);
+  swapChip.setAttribute("aria-label", `飲料可換，只列已核實可免費或加價更換飲料的券，共 ${swapN} 張；飲品任選不算`);
+  ic.append(swapChip);
+  for (const mode of ["free", "paid"]) {
+    const n = countOf(ALL.filter((c) => matchBeverageSwap(c, mode)));
+    if (!n) continue;
+    ic.append(chip(mode === "free" ? "免費更換" : "加價更換", state.beverageSwap === mode,
+      () => { state.beverageSwap = state.beverageSwap === mode ? "any" : mode;
+        if (typeof gtag === "function")
+          gtag("event", "beverage_swap_filter_apply", { site: SITE_KEY, swap_type: mode }); }, n));
+  }
   const ec = $("#excludeChips"); ec.innerHTML = "";
   for (const name of EXCLUDES) {
     ec.append(chip("排除" + name, state.excludes.has(name),
@@ -609,7 +668,7 @@ function renderChips() {
     sc.append(chip(label, state.sort === val, () => state.sort = val));
   const badge = (id, n) => { const el = $(id); if (!el) return; el.hidden = !n; el.textContent = n ? String(n) : ""; el.setAttribute("aria-label", n ? `已選 ${n} 項` : ""); };
   badge("#timeBadge", (state.day ? 1 : 0) + (state.period ? 1 : 0) + (state.channel ? 1 : 0));
-  badge("#itemBadge", state.items.size);
+  badge("#itemBadge", state.items.size + (state.beverageSwap ? 1 : 0));
   badge("#excludeBadge", state.excludes.size);
   badge("#priceBadge", state.price ? 1 : 0);
   badge("#sortBadge", state.sort !== "featured" ? 1 : 0);
@@ -664,12 +723,13 @@ async function shareCurrentResults(btn) {
       ? sharedPocket.filter((code) => ALL.some((c) => c.code === code)) : pocketList();
     url = pocketShareUrl(codes); text = pocketShareText(codes); type = "pocket";
   } else if (state.q && !state.items.size && !state.excludes.size && !state.price
-      && !state.period && !state.channel && !state.day && !state.quick && state.sort === "featured") {
+      && !state.period && !state.channel && !state.day && !state.quick && !state.beverageSwap && state.sort === "featured") {
     url = shareUrl({ q: state.q }, "search");
     text = `肯德基優惠券搜尋「${state.q}」共 ${n} 張（KDGG 肯德雞雞）\n${url}`; type = "search";
   } else {
-    url = filterShareUrl(snapshotState());
-    text = `肯德基優惠券篩選結果共 ${n} 張（KDGG 肯德雞雞）\n${url}`; type = "filter";
+    const snap = snapshotState();
+    url = filterShareUrl(snap);
+    text = `${filterShareTitle(snap, n)}\n${url}`; type = snap.beverageSwap ? "beverage_swap" : "filter";
   }
   trackShare(type, { count: n });
   const ok = await copyShare(text, url);
@@ -721,7 +781,8 @@ function card(c) {
     <div class="card-name"></div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
-    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${DRINK_CHOICE_RE.test(c.items||"")?`<span class="tag">🥤 飲品任選</span>`:""}${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
+    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${DRINK_CHOICE_RE.test(c.items||"")?`<span class="tag">🥤 飲品任選</span>`:""}${swapInfo(c)?`<span class="tag">🔄 ${swapInfo(c).beverage_option_type==="swap_free"?"飲料免費更換":"飲料加價更換"}</span>`:""}${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
+    ${swapInfo(c)?`<p class="items swap-detail"></p>`:""}
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn">複製代碼並前往點餐 ↗</button>
@@ -731,6 +792,22 @@ function card(c) {
     </div>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
+  const swapEl = el.querySelector(".swap-detail");
+  if (swapEl && swapInfo(c)) {
+    const i = swapInfo(c);
+    const fee = i.beverage_option_type === "swap_free" ? "免費更換"
+      : `加價 $${i.beverage_surcharge ?? "以官網為準"}`;
+    swapEl.textContent = `🔄 飲料可換：${i.beverage_original || "原飲料"} → ${(i.beverage_replacements || []).join("、")}（${fee}）`
+      + `${i.limits ? "・" + i.limits : ""}・查證 ${i.beverage_checked_at || ""}，以官網結帳為準`;
+    if (i.beverage_source_url) {
+      const a = document.createElement("a");
+      a.href = i.beverage_source_url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "來源";
+      a.onclick = () => { if (typeof gtag === "function")
+        gtag("event", "beverage_swap_detail_open", { site: SITE_KEY, code: c.code }); };
+      swapEl.append(" ", a);
+    }
+  }
   const pocketBtn = el.querySelector(".pocket-btn");
   const syncPocket = () => { const on = pocketHas(c.code); pocketBtn.textContent = on ? "★" : "☆"; pocketBtn.classList.toggle("on", on); pocketBtn.setAttribute("aria-label", on ? "從我的口袋名單移除" : "加入我的口袋名單"); };
   syncPocket();
@@ -817,6 +894,7 @@ function activeFilterLabels() {
   if (state.period) out.push({ label: state.period === "breakfast" ? "早餐" : "正餐", clear: () => state.period = null });
   if (state.channel) out.push({ label: state.channel === "delivery" ? "外送" : "自取", clear: () => state.channel = null });
   if (state.day) out.push({ label: state.day === "holiday" ? "假日可用" : "平日可用", clear: () => state.day = null });
+  if (state.beverageSwap) out.push({ label: SWAP_LABEL[state.beverageSwap], clear: () => state.beverageSwap = null });
   if (state.quick) { const q = QUICK.find((x) => x.id === state.quick); out.push({ label: q ? q.label.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, "") : "快速組合", clear: () => state.quick = null }); }
   return out;
 }
@@ -827,7 +905,7 @@ function clearSearchOnly() {
 }
 function clearAllFilters() {
   sharedPocket = null; landingInvalid = false;
-  Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, shown: PAGE });
+  Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, beverageSwap: null, shown: PAGE });
   history.replaceState(null, "", location.pathname);
   state.items.clear(); state.excludes.clear();
   const input = $("#searchInput"); if (input) input.value = "";
@@ -893,11 +971,12 @@ function render() {
   $("#resultCount").textContent = sharedPocket
     ? `朋友分享的口袋名單・共 ${list.length} 張` : `共找到 ${list.length} 張優惠券`;
   if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}`;
-  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick;
+  const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick || state.beverageSwap;
+  updateSharePreviewMeta();
   const clear = $("#clearAll");
   clear.hidden = !active;
   clear.textContent = "清除全部篩選" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
-    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+    state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0, state.beverageSwap ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const bar = $("#searchResultBar");
   if (bar) {
     bar.hidden = !((active || sharedPocket) && list.length > 0);
@@ -935,6 +1014,8 @@ function render() {
     const conds = activeFilterLabels();
     msg.textContent = pocketEmpty
       ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。"
+      : state.beverageSwap
+      ? "目前沒有已核實可換飲料的優惠券。飲品任選（套餐內選飲料）不等於飲料可換；查到官方證據後會列在這裡，先看飲品任選吧。"
       : state.q
       ? `找不到符合『${state.q}』的優惠券。`
       : "目前 0 張，條件可能太嚴格。";
@@ -999,6 +1080,15 @@ async function init() {
   if (viewBtn) viewBtn.onclick = scrollToResults;
   $("#loadMore").onclick = () => { state.shown += PAGE; render(); };
   try {
+    try {
+      const br = await fetch("data/beverage-options.json", { cache: "no-cache" });
+      const bd = await br.json();
+      BEVERAGE_SWAP_VERIFIED = Object.fromEntries((bd.swapVerified || [])
+        .filter((x) => x && x.code && x.beverage_confidence === "verified"
+          && ["swap_free", "swap_paid"].includes(x.beverage_option_type)
+          && x.beverage_source_url && x.beverage_checked_at)
+        .map((x) => [String(x.code), x]));
+    } catch { BEVERAGE_SWAP_VERIFIED = {}; }
     const res = await fetch("data/coupons.json",{cache:"no-cache"});
     const data = await res.json();
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
