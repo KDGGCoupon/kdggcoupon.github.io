@@ -389,7 +389,7 @@ details.filter-group{margin:3px 0}
 .cross-tip p{margin:4px 0}.cross-tip a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:800;text-decoration:none}
 
 /* 熱門攻略分類：頁尾 6 落地頁連結，熱區 ≥44px */
-.hot-guides{margin:0 0 14px}.hot-guides h2{font-size:16px;color:#222;margin:0 0 8px}.hot-guides ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hot-guides a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 12px;background:#fff;border:1px solid #e3e3e3;border-radius:12px;color:var(--red);font-weight:800;text-decoration:none;line-height:1.35}@media(min-width:640px){.hot-guides ul{grid-template-columns:repeat(3,1fr)}}
+.hot-guides{margin:0 0 14px}.hot-guides h2{font-size:16px;color:#222;margin:0 0 8px}.hot-guides ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hot-guides a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;box-sizing:border-box;padding:10px 8px;background:#fff;border:1px solid #e3e3e3;border-radius:999px;color:var(--red);font-weight:800;text-decoration:none;line-height:1.35;font-size:15px;white-space:nowrap}@media(max-width:380px){.hot-guides a{font-size:13.5px;padding:10px 4px}}@media(min-width:640px){.hot-guides ul{grid-template-columns:repeat(3,1fr)}}
 
 /* 2027-01-01 UX:搜尋結果入口與零結果清除 */
 .search-result-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff3f5;border:1.5px solid #f3b7c2;border-radius:12px;padding:6px 6px 6px 14px;margin:6px 0;font-weight:800}

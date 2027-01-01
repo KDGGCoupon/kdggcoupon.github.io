@@ -5,4 +5,4 @@ compatibility_date = "2026-12-25"
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/", "/index.html", "/assets/og-cover.jpg", "/assets/icon-192.png", "/assets/icon-maskable-512.png", "/assets/apple-touch-icon.png"]
+run_worker_first = ["/", "/index.html", "/assets/og-cover.jpg", "/assets/icon-192.png", "/assets/icon-maskable-512.png", "/assets/apple-touch-icon.png", "/kfc-1chicken-1tart", "/kfc-egg-tart", "/kfc-delivery", "/kfc-bogo", "/kfc-party-bucket", "/kfc-breakfast"]

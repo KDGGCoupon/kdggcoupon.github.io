@@ -1663,9 +1663,14 @@ function sharePreview(snap) {
   return { title: "肯德基飲品任選優惠券｜KDGG 肯德雞雞",
     desc: "套餐內飲品可任選的肯德基優惠券；飲品任選不等於飲料可換，以官網結帳為準。" };
 }
+// v129：無斜線落地頁路徑 301 轉有斜線版（原 Cloudflare 資產預設 307）。
+const NO_SLASH_301 = new Set(["/kfc-1chicken-1tart","/kfc-egg-tart","/kfc-delivery","/kfc-bogo","/kfc-party-bucket","/kfc-breakfast"]);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (NO_SLASH_301.has(url.pathname)) {
+      return Response.redirect(url.origin + url.pathname + "/" + url.search, 301);
+    }
     const img = IMAGES[url.pathname];
     if (img) return imageResponse(img);
     const res = await env.ASSETS.fetch(request);

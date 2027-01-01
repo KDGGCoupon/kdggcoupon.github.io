@@ -982,7 +982,7 @@ function render() {
     ? `（${before} → ${list.length} 張）` : "";
   $("#resultCount").textContent = sharedPocket
     ? `朋友分享的口袋名單・共 ${list.length} 張` : `共找到 ${list.length} 張優惠券`;
-  if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}`;
+  if (ALL.length && META_DATE) $("#metaInfo").textContent = `${state.dedupe ? "去重後" : "共"} ${countOf(ALL)} 張優惠券・更新於 ${META_DATE}（每日約 00:00 自動更新）`;
   const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick || state.beverageSwap;
   updateSharePreviewMeta();
   const clear = $("#clearAll");
@@ -1123,7 +1123,7 @@ async function init() {
     ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
     const d = new Date(data.updatedAt);
     META_DATE = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
-    $("#metaInfo").textContent = `去重後 ${deduped(ALL).length} 張優惠券・更新於 ${META_DATE}`;
+    $("#metaInfo").textContent = `去重後 ${deduped(ALL).length} 張優惠券・更新於 ${META_DATE}（每日約 00:00 自動更新）`;
   } catch {
     $("#metaInfo").textContent = "資料載入失敗，請重新整理";
   }

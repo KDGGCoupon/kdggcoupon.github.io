@@ -31,7 +31,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="assets/style.css?v=a62ebe4c04">
+<link rel="stylesheet" href="assets/style.css?v=574cba84bf">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X91MT5QYYF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-X91MT5QYYF');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KDGG 肯德雞雞","url":"https://kdggcoupon.com/"}</script>
@@ -186,7 +186,7 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
   <button id="loadMore" hidden>載入更多</button>
   <p class="empty" id="emptyMsg" hidden>找不到符合的優惠券，試著清除部分篩選。</p>
   <aside class="cross-tip" aria-label="跨站省錢提示">
-    <p>💡 想確認原價再決定用哪張券？<a href="https://deals.kdggcoupon.com/menu-kfc.html" onclick="if(typeof gtag==='function')gtag('event','cross_tip_click',{site:location.hostname,dest:'deals_menu_kfc'})">查肯德基完整價目表 →</a></p>
+    <p>💡 想確認原價再決定用哪張券？<a href="https://deals.kdggcoupon.com/menu-kfc" onclick="if(typeof gtag==='function')gtag('event','cross_tip_click',{site:location.hostname,dest:'deals_menu_kfc'})">查肯德基完整價目表 →</a></p>
     <p>☕ 順手省咖啡錢：<a href="https://deals.kdggcoupon.com/" onclick="if(typeof gtag==='function')gtag('event','cross_tip_click',{site:location.hostname,dest:'deals_coffee'})">超商咖啡寄杯與優惠總整理 →</a></p>
   </aside>
 
@@ -203,12 +203,12 @@ overlay.querySelector('#favShare').addEventListener('click',function(){trackFav(
 </main>
 
 <footer>
-  <nav class="hot-guides" aria-label="熱門攻略分類"><h2>熱門攻略分類</h2><ul><li><a href="/kfc-1chicken-1tart/">🍗 肯德基 1雞1塔優惠碼</a></li><li><a href="/kfc-egg-tart/">🥧 肯德基蛋撻（蛋塔）優惠碼</a></li><li><a href="/kfc-delivery/">🛵 肯德基外送優惠碼</a></li><li><a href="/kfc-bogo/">🎁 肯德基買一送一優惠碼</a></li><li><a href="/kfc-party-bucket/">🍗 肯德基派對桶餐優惠碼</a></li><li><a href="/kfc-breakfast/">🌅 肯德基早餐優惠碼</a></li></ul></nav>
+  <nav class="hot-guides" aria-label="熱門攻略分類"><h2>熱門攻略分類</h2><ul><li><a href="/kfc-1chicken-1tart/">🍗 1雞1塔優惠碼</a></li><li><a href="/kfc-egg-tart/">🥧 蛋撻優惠碼</a></li><li><a href="/kfc-delivery/">🛵 外送優惠碼</a></li><li><a href="/kfc-bogo/">🎁 買一送一優惠碼</a></li><li><a href="/kfc-party-bucket/">🍗 派對桶餐優惠碼</a></li><li><a href="/kfc-breakfast/">🌅 早餐優惠碼</a></li></ul></nav>
   <p>使用方式：找到券後點「前往點餐」，代碼會自動複製並開啟肯德基官網優惠券頁，貼上代碼按確認即可選用。</p>
   <p>本站為非官方整理站，與肯德基（富利餐飲）無關。資料來自肯德基官網系統，每日自動更新；實際價格、供應時段與門市接受情形以肯德基官方公告與門市為準。</p>
 </footer>
 
-<script src="assets/app.js?v=0e2f2e99d3"></script>
+<script src="assets/app.js?v=efb8f28823"></script>
 <button id="backTop" type="button" aria-label="回到上方" title="回到上方">↑ 回到上方</button>
 <script>(function(){var b=document.getElementById('backTop'),timer=null,lastY=window.scrollY;function hide(){b.classList.remove('show');clearTimeout(timer);}window.addEventListener('scroll',function(){var y=window.scrollY,dy=y-lastY;lastY=y;if(y>600&&dy<-6){b.classList.add('show');clearTimeout(timer);timer=setTimeout(hide,1400);}else if(dy>6||y<=600){hide();}},{passive:true});b.addEventListener('click',function(){hide();var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});})();</script>
 </body>
