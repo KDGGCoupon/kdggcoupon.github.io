@@ -155,3 +155,38 @@ details.collapsible>.chips,details.collapsible>div{padding:10px 2px 2px}
 .jump-coupons.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
 /* 桌面版不浮動，避免 sticky 浮鈕遮住快速組合文字；手機版維持黏底部 */
 @media (min-width:721px){.jump-coupons{position:static;width:fit-content;margin-left:auto;margin-right:auto;padding:10px 30px;font-size:16px}}
+/* P0/P1/P2 操作修正 2027-01-01 */
+html{scroll-padding-top:88px}
+.result-row{scroll-margin-top:88px}
+main{padding-bottom:104px}
+.searchbar{position:sticky}
+.searchbar input{padding-right:52px}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#eee;color:#333;font-size:20px;cursor:pointer}
+.banner{padding-left:18px;padding-right:54px}
+.banner-link{display:block;max-width:620px;margin:0 auto;text-wrap:balance;overflow-wrap:break-word}
+.chip{min-height:44px;padding:10px 14px}
+.pocket-btn{width:44px;height:44px;min-width:44px}
+.banner-close{width:44px;height:44px;right:4px;top:2px}
+.banner-dots button{width:28px;height:28px;background:transparent;position:relative;margin:0 2px}
+.banner-dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#d8c98a;transform:translate(-50%,-50%)}
+.banner-dots button.active{background:transparent}
+.banner-dots button.active::after{background:#7a5b00}
+.qbtn{word-break:keep-all;overflow-wrap:normal;hyphens:none}
+.jump-coupons{transition:opacity .2s,transform .2s}
+.jump-coupons.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(min-width:721px){.jump-coupons{position:static;width:fit-content;margin-left:auto;margin-right:auto;padding:10px 30px;font-size:16px}}
+#backTop{right:12px!important;bottom:154px!important;width:48px!important;height:48px!important;opacity:.94}
+.pocket-row.compact{text-align:left;margin:8px 0}
+.pocket-row.compact .pocket-qbtn{width:auto;min-height:44px;padding:8px 16px;font-size:15px}
+.pocket-row.compact .pocket-qbtn small{display:inline;margin-left:6px}
+.saved-cell{display:grid;gap:4px}
+.saved-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.saved-actions button{min-height:44px;border:1px solid #e0a3ad;background:#fff;border-radius:9px;color:#8f0a22;font-weight:700;cursor:pointer}
+.save-filter-btn{border-style:dashed!important}
+.filter-count-note{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.code{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center}
+.code:active{transform:scale(.99)}
+.alt-codes{font-size:13px;color:#555;text-align:center;margin-top:5px}
+.report-btn{display:block;margin:8px auto 0;min-height:44px;border:0;background:none;color:#777;text-decoration:underline;cursor:pointer;font-size:13px}
+.empty button{min-height:44px;border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin-top:10px}
+@media(max-width:420px){.banner-link{font-size:13.5px}.qbtn{font-size:15px;padding-left:4px;padding-right:4px}.jump-coupons{font-size:18px;padding:15px 10px}}

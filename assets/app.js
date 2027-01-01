@@ -2,9 +2,9 @@
 const $ = (s) => document.querySelector(s);
 
 const PROMOS = [
-  { text: "透過 ShopBack 在肯德基購物最高 2% 現金回饋，用我的連結註冊再拿 NT$50 獎勵（推薦連結）",
+  { text: "ShopBack 最高 2% 回饋，註冊再拿 NT$50（推薦連結）",
     url: "https://app.shopback.com/LSrhtH7f88b" },
-  { text: "新朋友限定大禮包！註冊 PK 雙饗卡 APP 輸入推薦碼 0XW2PD，領肯德基＋必勝客優惠券結帳現折（推薦連結）",
+  { text: "PK 雙饗卡輸入 0XW2PD，領雙品牌優惠券（推薦連結）",
     url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
 ];
 
@@ -25,7 +25,7 @@ const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "�
 const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$201 以上", [201, 1e9]]];
 const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
-const SORTS = [["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
+const SORTS = [["精選推薦", "featured"], ["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
 const PAGE = 60;
 const TODAY_TPE = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
 // 手動置頂的特殊活動；到期自動消失
@@ -33,7 +33,7 @@ const MANUAL = [];
 
 const DAYS = [["全部", null], ["平日可用", "weekday"], ["假日可用", "holiday"]];
 const state = { q: "", items: new Set(), excludes: new Set(), price: null,
-                period: null, channel: null, day: null, sort: "price", dedupe: true, shown: PAGE, quick: null };
+                period: null, channel: null, day: null, sort: "featured", dedupe: true, shown: PAGE, quick: null };
 let ALL = [];
 
 const hay = (c) => (c.name + " " + c.items).replace(/蛋塔/g, "蛋撻").replace(/卡啦/g, "咔啦");
@@ -61,16 +61,22 @@ function cleanItems(c) {
 }
 
 function dedupeKey(c) {
-  return (c.items.replace(/[\s　]/g, "").replace(/蛋塔/g, "蛋撻") + "|" + c.price);
+  const norm = (t) => (t || "").replace(/[\s　]/g, "").replace(/蛋塔/g, "蛋撻")
+    .split("+").map((part) => part.split("或").sort().join("或")).sort().join("+");
+  return norm(c.items) + "|" + c.price + "|" + (c.channels || []).join(",");
 }
 function deduped(list) {
-  const seen = new Map();
+  const groups = new Map();
   for (const c of list) {
     const k = dedupeKey(c);
-    const prev = seen.get(k);
-    if (!prev || (c.endDate || "") > (prev.endDate || "")) seen.set(k, c);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(c);
   }
-  return [...seen.values()];
+  return [...groups.values()].map((g) => {
+    const best = [...g].sort((a, b) => String(b.endDate || "").localeCompare(String(a.endDate || "")))[0];
+    best._altCodes = g.filter((c) => c.code !== best.code).map((c) => c.code);
+    return best;
+  });
 }
 
 
@@ -210,8 +216,13 @@ function filtered() {
   if (state.dedupe) list = deduped(list);
   // 折扣%排行：特價 ÷ 原價，比例越低（折扣越大）越前面；無原價放最後
   const ratio = (c) => priceRatio(c) ?? Infinity;
+  if(!CP_MAP) CP_MAP=cpRank();
   const sortKey = (quickDef && quickDef.king) ? "discountPct" : state.sort;
+  const featuredScore = (c) => (c.featured ? 100 : 0) + (CP_MAP && CP_MAP.has(c.code) ? 60 : 0)
+    + ((c._burger === 1 || c._chicken === 1) ? 30 : 0) + ((c._chicken === 2 || c._burger >= 2) ? 22 : 0)
+    + (c._chicken > 0 ? 14 : 0) + (c._tart > 0 ? 10 : 0);
   const by = {
+    featured: (a, b) => featuredScore(b) - featuredScore(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
     price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
     discountPct: (a, b) => (ratio(a) - ratio(b)) || ((a.price ?? 1e9) - (b.price ?? 1e9)) || String(a.code).localeCompare(String(b.code)),
     expiry: (a, b) => (a.endDate || "9999") < (b.endDate || "9999") ? -1 : 1,
@@ -235,9 +246,148 @@ function chip(label, active, onClick, count, cls) {
   return b;
 }
 
+const SITE_KEY = "kdgg";
+function snapshotState() {
+  return { q: state.q, items: [...state.items], excludes: [...state.excludes], price: state.price,
+    period: state.period, channel: state.channel, day: state.day, sort: state.sort,
+    quick: state.quick, dedupe: state.dedupe };
+}
+function applySnapshot(s) {
+  if (!s) return;
+  state.q = s.q || ""; state.items = new Set(s.items || []); state.excludes = new Set(s.excludes || []);
+  state.price = s.price || null; state.period = s.period || null; state.channel = s.channel || null;
+  state.day = s.day || null; state.sort = s.sort || "featured"; state.quick = s.quick || null;
+  state.dedupe = s.dedupe !== false;
+  const t = $("#dedupeToggle"); if (t) t.checked = state.dedupe;
+}
+function hasActiveFilter(s) {
+  return Boolean(s.q || s.items.length || s.excludes.length || s.price || s.period || s.channel || s.day || s.quick);
+}
+function autoFilterName(s) {
+  const parts = [];
+  const q = QUICK.find((x) => x.id === s.quick);
+  if (q) parts.push(q.label.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, ""));
+  parts.push(...s.items);
+  if (s.price) parts.push("$" + s.price[0] + "-" + (s.price[1] > 900 ? "以上" : s.price[1]));
+  if (s.channel) parts.push(s.channel === "delivery" ? "外送" : "自取");
+  if (s.day) parts.push(s.day === "holiday" ? "假日" : "平日");
+  if (s.q) parts.push(s.q);
+  return (parts.join("・") || "常用篩選").slice(0, 18);
+}
+// 常用篩選：存條件（上限5組）、自動命名、網址參數分享、記住上次
+const SAVED_KEY = SITE_KEY + "_saved_filters";
+const LAST_KEY = SITE_KEY + "_last_filter";
+function scrollToResults() {
+  requestAnimationFrame(() => {
+    const el = $("#resultRow");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+function savedList() {
+  try { const a = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); return Array.isArray(a) ? a.slice(0, 5) : []; }
+  catch { return []; }
+}
+function encodeFilter(snap) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(snap)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeFilter(v) {
+  try { return JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, "+").replace(/_/g, "/"))))); }
+  catch { return null; }
+}
+function filterShareUrl(snap) {
+  const u = new URL(location.href); u.searchParams.set("f", encodeFilter(snap)); u.hash = "";
+  return u.toString();
+}
+function renderSavedFilters(box) {
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button"; saveBtn.className = "qbtn save-filter-btn";
+  saveBtn.innerHTML = "💾 存目前篩選<small>常用條件・上限5組</small>";
+  saveBtn.onclick = () => {
+    const snap = snapshotState();
+    if (!hasActiveFilter(snap)) { saveBtn.innerHTML = "先選條件再存<small>例如快速組合或品項</small>"; return; }
+    const list = savedList().filter((x) => JSON.stringify(x.snap) !== JSON.stringify(snap));
+    list.unshift({ name: autoFilterName(snap), snap });
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 5))); } catch {}
+    render();
+  };
+  box.append(saveBtn);
+  for (const item of savedList()) {
+    const cell = document.createElement("div"); cell.className = "saved-cell";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "qbtn saved-qbtn";
+    b.innerHTML = "⭐ " + item.name + "<small>點一下套用常用篩選</small>";
+    b.onclick = () => {
+      applySnapshot(item.snap);
+      history.replaceState(null, "", filterShareUrl(item.snap));
+      state.shown = PAGE; render(); scrollToResults();
+    };
+    const actions = document.createElement("div"); actions.className = "saved-actions";
+    const share = document.createElement("button"); share.type = "button"; share.textContent = "分享";
+    share.onclick = async () => {
+      const url = filterShareUrl(item.snap);
+      if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch {} }
+      share.textContent = (await copyText(url)) ? "已複製連結" : "複製失敗";
+    };
+    const del = document.createElement("button"); del.type = "button"; del.textContent = "刪除";
+    del.onclick = () => {
+      const list = savedList().filter((x) => JSON.stringify(x.snap) !== JSON.stringify(item.snap));
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {}
+      render();
+    };
+    actions.append(share, del); cell.append(b, actions); box.append(cell);
+  }
+  const sec = box.closest("section");
+  if (sec && !sec.querySelector(".filter-count-note")) {
+    const note = document.createElement("p"); note.className = "filter-count-note";
+    note.textContent = "篩選旁數字為全站張數；常用篩選存的是條件，代碼更新後會自動找最新結果。";
+    sec.append(note);
+  }
+}
+function restoreInitialFilter() {
+  const fromUrl = new URLSearchParams(location.search).get("f");
+  const snap = fromUrl ? decodeFilter(fromUrl)
+    : (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || "null"); } catch { return null; } })();
+  if (snap) applySnapshot(snap);
+  const input = $("#searchInput"); if (input) input.value = state.q || "";
+  const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
+}
+function persistLastFilter() {
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshotState())); } catch {}
+  const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
+}
+function relaxFilters() {
+  state.quick = null; state.day = null;
+  if (state.excludes) state.excludes.clear();
+  if (state.price !== undefined) state.price = null;
+  if (state.sel) for (const id of ["exclude", "price", "drink"]) if (state.sel[id]) state.sel[id].clear();
+  state.shown = PAGE; render(); scrollToResults();
+}
+function wireCommonControls() {
+  const input = $("#searchInput"), clear = $("#searchClear");
+  if (clear && input) clear.onclick = () => {
+    input.value = ""; state.q = ""; state.shown = PAGE; render(); input.focus();
+  };
+  const jump = document.querySelector(".jump-coupons");
+  if (jump) {
+    const update = () => {
+      const dedupe = document.querySelector(".dedupe-row");
+      const result = $("#resultRow");
+      const nearDedupe = dedupe && dedupe.getBoundingClientRect().bottom > 0
+        && dedupe.getBoundingClientRect().top < window.innerHeight;
+      const nearResult = result && result.getBoundingClientRect().top < window.innerHeight * 0.65;
+      jump.classList.toggle("hide", Boolean(nearDedupe || nearResult));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update); update();
+  }
+  if (window.innerWidth > 720)
+    document.querySelectorAll("details.collapsible").forEach((d, i) => { if (i < 2) d.open = true; });
+}
+
 function renderQuick() {
   const box = $("#quickBtns"); if (!box) return;
   box.innerHTML = "";
+  renderSavedFilters(box);
   // ⭐ 我的口袋名單：搜尋框上方自己一排（最上面）
   let pocketRow = $("#pocketRow");
   if (!pocketRow) {
@@ -259,8 +409,9 @@ function renderQuick() {
       state.shown = PAGE;
       if (typeof gtag === "function")
         gtag("event", "quick_combo_click", { combo: q.label, site: location.hostname });
-      render();
+      render(); scrollToResults();
     };
+    if (q.pocket) pocketRow.classList.toggle("compact", n === 0);
     (q.pocket ? pocketRow : box).append(b);
   }
 }
@@ -308,7 +459,7 @@ function renderChips() {
   badge("#itemBadge", state.items.size);
   badge("#excludeBadge", state.excludes.size);
   badge("#priceBadge", state.price ? 1 : 0);
-  badge("#sortBadge", state.sort !== "price" ? 1 : 0);
+  badge("#sortBadge", state.sort !== "featured" ? 1 : 0);
 }
 
 async function copyText(t) {
@@ -316,6 +467,16 @@ async function copyText(t) {
   catch { return false; }
 }
 
+function restrictionTags(c) {
+  const t = hay(c); const tags = [];
+  if (/會員/.test(t)) tags.push("會員限定");
+  if (/APP|App|app/.test(t)) tags.push("APP限定");
+  if (String(c.code).startsWith("2")) tags.push("限門市現場");
+  else if (/門市限定|限門市|現場/.test(t)) tags.push("門市／現場限定");
+  if (/平日/.test(t)) tags.push("平日限定");
+  if (/假日|週末/.test(t)) tags.push("假日／週末限定");
+  return [...new Set(tags)];
+}
 function card(c) {
   const el = document.createElement("article");
   el.className = "card" + (c.featured ? " featured" : "");
@@ -327,22 +488,36 @@ function card(c) {
     <div class="price-row price-first">
       ${c.price != null ? `<span class="price">$${c.price}</span>` : `<span class="price-varies">價格依所選商品而定</span>`}
       ${c.originalPrice ? `<span class="orig">原價 $${c.originalPrice}</span>` : ""}
-      ${(c.discount || priceRatio(c) !== null) ? `<span class="discount">${c.discount || (priceRatio(c) * 10).toFixed(1)} 折${priceRatio(c) !== null ? `（${Math.round(priceRatio(c) * 100)}%）` : ""}</span>` : ""}
+      ${(c.originalPrice > c.price) ? `<span class="discount">現省 $${c.originalPrice - c.price}・約省 ${Math.round((1 - c.price / c.originalPrice) * 100)}%</span>` : ""}
       <button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
     </div>
     ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}${c.endDate === TODAY_TPE ? `<span class="today-badge">🔥 今日到期</span>` : ""}</div>` : `<div class="dates-row muted">📅 效期未提供（以官網為準）</div>`}
     <div class="card-name"></div>
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
-    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span></div>
-    <div class="code-row"><div class="code">${c.code}</div></div>
-    <button class="order-btn">複製代碼並前往點餐 ↗</button>`;
+    <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
+    <div class="code-row"><div class="code" role="button" tabindex="0" title="點一下複製代碼">${c.code}</div></div>
+    ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容也可用代碼：${c._altCodes.join("、")}</div>` : ""}
+    <button class="order-btn">複製代碼並前往點餐 ↗</button>
+    <button class="report-btn" type="button">優惠碼不能用？點此複製回報內容</button>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
   const pocketBtn = el.querySelector(".pocket-btn");
   const syncPocket = () => { const on = pocketHas(c.code); pocketBtn.textContent = on ? "★" : "☆"; pocketBtn.classList.toggle("on", on); pocketBtn.setAttribute("aria-label", on ? "從我的口袋名單移除" : "加入我的口袋名單"); };
   syncPocket();
   pocketBtn.onclick = () => { pocketToggle(c.code); if (state.quick === "pocket") render(); else { syncPocket(); renderQuick(); } };
+  const codeEl = el.querySelector(".code");
+  const copyCodeOnly = async () => {
+    const ok = await copyText(c.code);
+    codeEl.textContent = ok ? "已複製 " + c.code : c.code;
+    setTimeout(() => { codeEl.textContent = c.code; }, 1400);
+  };
+  codeEl.onclick = copyCodeOnly;
+  codeEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyCodeOnly(); } };
+  el.querySelector(".report-btn").onclick = async (e) => {
+    const ok = await copyText("KDGG 優惠碼不能用回報：代碼 " + c.code + "，餐點 " + (c.name || "") + "，價格 $" + c.price);
+    e.target.textContent = ok ? "已複製回報內容，請貼給站長" : "複製失敗，請記下代碼 " + c.code;
+  };
   const orderBtn = el.querySelector(".order-btn");
   orderBtn.onclick = async () => {
     const ok = await copyText(c.code);
@@ -372,7 +547,17 @@ function render() {
   $("#loadMore").hidden = !list.length || list.length <= state.shown;
   const emptyEl = $("#emptyMsg");
   emptyEl.hidden = list.length > 0;
-  if (!list.length) emptyEl.textContent = state.quick === "pocket" ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。" : "找不到符合的優惠券，試著清除部分篩選。";
+  if (!list.length) {
+    emptyEl.innerHTML = "";
+    const msg = document.createElement("div");
+    msg.textContent = state.quick === "pocket" ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。" : "目前 0 張，條件可能太嚴格。";
+    emptyEl.append(msg);
+    if (state.quick !== "pocket") {
+      const relax = document.createElement("button"); relax.type = "button";
+      relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters; emptyEl.append(relax);
+    }
+  }
+  persistLastFilter();
 }
 
 function initBanner() {
@@ -407,7 +592,7 @@ function initBanner() {
 }
 
 async function init() {
-  initBanner();
+  initBanner(); wireCommonControls(); restoreInitialFilter();
   const jump = document.querySelector(".jump-coupons"), resultRow = $("#resultRow");
   if (jump && resultRow && "IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => jump.classList.toggle("hide", e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: "0px 0px -40% 0px" }).observe(resultRow);
@@ -419,7 +604,8 @@ async function init() {
     state.dedupe = e.target.checked; state.shown = PAGE; render();
   });
   $("#clearAll").onclick = () => {
-    Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "price", quick: null, shown: PAGE });
+    Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, shown: PAGE });
+    history.replaceState(null, "", location.pathname);
     state.items.clear(); state.excludes.clear();
     $("#searchInput").value = "";
     render();
