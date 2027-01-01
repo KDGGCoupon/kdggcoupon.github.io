@@ -275,8 +275,8 @@ function autoFilterName(s) {
   return (parts.join("・") || "常用篩選").slice(0, 18);
 }
 // 常用篩選：存條件（上限5組）、自動命名、網址參數分享、記住上次
-const SAVED_KEY = SITE_KEY + "_saved_filters";
-const LAST_KEY = SITE_KEY + "_last_filter";
+const SAVED_KEY = SITE_KEY + "_saved_presets_v1";
+const LAST_KEY = SITE_KEY + "_last_filters_v1";
 function scrollToResults() {
   requestAnimationFrame(() => {
     const el = $("#resultRow");
@@ -299,14 +299,16 @@ function filterShareUrl(snap) {
   return u.toString();
 }
 function renderSavedFilters(box) {
+  if (!hasActiveFilter(snapshotState()) && !savedList().length) return;
   const saveBtn = document.createElement("button");
   saveBtn.type = "button"; saveBtn.className = "qbtn save-filter-btn";
   saveBtn.innerHTML = "💾 存目前篩選<small>常用條件・上限5組</small>";
   saveBtn.onclick = () => {
     const snap = snapshotState();
     if (!hasActiveFilter(snap)) { saveBtn.innerHTML = "先選條件再存<small>例如快速組合或品項</small>"; return; }
-    const list = savedList().filter((x) => JSON.stringify(x.snap) !== JSON.stringify(snap));
-    list.unshift({ name: autoFilterName(snap), snap });
+    const list = savedList().filter((x) => JSON.stringify(x.filters || x.snap) !== JSON.stringify(snap));
+    if (list.length >= 5 && !confirm("常用篩選已滿 5 組，要刪除最舊一組並存這組嗎？")) return;
+    list.unshift({ id: "preset_" + Date.now(), name: autoFilterName(snap), filters: snap, createdAt: Date.now() });
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 5))); } catch {}
     render();
   };
@@ -317,24 +319,33 @@ function renderSavedFilters(box) {
     b.type = "button"; b.className = "qbtn saved-qbtn";
     b.innerHTML = "⭐ " + item.name + "<small>點一下套用常用篩選</small>";
     b.onclick = () => {
-      applySnapshot(item.snap);
-      history.replaceState(null, "", filterShareUrl(item.snap));
+      applySnapshot(item.filters || item.snap);
+      history.replaceState(null, "", filterShareUrl(item.filters || item.snap));
       state.shown = PAGE; render(); scrollToResults();
     };
     const actions = document.createElement("div"); actions.className = "saved-actions";
     const share = document.createElement("button"); share.type = "button"; share.textContent = "分享";
     share.onclick = async () => {
-      const url = filterShareUrl(item.snap);
+      const url = filterShareUrl(item.filters || item.snap);
       if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch {} }
       share.textContent = (await copyText(url)) ? "已複製連結" : "複製失敗";
     };
     const del = document.createElement("button"); del.type = "button"; del.textContent = "刪除";
     del.onclick = () => {
-      const list = savedList().filter((x) => JSON.stringify(x.snap) !== JSON.stringify(item.snap));
+      const list = savedList().filter((x) => JSON.stringify(x.filters || x.snap) !== JSON.stringify(item.filters || item.snap));
       try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {}
       render();
     };
-    actions.append(share, del); cell.append(b, actions); box.append(cell);
+    const rename = document.createElement("button"); rename.type = "button"; rename.textContent = "改名";
+    rename.onclick = () => {
+      const name = prompt("常用篩選名稱", item.name);
+      if (!name || !name.trim()) return;
+      const list = savedList().map((x) => x.id === item.id ? { ...x, name: name.trim().slice(0, 24) } : x);
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {}
+      render();
+    };
+    actions.style.gridTemplateColumns = "1fr 1fr 1fr";
+    actions.append(share, rename, del); cell.append(b, actions); box.append(cell);
   }
   const sec = box.closest("section");
   if (sec && !sec.querySelector(".filter-count-note")) {
@@ -380,7 +391,7 @@ function wireCommonControls() {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update); update();
   }
-  if (window.innerWidth > 720)
+  if (window.innerWidth >= 768)
     document.querySelectorAll("details.collapsible").forEach((d, i) => { if (i < 2) d.open = true; });
 }
 
@@ -496,8 +507,8 @@ function card(c) {
     <p class="items"></p>
     ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
-    <div class="code-row"><div class="code" role="button" tabindex="0" title="點一下複製代碼">${c.code}</div></div>
-    ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容也可用代碼：${c._altCodes.join("、")}</div>` : ""}
+    <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
+    ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn">複製代碼並前往點餐 ↗</button>
     <button class="report-btn" type="button">優惠碼不能用？點此複製回報內容</button>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
@@ -514,6 +525,9 @@ function card(c) {
   };
   codeEl.onclick = copyCodeOnly;
   codeEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyCodeOnly(); } };
+  el.querySelectorAll("[data-alt-code]").forEach((b) => b.onclick = async () => {
+    b.textContent = (await copyText(b.dataset.altCode)) ? "已複製 " + b.dataset.altCode : b.dataset.altCode;
+  });
   el.querySelector(".report-btn").onclick = async (e) => {
     const ok = await copyText("KDGG 優惠碼不能用回報：代碼 " + c.code + "，餐點 " + (c.name || "") + "，價格 $" + c.price);
     e.target.textContent = ok ? "已複製回報內容，請貼給站長" : "複製失敗，請記下代碼 " + c.code;
@@ -544,6 +558,20 @@ function render() {
     state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
+  if (state.quick === "pocket") {
+    const expired = pocketList().filter((code) => !ALL.some((c) => c.code === code));
+    for (const code of expired) {
+      const el = document.createElement("article"); el.className = "card expired";
+      el.innerHTML = `<div class="card-name">已過期代碼 ${code}</div><p class="items">這張券已不在最新清單中。</p>`;
+      box.append(el);
+    }
+    if (expired.length) {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "order-btn";
+      btn.textContent = "清除已過期（" + expired.length + " 張）";
+      btn.onclick = () => { pocketSave(pocketList().filter((code) => ALL.some((c) => c.code === code))); render(); };
+      box.append(btn);
+    }
+  }
   $("#loadMore").hidden = !list.length || list.length <= state.shown;
   const emptyEl = $("#emptyMsg");
   emptyEl.hidden = list.length > 0;

@@ -190,3 +190,14 @@ main{padding-bottom:104px}
 .report-btn{display:block;margin:8px auto 0;min-height:44px;border:0;background:none;color:#777;text-decoration:underline;cursor:pointer;font-size:13px}
 .empty button{min-height:44px;border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin-top:10px}
 @media(max-width:420px){.banner-link{font-size:13.5px}.qbtn{font-size:15px;padding-left:4px;padding-right:4px}.jump-coupons{font-size:18px;padding:15px 10px}}
+/* 規格補齊 */
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.jump-coupons{bottom:calc(10px + env(safe-area-inset-bottom))}
+.banner-dots button{width:44px;height:44px}
+.qbtn small{white-space:nowrap}
+#backTop{opacity:.58!important}
+#backTop:hover,#backTop:active,#backTop:focus-visible{opacity:1!important}
+button.code{font-family:inherit;background:#fff3f4;color:inherit;width:100%}
+.alt-codes button{min-height:44px;border:1px dashed var(--red);background:#fff;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;margin:2px}
+.card.expired{opacity:.55;filter:grayscale(1)}
+@media(max-width:767px){.site-header{padding:12px 10px 10px}.brand-logo{width:48px;height:48px}.brand-en{font-size:21px}.brand-zh{font-size:16px}.banner{padding-top:6px;padding-bottom:6px}}
