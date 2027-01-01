@@ -1,14 +1,6 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
 
-const PROMOS = [
-  { text: "ShopBack 最高 2% 回饋，註冊再拿 NT$50（推薦連結）",
-    html: '<span class="nowrap">ShopBack 最高 2% 回饋，</span><span class="nowrap">註冊再拿 NT$50</span><span class="nowrap">（推薦連結）</span>',
-    url: "https://app.shopback.com/LSrhtH7f88b" },
-  { text: "PK 雙饗卡輸入 0XW2PD，領雙品牌優惠券（推薦連結）",
-    html: '<span class="nowrap">PK 雙饗卡輸入 0XW2PD，</span><span class="nowrap">領雙品牌優惠券</span><span class="nowrap">（推薦連結）</span>',
-    url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
-];
 
 // 品項關鍵字（比對餐點內容+名稱；蛋塔/蛋撻兩種寫法都算）
 const ITEMS = [
@@ -677,39 +669,9 @@ function render() {
   persistLastFilter();
 }
 
-function initBanner() {
-  if (localStorage.getItem("promoBannerClosed")) return;
-  const banner = $("#promoBanner"), link = $("#bannerLink"), dots = $("#bannerDots");
-  banner.hidden = false;
-  let idx = 0, timer;
-  PROMOS.forEach((_, i) => {
-    const d = document.createElement("button");
-    d.setAttribute("aria-label", "顯示第 " + (i + 1) + " 則推薦");
-    d.onclick = () => { show(i); restart(); };
-    dots.append(d);
-  });
-  function show(i) {
-    idx = i;
-    if (PROMOS[i].html) link.innerHTML = PROMOS[i].html; else link.textContent = PROMOS[i].text;
-    link.href = PROMOS[i].url;
-    [...dots.children].forEach((d, j) => d.classList.toggle("active", j === i));
-  }
-  function restart() {
-    clearInterval(timer);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      timer = setInterval(() => show((idx + 1) % PROMOS.length), 6000);
-  }
-  banner.addEventListener("mouseenter", () => clearInterval(timer));
-  banner.addEventListener("mouseleave", restart);
-  $("#bannerClose").onclick = () => {
-    banner.hidden = true;
-    localStorage.setItem("promoBannerClosed", "1");
-  };
-  show(0); restart();
-}
 
 async function init() {
-  initBanner(); wireCommonControls(); restoreInitialFilter();
+  wireCommonControls(); restoreInitialFilter();
   // 黏底「直接看優惠券」顯示與否只由 wireCommonControls 判斷（過濾重複列還看得到時先收起，避免遮住快速組合）；不要再用第二套判斷互相覆蓋。
   $("#searchInput").addEventListener("input", (e) => {
     state.q = e.target.value.trim(); state.shown = PAGE; render();
