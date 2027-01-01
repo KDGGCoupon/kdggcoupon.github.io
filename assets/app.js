@@ -3,9 +3,10 @@ const $ = (s) => document.querySelector(s);
 
 const PROMOS = [
   { text: "ShopBack 最高 2% 回饋，註冊再拿 NT$50（推薦連結）",
-    html: 'ShopBack 最高 2% 回饋，<span class="nowrap">註冊再拿 NT$50</span>（推薦連結）',
+    html: '<span class="nowrap">ShopBack 最高 2% 回饋</span>，<span class="nowrap">註冊再拿 NT$50</span><span class="nowrap">（推薦連結）</span>',
     url: "https://app.shopback.com/LSrhtH7f88b" },
   { text: "PK 雙饗卡輸入 0XW2PD，領雙品牌優惠券（推薦連結）",
+    html: '<span class="nowrap">PK 雙饗卡輸入 0XW2PD</span>，<span class="nowrap">領雙品牌優惠券</span><span class="nowrap">（推薦連結）</span>',
     url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
 ];
 
@@ -123,15 +124,15 @@ function pocketSave(a){try{localStorage.setItem(POCKET_KEY,JSON.stringify(a.slic
 function pocketHas(code){return pocketList().includes(code);}
 function pocketToggle(code){let a=pocketList();if(a.includes(code))a=a.filter(x=>x!==code);else{a.unshift(code);a=a.slice(0,20);}pocketSave(a);return a;}
 const QUICK = [
-  { id: "pocket", label: "⭐ 我的口袋名單", sub: "收藏的券", pocket: true },
-  { id: "king", label: "👑 CP之王・站長推薦", sub: "個人・團體・點心類推薦餐", king: true },
-  { id: "b1t1", label: "🍔🥧 1堡1塔", sub: "含1堡＋1塔，可能另有配餐", chicken: null, tart: 1, burger: 1 },
-  { id: "c1t1", label: "🍗🥧 1雞1塔", sub: "含1雞＋1塔，可能另有配餐", chicken: 1, tart: 1 },
-  { id: "c2t1", label: "🍗🥧 2雞1塔", sub: "含2雞＋1塔，可能另有配餐", chicken: 2, tart: 1 },
-  { id: "c2t2", label: "🍗🥧 2雞2塔", sub: "含2雞＋2塔，可能另有配餐", chicken: 2, tart: 2 },
-  { id: "c6", label: "🍗 6雞", sub: "含6雞・塔不限，可能另有配餐", chicken: 6, tart: null },
-  { id: "t6", label: "🥧 6塔", sub: "含6塔・雞不限，可能另有配餐", chicken: null, tart: 6 },
-  { id: "c6t6", label: "🍗🥧 6雞6塔", sub: "含6雞＋6塔，可能另有配餐", chicken: 6, tart: 6 },
+  { id: "pocket", label: "⭐ 我的口袋名單", pocket: true },
+  { id: "king", label: "👑 CP之王・站長推薦", king: true },
+  { id: "b1t1", label: "🍔 1堡1塔", chicken: null, tart: 1, burger: 1 },
+  { id: "c1t1", label: "🍗 1雞1塔", chicken: 1, tart: 1 },
+  { id: "c2t1", label: "🍗 2雞1塔", chicken: 2, tart: 1 },
+  { id: "c2t2", label: "🍗 2雞2塔", chicken: 2, tart: 2 },
+  { id: "c6", label: "🍗 6雞", chicken: 6, tart: null },
+  { id: "t6", label: "🥧 6塔", chicken: null, tart: 6 },
+  { id: "c6t6", label: "🍗 6雞6塔", chicken: 6, tart: 6 },
 ];
 
 // CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
@@ -300,13 +301,13 @@ function filterShareUrl(snap) {
   return u.toString();
 }
 function renderSavedFilters(box) {
-  if (!hasActiveFilter(snapshotState()) && !savedList().length) return;
   const saveBtn = document.createElement("button");
   saveBtn.type = "button"; saveBtn.className = "qbtn save-filter-btn";
-  saveBtn.innerHTML = '<span class="q-label">💾 存目前篩選</span><small>常用條件・上限5組</small>';
+  saveBtn.innerHTML = '<span class="q-label">💾 存篩選</span><small>上限5組</small>';
+  saveBtn.setAttribute("aria-label", "存目前篩選為常用條件，上限 5 組");
   saveBtn.onclick = () => {
     const snap = snapshotState();
-    if (!hasActiveFilter(snap)) { saveBtn.innerHTML = '<span class="q-label">先選條件再存</span><small>例如快速組合或品項</small>'; return; }
+    if (!hasActiveFilter(snap)) { saveBtn.innerHTML = '<span class="q-label">先選條件</span><small>再點存篩選</small>'; return; }
     const list = savedList().filter((x) => JSON.stringify(x.filters || x.snap) !== JSON.stringify(snap));
     if (list.length >= 5 && !confirm("常用篩選已滿 5 組，要刪除最舊一組並存這組嗎？")) return;
     list.unshift({ id: "preset_" + Date.now(), name: autoFilterName(snap), filters: snap, createdAt: Date.now() });
@@ -318,7 +319,7 @@ function renderSavedFilters(box) {
     const cell = document.createElement("div"); cell.className = "saved-cell";
     const b = document.createElement("button");
     b.type = "button"; b.className = "qbtn saved-qbtn";
-    b.innerHTML = '<span class="q-label">⭐ ' + item.name.replace(/</g, "&lt;") + '</span><small>點一下套用常用篩選</small>';
+    b.innerHTML = '<span class="q-label">⭐ ' + item.name.replace(/</g, "&lt;") + '</span><small>常用篩選</small>';
     b.onclick = () => {
       applySnapshot(item.filters || item.snap);
       history.replaceState(null, "", filterShareUrl(item.filters || item.snap));
@@ -403,7 +404,6 @@ function wireCommonControls() {
 function renderQuick() {
   const box = $("#quickBtns"); if (!box) return;
   box.innerHTML = "";
-  renderSavedFilters(box);
   // ⭐ 我的口袋名單：搜尋框上方自己一排（最上面）
   let pocketRow = $("#pocketRow");
   if (!pocketRow) {
@@ -422,9 +422,13 @@ function renderQuick() {
     if (q.pocket && n === 0) {
       b.innerHTML = '<span class="q-label">⭐ 口袋名單</span><small>0張・點☆收藏</small>';
       b.setAttribute("aria-label", "我的口袋名單，目前 0 張，點券卡右上角的星星就能收藏");
-    } else {
-      b.innerHTML = `<span class="q-label">${q.label}</span><small>${n}張・${q.sub}</small>`;
+    } else if (q.pocket) {
+      b.innerHTML = `<span class="q-label">${q.label}</span><small>${n}張・收藏的券</small>`;
       b.removeAttribute("aria-label");
+    } else {
+      b.innerHTML = `<span class="q-label">${q.label}</span><small>${n}張</small>`;
+      if (q.king) b.setAttribute("aria-label", "CP之王・站長推薦，個人、團體、點心類推薦餐，共 " + n + " 張");
+      else b.removeAttribute("aria-label");
     }
     b.onclick = () => {
       state.quick = state.quick === q.id ? null : q.id;
@@ -436,6 +440,8 @@ function renderQuick() {
     if (q.pocket) pocketRow.classList.toggle("compact", n === 0);
     (q.pocket ? pocketRow : box).append(b);
   }
+  // 存篩選補滿快速組合第 8 格（4×2）；已存的常用篩選排在格子下方
+  renderSavedFilters(box);
 }
 
 const countOf = (list) => state.dedupe ? deduped(list).length : list.length;
@@ -486,7 +492,15 @@ function renderChips() {
 
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; }
-  catch { return false; }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    return ok;
+  }
 }
 
 function restrictionTags(c) {
@@ -521,7 +535,10 @@ function card(c) {
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn">複製代碼並前往點餐 ↗</button>
-    <button class="report-btn" type="button">優惠碼不能用？點此回報</button>`;
+    <div class="card-actions">
+      <button class="share-btn" type="button">🔗 分享這張券</button>
+      <button class="report-btn" type="button">優惠碼不能用？點此回報</button>
+    </div>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
   const pocketBtn = el.querySelector(".pocket-btn");
@@ -540,6 +557,18 @@ function card(c) {
     b.textContent = (await copyText(b.dataset.altCode)) ? "已複製 " + b.dataset.altCode : b.dataset.altCode;
   });
   el.querySelector(".report-btn").onclick = () => openReport("KDGG", c);
+  const shareBtn = el.querySelector(".share-btn");
+  shareBtn.onclick = async () => {
+    const priceText = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    const shareUrl = location.origin + location.pathname + "?q=" + encodeURIComponent(c.code);
+    const text = `${c.name || c.code} ${priceText}（代碼 ${c.code}）｜${shareUrl}`;
+    const ok = await copyText(text);
+    if (typeof gtag === "function")
+      gtag("event", "share_coupon_click", { code: c.code, site: location.hostname });
+    shareBtn.textContent = ok ? "已複製分享文字 ✓" : "複製失敗，請再試一次";
+    shareBtn.classList.toggle("done", ok);
+    setTimeout(() => { shareBtn.textContent = "🔗 分享這張券"; shareBtn.classList.remove("done"); }, 1800);
+  };
   const orderBtn = el.querySelector(".order-btn");
   orderBtn.onclick = async () => {
     const ok = await copyText(c.code);
