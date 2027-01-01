@@ -320,3 +320,25 @@ html{scroll-padding-top:0}
 .share-btn{flex:none;min-height:44px;border:1.5px solid #e0a3ad;background:#fff5f6;color:#8f0a22;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .share-btn.done{background:#1e9e4a;border-color:#1e9e4a;color:#fff}
 .card-actions .report-btn{flex:1;margin:0;text-align:right}
+
+/* ===== 2027-01-01 R4 收尾 ===== */
+/* P1：360px 橫幅允許詞組換行，不再置中溢位裁掉左緣 */
+.banner-link{flex-wrap:wrap;justify-content:center;text-align:center;max-width:100%;box-sizing:border-box}
+@media(max-width:420px){
+.banner{padding-left:10px;padding-right:48px}
+.banner-link{font-size:13.5px;line-height:1.45}
+}
+/* P2：不想要／價格／排序三欄併排，省下一列；展開時整列 */
+.sel-badge{min-width:22px;text-align:center;padding:1px 6px}
+@media(max-width:640px){
+details.collapsible.trio-a{clear:left;width:calc(44% - 4px);margin-left:0}
+details.collapsible.trio-b,details.collapsible.trio-c{width:calc(28% - 4px);margin-left:6px}
+details.collapsible.trio-a>summary,details.collapsible.trio-b>summary,details.collapsible.trio-c>summary{padding:7px 6px;gap:4px;overflow:hidden}
+details.collapsible.trio-a>summary::after,details.collapsible.trio-b>summary::after,details.collapsible.trio-c>summary::after{padding:2px 5px}
+details.collapsible.trio-a>summary:has(.sel-badge:not([hidden]))::after,details.collapsible.trio-b>summary:has(.sel-badge:not([hidden]))::after,details.collapsible.trio-c>summary:has(.sel-badge:not([hidden]))::after{display:none}
+details.collapsible.trio-a[open],details.collapsible.trio-b[open],details.collapsible.trio-c[open]{float:none;clear:both;width:100%;margin-left:0}
+}
+/* P2：回頂膠囊略上移避開券卡底列，淡入淡出放慢、略降不透明度 */
+#backTop{transition:opacity .3s,transform .3s}
+#backTop.show{opacity:.92!important}
+@media(max-width:720px){#backTop{bottom:calc(98px + env(safe-area-inset-bottom))!important}}

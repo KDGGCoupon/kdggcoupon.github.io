@@ -3,10 +3,10 @@ const $ = (s) => document.querySelector(s);
 
 const PROMOS = [
   { text: "ShopBack 最高 2% 回饋，註冊再拿 NT$50（推薦連結）",
-    html: '<span class="nowrap">ShopBack 最高 2% 回饋</span>，<span class="nowrap">註冊再拿 NT$50</span><span class="nowrap">（推薦連結）</span>',
+    html: '<span class="nowrap">ShopBack 最高 2% 回饋，</span><span class="nowrap">註冊再拿 NT$50</span><span class="nowrap">（推薦連結）</span>',
     url: "https://app.shopback.com/LSrhtH7f88b" },
   { text: "PK 雙饗卡輸入 0XW2PD，領雙品牌優惠券（推薦連結）",
-    html: '<span class="nowrap">PK 雙饗卡輸入 0XW2PD</span>，<span class="nowrap">領雙品牌優惠券</span><span class="nowrap">（推薦連結）</span>',
+    html: '<span class="nowrap">PK 雙饗卡輸入 0XW2PD，</span><span class="nowrap">領雙品牌優惠券</span><span class="nowrap">（推薦連結）</span>',
     url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
 ];
 
@@ -482,7 +482,7 @@ function renderChips() {
   const sc = $("#sortChips"); sc.innerHTML = "";
   for (const [label, val] of SORTS)
     sc.append(chip(label, state.sort === val, () => state.sort = val));
-  const badge = (id, n) => { const el = $(id); if (!el) return; el.hidden = !n; el.textContent = n ? `已選 ${n}` : ""; };
+  const badge = (id, n) => { const el = $(id); if (!el) return; el.hidden = !n; el.textContent = n ? String(n) : ""; el.setAttribute("aria-label", n ? `已選 ${n} 項` : ""); };
   badge("#timeBadge", (state.day ? 1 : 0) + (state.period ? 1 : 0) + (state.channel ? 1 : 0));
   badge("#itemBadge", state.items.size);
   badge("#excludeBadge", state.excludes.size);
