@@ -3,6 +3,7 @@ const $ = (s) => document.querySelector(s);
 
 const PROMOS = [
   { text: "ShopBack 最高 2% 回饋，註冊再拿 NT$50（推薦連結）",
+    html: 'ShopBack 最高 2% 回饋，<span class="nowrap">註冊再拿 NT$50</span>（推薦連結）',
     url: "https://app.shopback.com/LSrhtH7f88b" },
   { text: "PK 雙饗卡輸入 0XW2PD，領雙品牌優惠券（推薦連結）",
     url: "https://pkcardtw.app.link?%24identity_id=1608322900493404806&Channel=member&Feature=invite&Campaign=app_invite_experiment&Type=0&Duration=0&source=android&data=eyIkY2Fub25pY2FsX2lkZW50aWZpZXIiOiJpbnZpdGVcLzBYVzJQRCIsIiRwdWJsaWNseV9pbmRleGFibGUiOiJ0cnVlIiwicmVmZXJyYWxVc2VyTmFtZSI6IiIsInJlZmVycmFsQ29kZSI6IjBYVzJQRCIsImludml0ZSI6InRydWUifQ%3D%3D&openExternalBrowser=1" },
@@ -302,10 +303,10 @@ function renderSavedFilters(box) {
   if (!hasActiveFilter(snapshotState()) && !savedList().length) return;
   const saveBtn = document.createElement("button");
   saveBtn.type = "button"; saveBtn.className = "qbtn save-filter-btn";
-  saveBtn.innerHTML = "💾 存目前篩選<small>常用條件・上限5組</small>";
+  saveBtn.innerHTML = '<span class="q-label">💾 存目前篩選</span><small>常用條件・上限5組</small>';
   saveBtn.onclick = () => {
     const snap = snapshotState();
-    if (!hasActiveFilter(snap)) { saveBtn.innerHTML = "先選條件再存<small>例如快速組合或品項</small>"; return; }
+    if (!hasActiveFilter(snap)) { saveBtn.innerHTML = '<span class="q-label">先選條件再存</span><small>例如快速組合或品項</small>'; return; }
     const list = savedList().filter((x) => JSON.stringify(x.filters || x.snap) !== JSON.stringify(snap));
     if (list.length >= 5 && !confirm("常用篩選已滿 5 組，要刪除最舊一組並存這組嗎？")) return;
     list.unshift({ id: "preset_" + Date.now(), name: autoFilterName(snap), filters: snap, createdAt: Date.now() });
@@ -317,7 +318,7 @@ function renderSavedFilters(box) {
     const cell = document.createElement("div"); cell.className = "saved-cell";
     const b = document.createElement("button");
     b.type = "button"; b.className = "qbtn saved-qbtn";
-    b.innerHTML = "⭐ " + item.name + "<small>點一下套用常用篩選</small>";
+    b.innerHTML = '<span class="q-label">⭐ ' + item.name.replace(/</g, "&lt;") + '</span><small>點一下套用常用篩選</small>';
     b.onclick = () => {
       applySnapshot(item.filters || item.snap);
       history.replaceState(null, "", filterShareUrl(item.filters || item.snap));
@@ -344,7 +345,7 @@ function renderSavedFilters(box) {
       try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch {}
       render();
     };
-    actions.style.gridTemplateColumns = "1fr 1fr 1fr";
+    actions.style.gridTemplateColumns = "repeat(3,minmax(0,1fr))";
     actions.append(share, rename, del); cell.append(b, actions); box.append(cell);
   }
   const sec = box.closest("section");
@@ -355,10 +356,14 @@ function renderSavedFilters(box) {
   }
 }
 function restoreInitialFilter() {
-  const fromUrl = new URLSearchParams(location.search).get("f");
+  const params = new URLSearchParams(location.search);
+  const fromUrl = params.get("f");
+  const qParam = params.get("q");
   const snap = fromUrl ? decodeFilter(fromUrl)
+    : qParam != null ? null
     : (() => { try { return JSON.parse(localStorage.getItem(LAST_KEY) || "null"); } catch { return null; } })();
   if (snap) applySnapshot(snap);
+  if (qParam != null) state.q = qParam.trim().slice(0, 60);
   const input = $("#searchInput"); if (input) input.value = state.q || "";
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
 }
@@ -413,8 +418,14 @@ function renderQuick() {
     const n = countOf(ALL.filter((c) => matchQuick(c, q)));
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "qbtn" + (q.pocket ? " pocket-qbtn" : "") + (state.quick === q.id ? " active" : "");
-    b.innerHTML = q.label + `<small>${q.sub}・${n}張</small>`;
+    b.className = "qbtn" + (q.pocket ? " pocket-qbtn" : "") + (q.king ? " king-qbtn" : "") + (state.quick === q.id ? " active" : "");
+    if (q.pocket && n === 0) {
+      b.innerHTML = '<span class="q-label">⭐ 口袋名單</span><small>0張・點☆收藏</small>';
+      b.setAttribute("aria-label", "我的口袋名單，目前 0 張，點券卡右上角的星星就能收藏");
+    } else {
+      b.innerHTML = `<span class="q-label">${q.label}</span><small>${n}張・${q.sub}</small>`;
+      b.removeAttribute("aria-label");
+    }
     b.onclick = () => {
       state.quick = state.quick === q.id ? null : q.id;
       state.shown = PAGE;
@@ -548,10 +559,14 @@ function openReport(site,c){
   if(Date.now()-last<86400000){alert("這張券今天已回報過，謝謝你，站長會檢查。");return;}
   const reasons=["不能用","價格錯","過期","其他"];
   const box=document.createElement("div");box.className="report-modal";
-  box.innerHTML=`<div class="report-card" role="dialog" aria-label="回報優惠碼問題"><h3>回報 ${c.code}</h3><p>選一個原因送出，不用登入、不用填個資。</p><div class="report-reasons">${reasons.map(r=>`<button type="button" data-r="${r}">${r}</button>`).join("")}</div><input type="text" class="report-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="report-close">取消</button><p class="report-status"></p></div>`;
+  box.innerHTML=`<div class="report-card" role="dialog" aria-modal="true" aria-label="回報優惠碼問題"><h3>回報 ${c.code}</h3><p>選一個原因送出，不用登入、不用填個資。</p><div class="report-reasons">${reasons.map(r=>`<button type="button" data-r="${r}">${r}</button>`).join("")}</div><input type="text" class="report-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="button" class="report-close">取消</button><p class="report-status"></p></div>`;
   document.body.append(box);
-  box.querySelector(".report-close").onclick=()=>box.remove();
-  box.onclick=e=>{if(e.target===box)box.remove();};
+  const closeReport=()=>{document.removeEventListener("keydown",onReportKey);box.remove();};
+  const onReportKey=e=>{if(e.key==="Escape")closeReport();};
+  document.addEventListener("keydown",onReportKey);
+  box.querySelector(".report-close").onclick=closeReport;
+  box.querySelector(".report-close").focus();
+  box.onclick=e=>{if(e.target===box)closeReport();};
   box.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{
     if(box.querySelector(".report-hp").value)return;
     const status=box.querySelector(".report-status");status.textContent="送出中…";
@@ -562,7 +577,7 @@ function openReport(site,c){
       if(!res.ok||String(data.success)==="false")throw new Error(data.message||res.status);
       localStorage.setItem(key,String(Date.now()));
       status.textContent="已送出，謝謝回報，站長會檢查。";
-      setTimeout(()=>box.remove(),1600);
+      setTimeout(closeReport,1600);
     }catch(err){
       status.textContent="送出失敗，請稍後再試，或記下代碼 "+c.code+" 告訴站長。";
       box.querySelectorAll("button").forEach(x=>x.disabled=false);
@@ -600,15 +615,34 @@ function render() {
   }
   $("#loadMore").hidden = !list.length || list.length <= state.shown;
   const emptyEl = $("#emptyMsg");
-  emptyEl.hidden = list.length > 0;
-  if (!list.length) {
+  const pocketExpiredOnly = state.quick === "pocket" && pocketList().length > 0
+    && pocketList().every((code) => !ALL.some((c) => c.code === code))
+    && !state.q && !state.items.size && !state.excludes.size && !state.price && !state.period && !state.channel && !state.day;
+  emptyEl.hidden = list.length > 0 || pocketExpiredOnly;
+  if (!list.length && !pocketExpiredOnly) {
     emptyEl.innerHTML = "";
     const msg = document.createElement("div");
-    msg.textContent = state.quick === "pocket" ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。" : "目前 0 張，條件可能太嚴格。";
+    const pocketEmpty = state.quick === "pocket" && pocketList().length === 0;
+    msg.textContent = pocketEmpty
+      ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。"
+      : state.quick === "pocket"
+      ? "口袋名單裡沒有符合目前搜尋或篩選的券，清除條件後就能看到收藏的券。"
+      : "目前 0 張，條件可能太嚴格。";
     emptyEl.append(msg);
-    if (state.quick !== "pocket") {
+    if (!pocketEmpty) {
       const relax = document.createElement("button"); relax.type = "button";
-      relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters; emptyEl.append(relax);
+      if (state.quick === "pocket") {
+        relax.textContent = "清除搜尋與篩選，看全部收藏";
+        relax.onclick = () => {
+          state.q = ""; state.price = null; state.period = null; state.channel = null; state.day = null;
+          state.items.clear(); state.excludes.clear(); state.shown = PAGE;
+          const input = $("#searchInput"); if (input) input.value = "";
+          render();
+        };
+      } else {
+        relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters;
+      }
+      emptyEl.append(relax);
     }
   }
   persistLastFilter();
@@ -627,7 +661,7 @@ function initBanner() {
   });
   function show(i) {
     idx = i;
-    link.textContent = PROMOS[i].text;
+    if (PROMOS[i].html) link.innerHTML = PROMOS[i].html; else link.textContent = PROMOS[i].text;
     link.href = PROMOS[i].url;
     [...dots.children].forEach((d, j) => d.classList.toggle("active", j === i));
   }
