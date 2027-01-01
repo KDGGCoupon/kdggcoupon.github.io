@@ -51,6 +51,10 @@ function cleanItems(c) {
   if (c.originalPrice && c.price && c.originalPrice > c.price)
     items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
   while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
+  // 16775 官網券面寫「6選1」卻列7項、訂餐明細無飲品組（2027-01-01 查官網），
+  // 無法確認實際可選項，保留原文並標待核實，不自行刪項或改數字。
+  if (c.code === "16775" && items.includes("6選1") && !items.includes("待核實"))
+    items += "（飲品選項數量待核實，以官網結帳為準）";
   return items;
 }
 
@@ -674,6 +678,30 @@ function openReport(site,c){
   });
 }
 
+
+function activeFilterLabels() {
+  const out = [];
+  for (const name of state.items) out.push({ label: "想吃：" + name, clear: () => state.items.delete(name) });
+  for (const name of state.excludes) out.push({ label: "不要：" + name, clear: () => state.excludes.delete(name) });
+  if (state.price) out.push({ label: "價格 $" + state.price[0] + (state.price[1] > 900 ? " 以上" : "-" + state.price[1]), clear: () => state.price = null });
+  if (state.period) out.push({ label: state.period === "breakfast" ? "早餐" : "正餐", clear: () => state.period = null });
+  if (state.channel) out.push({ label: state.channel === "delivery" ? "外送" : "自取", clear: () => state.channel = null });
+  if (state.day) out.push({ label: state.day === "holiday" ? "假日可用" : "平日可用", clear: () => state.day = null });
+  if (state.quick) { const q = QUICK.find((x) => x.id === state.quick); out.push({ label: q ? q.label.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, "") : "快速組合", clear: () => state.quick = null }); }
+  return out;
+}
+function clearSearchOnly() {
+  state.q = ""; state.shown = PAGE;
+  const input = $("#searchInput"); if (input) input.value = "";
+  render();
+}
+function clearAllFilters() {
+  Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, shown: PAGE });
+  history.replaceState(null, "", location.pathname);
+  state.items.clear(); state.excludes.clear();
+  const input = $("#searchInput"); if (input) input.value = "";
+  render();
+}
 function render() {
   renderChips();
   renderPocketShareBar();
@@ -685,8 +713,14 @@ function render() {
   const active = state.q || state.items.size || state.excludes.size || state.price || state.period || state.channel || state.day || state.quick;
   const clear = $("#clearAll");
   clear.hidden = !active;
-  clear.textContent = "清除全部" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
+  clear.textContent = "清除全部篩選" + (active ? `（${[state.q ? 1 : 0, state.items.size, state.excludes.size,
     state.price ? 1 : 0, state.period ? 1 : 0, state.channel ? 1 : 0, state.day ? 1 : 0, state.quick ? 1 : 0].reduce((a, b) => a + b, 0)}）` : "");
+  const bar = $("#searchResultBar");
+  if (bar) {
+    bar.hidden = !(active && list.length > 0);
+    const bt = $("#searchResultText");
+    if (bt) bt.textContent = `符合 ${list.length} 張優惠券`;
+  }
   const box = $("#cards"); box.innerHTML = "";
   for (const c of list.slice(0, state.shown)) box.append(card(c));
   if (state.quick === "pocket") {
@@ -713,26 +747,49 @@ function render() {
     emptyEl.innerHTML = "";
     const msg = document.createElement("div");
     const pocketEmpty = state.quick === "pocket" && pocketList().length === 0;
+    const conds = activeFilterLabels();
     msg.textContent = pocketEmpty
       ? "口袋名單還是空的，點券卡右上角的 ☆ 就能收藏，下次打開直接看。"
-      : state.quick === "pocket"
-      ? "口袋名單裡沒有符合目前搜尋或篩選的券，清除條件後就能看到收藏的券。"
+      : state.q
+      ? `找不到符合『${state.q}』的優惠券。`
       : "目前 0 張，條件可能太嚴格。";
     emptyEl.append(msg);
-    if (!pocketEmpty) {
-      const relax = document.createElement("button"); relax.type = "button";
-      if (state.quick === "pocket") {
-        relax.textContent = "清除搜尋與篩選，看全部收藏";
-        relax.onclick = () => {
-          state.q = ""; state.price = null; state.period = null; state.channel = null; state.day = null;
-          state.items.clear(); state.excludes.clear(); state.shown = PAGE;
-          const input = $("#searchInput"); if (input) input.value = "";
-          render();
-        };
-      } else {
-        relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters;
+    if (!pocketEmpty && conds.length) {
+      const condBox = document.createElement("div"); condBox.className = "empty-cond";
+      const hint = document.createElement("span"); hint.textContent = "目前已選條件（點 × 逐項取消）：";
+      condBox.append(hint);
+      for (const cond of conds) {
+        const b = document.createElement("button"); b.type = "button";
+        b.textContent = cond.label + " ×";
+        b.setAttribute("aria-label", "取消條件 " + cond.label);
+        b.onclick = () => { cond.clear(); state.shown = PAGE; render(); };
+        condBox.append(b);
       }
-      emptyEl.append(relax);
+      emptyEl.append(condBox);
+    }
+    if (!pocketEmpty) {
+      const actions = document.createElement("div"); actions.className = "empty-actions";
+      if (state.q) {
+        const b = document.createElement("button"); b.type = "button";
+        b.textContent = "清除搜尋";
+        b.onclick = clearSearchOnly;
+        actions.append(b);
+      }
+      if (conds.length || state.q) {
+        const b = document.createElement("button"); b.type = "button";
+        b.textContent = "清除全部篩選";
+        b.onclick = clearAllFilters;
+        actions.append(b);
+      }
+      const relax = document.createElement("button"); relax.type = "button";
+      relax.textContent = "放寬條件再找"; relax.onclick = relaxFilters;
+      actions.append(relax);
+      emptyEl.append(actions);
+      if (state.q && conds.length) {
+        const note = document.createElement("p"); note.className = "empty-note";
+        note.textContent = "「清除搜尋」只清關鍵字、保留篩選；「清除全部篩選」會清掉關鍵字與全部已選條件。";
+        emptyEl.append(note);
+      }
     }
   }
   persistLastFilter();
@@ -748,13 +805,9 @@ async function init() {
   $("#dedupeToggle").addEventListener("change", (e) => {
     state.dedupe = e.target.checked; state.shown = PAGE; render();
   });
-  $("#clearAll").onclick = () => {
-    Object.assign(state, { q: "", price: null, period: null, channel: null, day: null, sort: "featured", quick: null, shown: PAGE });
-    history.replaceState(null, "", location.pathname);
-    state.items.clear(); state.excludes.clear();
-    $("#searchInput").value = "";
-    render();
-  };
+  $("#clearAll").onclick = clearAllFilters;
+  const viewBtn = $("#viewResults");
+  if (viewBtn) viewBtn.onclick = scrollToResults;
   $("#loadMore").onclick = () => { state.shown += PAGE; render(); };
   try {
     const res = await fetch("data/coupons.json",{cache:"no-cache"});

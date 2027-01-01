@@ -145,6 +145,22 @@ def fix_original_price(code, price, orig):
 
 ITEM_FIX = {"16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)"}
 
+# 長榮航空無限萬哩遊聯名券（2027-01-01 Cue 稽核，依長榮官網
+# 2027Q1 活動頁查證）：官網 API 的 StartDate 回 2026-12-02，
+# 但活動效期為 2027/1/1–3/31，且有限會員出示會員卡及優惠券、
+# 指定餐廳不適用等限制，API 品項未載。僅在售價與到期日都與
+# 查證當下相同時套用，官網資料一變就不再套用、回到 API 值。
+EVA_FIX = {
+    "27304": {
+        "price": 449,
+        "note": "（限長榮無限萬哩遊會員，須出示會員卡及優惠券；新竹湖口餐廳不適用、不適用外送）",
+    },
+    "27305": {
+        "price": 149,
+        "note": "（限長榮無限萬哩遊會員，須出示會員卡及優惠券；新竹湖口、台北復興南餐廳不適用、不適用外送；連續或特殊節慶暫停使用）",
+    },
+}
+
 
 def clean_items(code, items):
     """修官網 Intro 亂字與截斷（2026-12-31 Cue 稽核）：
@@ -162,6 +178,12 @@ def clean_items(code, items):
         items += ")"
     if not items and str(code) in ITEM_FIX:
         items = ITEM_FIX[str(code)]
+    # 16775 官網 Intro 寫「6選1」卻列7項、GetQueryFoodDetail 明細
+    # 無飲品組（2027-01-01 查官網 API），無法確認實際可選項；
+    # 保留原文標待核實，不自行刪項或改數字。官網改版後若不再是
+    # 6選1，此標示自動不再套用。
+    if str(code) == "16775" and "6選1" in items and "待核實" not in items:
+        items += "（飲品選項數量待核實，以官網結帳為準）"
     return items
 
 
@@ -279,6 +301,12 @@ def build_coupon(code, voucher, today, today_date):
     # 券面「省N」與原價-售價不一致時以差額為準（16623：434-266=168，非省140）
     if orig and price and orig > price:
         items = re.sub(r"\(\$?省[\d,]+\)", f"($省{orig - price})", items)
+    eva = EVA_FIX.get(str(code))
+    if eva and price == eva["price"] and end == "2027-03-31":
+        if start == "2026-12-02":
+            start = "2027-01-01"
+        if "無限萬哩遊" not in items:
+            items = items + eva["note"]
     name = fd.get("Name") or voucher.get("productName") or str(code)
     name = re.sub(rf"^{code}[-－]?", "", name).strip()
     discount = round(price / orig * 10, 1) if price and orig and orig > price else None
