@@ -456,3 +456,6 @@ body.empty-results .jump-coupons{opacity:0!important;pointer-events:none!importa
 .order-btn.store{background:#fff8e1;color:#7a4d00;border:2px solid #d9a400}
 .order-btn.store.done{background:#1e9e4a;color:#fff;border-color:#1e9e4a}
 @media(max-width:767px){.unofficial-badge{font-size:13.5px;padding:4px 12px}}
+
+.card-meta{margin:4px 0 2px;font-size:12px;line-height:1.5;color:#777;word-break:break-word}
+.card-meta a{color:#777;text-decoration:underline}

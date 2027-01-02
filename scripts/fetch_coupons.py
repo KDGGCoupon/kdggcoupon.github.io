@@ -300,7 +300,7 @@ def build_coupon(code, voucher, today, today_date):
     orig = fix_original_price(code, price, orig)
     # 券面「省N」與原價-售價不一致時以差額為準（16623：434-266=168，非省140）
     if orig and price and orig > price:
-        items = re.sub(r"\(\$?省[\d,]+\)", f"($省{orig - price})", items)
+        items = re.sub(r"\(\$?省[\d,]+\)", f"(省 NT${orig - price})", items)
     eva = EVA_FIX.get(str(code))
     if eva and price == eva["price"] and end == "2027-03-31":
         if start == "2026-12-02":
@@ -355,6 +355,49 @@ def annotate_original_prices(coupons, checked_at):
             c["originalPriceSource"] = None
             c["originalPriceCheckedAt"] = None
             c["discount"] = None
+        # v140 P0：conflict/unverified 原價不得比較，明示於資料欄位
+        c["originalPriceComparable"] = c["originalPriceStatus"] == "verified"
+        c["originalPriceNote"] = (
+            "原價來源不一致，不得用於比較；原價、現省與折數不顯示，待核對官方來源"
+            if c["originalPriceStatus"] == "conflict"
+            else "無可採信原價，不得用於比較"
+            if c["originalPriceStatus"] != "verified" else None)
+    return coupons
+
+
+def annotate_coupon_meta(coupons, checked_at, today_iso):
+    """v140 P0：品項狀態、限制條件、逐碼來源/查證日、可用狀態。
+
+    限制只取券名/品項明寫者（會員/APP/門市/平假日）與 2 開頭限門市現場，
+    不從活動名稱推斷支付/資格；無明寫者 restrictions=[]，前台寫公開資料未確認。
+    品項只有代碼/活動名稱（如 16474、27340）標 unconfirmed，前台顯示品項內容待確認。
+    """
+    for c in coupons:
+        it = (c.get("items") or "").strip()
+        c["itemsStatus"] = "unconfirmed" if (
+            not it or it == f"{c['code']}-{c.get('name') or ''}"
+            or it == (c.get("name") or "")) else "verified"
+        text = f"{c.get('name') or ''} {c.get('items') or ''}"
+        tags = []
+        if "會員" in text:
+            tags.append("會員限定")
+        if re.search(r"APP|App|app", text):
+            tags.append("APP限定")
+        if str(c["code"]).startswith("2"):
+            tags.append("限門市現場")
+        elif re.search(r"門市限定|限門市|現場", text):
+            tags.append("門市／現場限定")
+        if "平日" in text:
+            tags.append("平日限定")
+        if re.search(r"假日|週末", text):
+            tags.append("假日／週末限定")
+        c["restrictions"] = tags
+        c["checkedAt"] = checked_at
+        c["sourceLabel"] = "肯德基官網系統資料"
+        c["sourceUrl"] = "https://www.kfcclub.com.tw/coupon"
+        c["status"] = ("expired" if c.get("endDate") and c["endDate"] < today_iso
+                       else "upcoming" if c.get("startDate") and c["startDate"] > today_iso
+                       else "available")
     return coupons
 
 
@@ -390,6 +433,7 @@ def main():
             lambda cd: build_coupon(cd[0], cd[1], today, today_date), valid) if c]
     coupons.sort(key=lambda c: c["code"])
     annotate_original_prices(coupons, today_date.isoformat())
+    annotate_coupon_meta(coupons, today_date.isoformat(), today_date.isoformat())
     if len(coupons) < 100:
         print(f"警告：只收到 {len(coupons)} 張，疑似 API 異常，不覆寫舊資料", file=sys.stderr)
         sys.exit(1)

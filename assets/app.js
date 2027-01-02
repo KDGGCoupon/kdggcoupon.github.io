@@ -31,7 +31,8 @@ function matchBeverageSwap(c, mode) {
 }
 const SWAP_LABEL = { any: "飲料可換", free: "飲料可換・免費更換", paid: "飲料可換・加價更換" };
 const EXCLUDES = ["蛋撻", "小薯", "雞塊", "炸雞", "小飲", "中飲", "地瓜球", "小濃湯"];
-const PRICES = [["全部價格", null], ["$0-100", [0, 100]], ["$101-200", [101, 200]], ["$201 以上", [201, 1e9]]];
+const PRICES = [["全部價格", null], ["NT$0-100", [0, 100]], ["NT$101-200", [101, 200]], ["NT$201 以上", [201, 1e9]]];
+const money = (n) => "NT$" + n; // 金額一律新台幣 NT$（v140 P0）
 const PERIODS = [["全部時段", null], ["早餐", "breakfast"], ["正餐（午餐・晚餐）", "regular"]];
 const CHANNELS = [["全部通路", null], ["自取", "pickup"], ["外送", "delivery"]];
 const SORTS = [["精選推薦", "featured"], ["金額低→高", "price"], ["折扣%排行", "discountPct"], ["即將到期", "expiry"], ["最新上架", "newest"]];
@@ -85,8 +86,16 @@ function matchSearch(c, qRaw) {
 const itemRe = Object.fromEntries(ITEMS);
 
 
+// 品項缺餐點（只有代碼/活動名稱，如 16474、27340）：無佐證不猜，標待確認（v140 P0）
+function itemsUnconfirmed(c) {
+  if (c.itemsStatus === "unconfirmed") return true;
+  const it = (c.items || "").trim();
+  return !it || it === c.code + "-" + (c.name || "") || it === (c.name || "");
+}
 function cleanItems(c) {
+  if (itemsUnconfirmed(c)) return "品項內容待確認（公開資料未列餐點內容，以官網結帳為準）";
   let items = (c.items || "").replace(/\?啦/g, "咔啦").trim();
+  items = items.replace(/^\d{5}-[^\s]+\s+(?=\S)/, ""); // 去「代碼-活動名」前綴，留實際餐點
   items = items.replace(/^(?:外送服務費\d+元|全天候供應)[)）]\s*/, "");
   items = items.replace(/^\((\d+)選(\d+)\)[:：]\s*/, "飲品$1選$2（共$2杯）：");
   items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
@@ -96,7 +105,7 @@ function cleanItems(c) {
   if (c.originalPriceStatus && c.originalPriceStatus !== "verified")
     items = items.replace(/\(\$?省[\d,]+\)/g, "");
   else if (c.originalPrice && c.price && c.originalPrice > c.price)
-    items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
+    items = items.replace(/\(\$?省[\d,]+\)/g, `(省 NT$${c.originalPrice - c.price})`);
   while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
   // 16775 官網券面寫「6選1」卻列7項、訂餐明細無飲品組（2027-01-01 查官網），
   // 無法確認實際可選項，保留原文並標待核實，不自行刪項或改數字。
@@ -254,7 +263,7 @@ function cpEstimates(r){
 function cpUnit(r){
   const shown=cpEstimates(r).filter(x=>x.is_estimate && x.basis && x.reference_source && x.checked_at);
   if(!shown.length) return "";
-  const parts=shown.map(x=>`${x.label}約 $${x.estimate_value}/${x.unit}`);
+  const parts=shown.map(x=>`${x.label}約 NT$${x.estimate_value}/${x.unit}`);
   return parts.join(" ・ ")+"（分攤估算・非單品售價；依據："+shown[0].basis+"；來源："+shown[0].reference_source+"；查核 "+shown[0].checked_at+"）";
 }
 const priceRatio = (c) => { const o=displayOriginalPrice(c); return o ? c.price / o : null; };
@@ -396,7 +405,7 @@ function autoFilterName(s) {
   if (q) parts.push(q.label.replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, ""));
   parts.push(...s.items);
   if (s.beverageSwap) parts.push(SWAP_LABEL[s.beverageSwap] || "飲料可換");
-  if (s.price) parts.push("$" + s.price[0] + "-" + (s.price[1] > 900 ? "以上" : s.price[1]));
+  if (s.price) parts.push("NT$" + s.price[0] + "-" + (s.price[1] > 900 ? "以上" : s.price[1]));
   if (s.channel) parts.push(s.channel === "delivery" ? "外送" : "自取");
   if (s.day) parts.push(s.day === "holiday" ? "假日" : "平日");
   if (s.q) parts.push(s.q);
@@ -445,7 +454,7 @@ function filterConditionLabels(snap) {
   if (snap.channel) parts.push(snap.channel === "delivery" ? "外送" : "自取");
   if (snap.period) parts.push(snap.period === "breakfast" ? "早餐" : "正餐");
   if (snap.day) parts.push(snap.day === "holiday" ? "假日可用" : "平日可用");
-  if (Array.isArray(snap.price)) parts.push(snap.price[1] > 900 ? `$${snap.price[0]}以上` : `$${snap.price[0]}-${snap.price[1]}`);
+  if (Array.isArray(snap.price)) parts.push(snap.price[1] > 900 ? `NT$${snap.price[0]}以上` : `NT$${snap.price[0]}-${snap.price[1]}`);
   if (snap.q) parts.push(`「${snap.q}」`);
   return [...new Set(parts.filter(Boolean))];
 }
@@ -826,11 +835,11 @@ function pocketShareText(codes) {
   for (const code of codes) {
     const c = ALL.find((x) => x.code === code);
     if (!c) { lines.push(`• ${code}（已過期）`); continue; }
-    const price = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    const price = c.price != null ? money(c.price) : "價格依所選商品而定";
     let name = (c.name || "").replace(/\s+/g, " ").trim();
     if (name.startsWith(code)) name = name.slice(code.length).trim();
     if (name.length > 26) name = name.slice(0, 26) + "…";
-    const _o = displayOriginalPrice(c); const save = _o ? `現省 $${_o - c.price}・` : "";
+    const _o = displayOriginalPrice(c); const save = _o ? `現省 ${money(_o - c.price)}・` : "";
     lines.push(`• ${save}${price}・代碼 ${code}${name ? " " + name : ""}${c.endDate ? "（至 " + c.endDate + "）" : ""}`);
   }
   lines.push(pocketShareUrl(codes));
@@ -914,9 +923,9 @@ function card(c) {
   const orig = displayOriginalPrice(c);
   el.innerHTML = `
     <div class="price-row price-first">
-      ${c.price != null ? `<span class="price">$${c.price}</span>` : `<span class="price-varies">價格依所選商品而定</span>`}
-      ${orig ? `<span class="orig">原價 $${orig}</span>` : ""}
-      ${orig ? `<span class="discount">現省 $${orig - c.price}・約省 ${Math.round((1 - c.price / orig) * 100)}%</span>` : ""}
+      ${c.price != null ? `<span class="price">${money(c.price)}</span>` : `<span class="price-varies">價格依所選商品而定</span>`}
+      ${orig ? `<span class="orig">原價 ${money(orig)}</span>` : ""}
+      ${orig ? `<span class="discount">現省 ${money(orig - c.price)}・約省 ${Math.round((1 - c.price / orig) * 100)}%</span>` : ""}
       <button class="pocket-btn" type="button" aria-label="加入我的口袋名單">☆</button>
     </div>
     ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}${c.endDate === TODAY_TPE ? `<span class="today-badge">🔥 今日到期</span>` : ""}</div>` : `<div class="dates-row muted">📅 效期未提供（以官網為準）</div>`}
@@ -925,6 +934,7 @@ function card(c) {
     ${cpR?`<div class="cp-unit">👑 ${cpR.label}${cpU?" ・ "+cpU:""}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${DRINK_CHOICE_RE.test(c.items||"")?`<span class="tag">🥤 飲品任選</span>`:""}${swapInfo(c)?`<span class="tag">🔄 ${swapInfo(c).beverage_option_type==="swap_free"?"飲料免費更換":"飲料加價更換"}</span>`:""}${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
     ${swapInfo(c)?`<p class="items swap-detail"></p>`:""}
+    <p class="card-meta"></p>
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
     <button class="order-btn${isStoreOnly(c) ? " store" : ""}">${isStoreOnly(c) ? "複製代碼・門市出示" : "複製代碼，前往肯德基官網點餐 ↗"}</button>
@@ -934,11 +944,21 @@ function card(c) {
     </div>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
+  // 限制條件/逐碼來源/查證日（v140 P0）：只寫有依據的限制，無來源明示未確認
+  const metaEl = el.querySelector(".card-meta");
+  const restr = (Array.isArray(c.restrictions) && c.restrictions.length) ? c.restrictions : restrictionTags(c);
+  metaEl.textContent = "限制條件：" + (restr.length ? restr.join("、") + "；其餘會員／支付／名額／門市條件公開資料未確認" : "公開資料未確認（會員／支付／名額／門市以官網結帳為準）")
+    + "｜來源：肯德基官網系統資料・查證日 " + (c.checkedAt || META_ISO || "未提供")
+    + "；官方逐碼券面未公開查核，以官網結帳為準 ";
+  const srcA = document.createElement("a");
+  srcA.href = c.sourceUrl || "https://www.kfcclub.com.tw/coupon";
+  srcA.target = "_blank"; srcA.rel = "noopener"; srcA.textContent = "肯德基官方優惠券頁 ↗";
+  metaEl.append(srcA);
   const swapEl = el.querySelector(".swap-detail");
   if (swapEl && swapInfo(c)) {
     const i = swapInfo(c);
     const fee = i.beverage_option_type === "swap_free" ? "免費更換"
-      : `加價 $${i.beverage_surcharge ?? "以官網為準"}`;
+      : `加價 ${i.beverage_surcharge != null ? money(i.beverage_surcharge) : "以官網為準"}`;
     swapEl.textContent = `🔄 飲料可換：${i.beverage_original || "原飲料"} → ${(i.beverage_replacements || []).join("、")}（${fee}）`
       + `${i.limits ? "・" + i.limits : ""}・查證 ${i.beverage_checked_at || ""}，以官網結帳為準`;
     if (i.beverage_source_url) {
@@ -968,9 +988,9 @@ function card(c) {
   el.querySelector(".report-btn").onclick = () => openReport("KDGG", c);
   const shareBtn = el.querySelector(".share-btn");
   shareBtn.onclick = async () => {
-    const priceText = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    const priceText = c.price != null ? money(c.price) : "價格依所選商品而定";
     const _orig = displayOriginalPrice(c);
-    const saveText = _orig ? `現省 $${_orig - c.price}（原價 $${_orig}）・` : "";
+    const saveText = _orig ? `現省 ${money(_orig - c.price)}（原價 ${money(_orig)}）・` : "";
     const url = shareUrl({ q: c.code }, "coupon_" + c.code);
     const expiryText = c.endDate ? `效期至 ${c.endDate}` : "效期未提供（以官網為準）";
     const text = [`${saveText}${priceText}・代碼 ${c.code}・${expiryText}`, c.name || c.code, url].join("\n");
@@ -1035,7 +1055,7 @@ function activeFilterLabels() {
   const out = [];
   for (const name of state.items) out.push({ label: "想吃：" + name, clear: () => state.items.delete(name) });
   for (const name of state.excludes) out.push({ label: "不要：" + name, clear: () => state.excludes.delete(name) });
-  if (state.price) out.push({ label: "價格 $" + state.price[0] + (state.price[1] > 900 ? " 以上" : "-" + state.price[1]), clear: () => state.price = null });
+  if (state.price) out.push({ label: "價格 NT$" + state.price[0] + (state.price[1] > 900 ? " 以上" : "-" + state.price[1]), clear: () => state.price = null });
   if (state.period) out.push({ label: state.period === "breakfast" ? "早餐" : "正餐", clear: () => state.period = null });
   if (state.channel) out.push({ label: state.channel === "delivery" ? "外送" : "自取", clear: () => state.channel = null });
   if (state.day) out.push({ label: state.day === "holiday" ? "假日可用" : "平日可用", clear: () => state.day = null });
@@ -1134,7 +1154,7 @@ function renderCpPreview(hasFilter) {
     const c = r.c;
     const row = document.createElement("button"); row.type = "button"; row.className = "cp-row";
     const price = document.createElement("span"); price.className = "cp-price";
-    price.textContent = c.price != null ? "$" + c.price : "價格依所選商品而定";
+    price.textContent = c.price != null ? money(c.price) : "價格依所選商品而定";
     const main = document.createElement("span"); main.className = "cp-main";
     const line1 = document.createElement("span"); line1.className = "cp-line1";
     line1.textContent = `${r.label}・代碼 ${c.code}${c.endDate ? "・至 " + c.endDate : "・效期未提供"}`;
@@ -1305,7 +1325,7 @@ async function init() {
     const data = await res.json();
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
-    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || [])].map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
+    ALL = [...MANUAL.filter((c) => c.endDate >= today), ...(data.coupons || []).filter((c) => (!c.endDate || c.endDate >= today) && (!c.startDate || c.startDate <= today))] // 過期/未開始不進可用清單（v140 P0）.map((c) => ({ ...c, items: cleanItems(c) || ITEM_FIX[c.code] || c.items })).map(annotateCounts);
     markOriginalPriceConflicts(ALL);
     META_ISO = new Date(data.updatedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Taipei" });
     const [my, mm, md] = META_ISO.split("-").map(Number);
@@ -1323,7 +1343,7 @@ async function init() {
   if (landingFromShare) {
     // 分享連結打開直接看對應結果，不用再自己往下滑找
     const hit = state.q && ALL.find((c) => c.code.toLowerCase() === state.q.toLowerCase());
-    if (hit) document.title = `代碼 ${hit.code}${hit.price != null ? " $" + hit.price : ""}｜KDGG 肯德雞雞`;
+    if (hit) document.title = `代碼 ${hit.code}${hit.price != null ? " " + money(hit.price) : ""}｜KDGG 肯德雞雞`;
     scrollToResults();
   }
 }

@@ -1665,7 +1665,7 @@ function filterConditionLabels(snap) {
   if (snap.day === "holiday") parts.push("假日可用");
   else if (snap.day === "weekday") parts.push("平日可用");
   if (Array.isArray(snap.price) && snap.price.length === 2 && snap.price.every((n) => isFinite(n)))
-    parts.push(snap.price[1] > 900 ? `$${snap.price[0]}以上` : `$${snap.price[0]}-${snap.price[1]}`);
+    parts.push(snap.price[1] > 900 ? `NT$${snap.price[0]}以上` : `NT$${snap.price[0]}-${snap.price[1]}`);
   if (typeof snap.q === "string" && snap.q) parts.push(`「${snap.q.slice(0, 30)}」`);
   return [...new Set(parts.filter(Boolean))];
 }
@@ -1702,7 +1702,12 @@ function escHtml(s) {
 }
 // 與 app.js cleanItems() 相同（摘要文字須與卡片一致）
 function ssrCleanItems(c) {
+  // 品項缺餐點（16474/27340）：無佐證標待確認，與 app.js 一致（v140 P0）
+  if (c.itemsStatus === "unconfirmed" || !(c.items || "").trim()
+      || (c.items || "").trim() === c.code + "-" + (c.name || ""))
+    return "品項內容待確認（公開資料未列餐點內容，以官網結帳為準）";
   let items = (c.items || "").replace(/\?啦/g, "咔啦").trim();
+  items = items.replace(/^\d{5}-[^\s]+\s+(?=\S)/, "");
   items = items.replace(/^(?:外送服務費\d+元|全天候供應)[)）]\s*/, "");
   items = items.replace(/^\((\d+)選(\d+)\)[:：]\s*/, "飲品$1選$2（共$2杯）：");
   items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
@@ -1711,7 +1716,7 @@ function ssrCleanItems(c) {
   if (c.originalPriceStatus && c.originalPriceStatus !== "verified")
     items = items.replace(/\(\$?省[\d,]+\)/g, "");
   else if (c.originalPrice && c.price && c.originalPrice > c.price)
-    items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
+    items = items.replace(/\(\$?省[\d,]+\)/g, `(省 NT$${c.originalPrice - c.price})`);
   while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
   if (c.code === "16775" && items.includes("6選1") && !items.includes("待核實"))
     items += "（飲品選項數量待核實，以官網結帳為準）";
@@ -1798,10 +1803,12 @@ function buildHomeSummary(data, todayTpe) {
   const first = sorted.slice(0, SSR_PAGE);
   const itemsHtml = first.map((c) => {
     const price = c.price != null
-      ? `價格 $${escHtml(c.price)}` + (c.originalPrice && c.originalPrice > c.price && (!c.originalPriceStatus || c.originalPriceStatus === "verified") ? `（原價 $${escHtml(c.originalPrice)}）` : "")
+      ? `價格 NT$${escHtml(c.price)}` + (c.originalPrice && c.originalPrice > c.price && c.originalPriceStatus === "verified" ? `（原價 NT$${escHtml(c.originalPrice)}）` : "")
       : "價格未提供（依所選商品而定，以官網結帳為準）";
     const expiry = c.endDate ? `效期至 ${escHtml(c.endDate)}` : "效期未提供（以官網為準）";
-    return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜查證日 ${checkedDate}</li>`;
+    const restr = Array.isArray(c.restrictions) && c.restrictions.length
+      ? `限制條件：${escHtml(c.restrictions.join("、"))}` : "限制條件：公開資料未確認";
+    return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜${restr}｜來源：肯德基官網系統資料・查證日 ${escHtml(c.checkedAt || checkedDate)}，官方逐碼券面未公開查核，以官網結帳為準</li>`;
   }).join("");
   const html = `<section id="ssrSummary" class="ssr-summary" aria-label="肯德基優惠券摘要">`
     + `<h2>肯德基優惠券摘要</h2>`
