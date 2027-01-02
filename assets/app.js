@@ -643,26 +643,20 @@ function renderChips() {
     ic.append(chip(name, state.items.has(name),
       () => state.items.has(name) ? state.items.delete(name) : state.items.add(name), n));
   }
-  // 飲料可換主篩選（獨立於飲品任選）：已核實 0 張時標「查證中」並加說明列，
-  // 放品項區最後、不與飲品任選並排，避免點了才發現是死路；點了仍看空結果說明與分享。
+  // 飲料可換主篩選（獨立於飲品任選，v133 R12 P1-2）：已核實 0 張時整組隱藏
+  // （不顯示警告框、也不顯示 0 張膠囊），≥1 張才自動顯示，放品項區最後。
   // 免費/加價子條件只在有已核實資料時出現，不放零結果空選項（規格 §3.2/§8）
   const swapN = countOf(ALL.filter((c) => matchBeverageSwap(c, "any")));
-  if (!swapN) {
-    const note = document.createElement("p");
-    note.className = "chip-note";
-    note.textContent = "飲料更換查證中：目前還沒有確認可免費或加價更換飲料的券，下面先不要選它。";
-    ic.append(note);
+  if (swapN) {
+    const swapChip = chip("🔄 飲料可換", Boolean(state.beverageSwap),
+      () => { state.beverageSwap = state.beverageSwap ? null : "any";
+        if (state.beverageSwap && typeof gtag === "function")
+          gtag("event", "beverage_swap_filter_apply", { site: SITE_KEY, swap_type: "any" }); }, swapN);
+    swapChip.classList.add("swap-chip");
+    swapChip.setAttribute("aria-label",
+      `飲料可換，只列已核實可免費或加價更換飲料的券，共 ${swapN} 張；飲品任選不算`);
+    ic.append(swapChip);
   }
-  const swapChip = chip(swapN ? "🔄 飲料可換" : "🔄 飲料可換（查證中）", Boolean(state.beverageSwap),
-    () => { state.beverageSwap = state.beverageSwap ? null : "any";
-      if (state.beverageSwap && typeof gtag === "function")
-        gtag("event", "beverage_swap_filter_apply", { site: SITE_KEY, swap_type: "any" }); }, swapN);
-  swapChip.classList.add("swap-chip");
-  if (!swapN) swapChip.classList.add("swap-pending");
-  swapChip.setAttribute("aria-label", swapN
-    ? `飲料可換，只列已核實可免費或加價更換飲料的券，共 ${swapN} 張；飲品任選不算`
-    : "飲料可換查證中，目前已核實 0 張，點了會看說明；飲品任選不算飲料可換");
-  ic.append(swapChip);
   for (const mode of ["free", "paid"]) {
     const n = countOf(ALL.filter((c) => matchBeverageSwap(c, mode)));
     if (!n) continue;
