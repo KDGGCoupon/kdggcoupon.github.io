@@ -514,7 +514,12 @@ function restoreInitialFilter() {
   } else if (qParam != null) {
     state.q = qParam.trim().slice(0, 60);
   } else {
-    try { applySnapshot(JSON.parse(localStorage.getItem(LAST_KEY) || "null")); } catch {}
+    try {
+      const snap = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+      // v134 P0：口袋模式不默默持久化，重開不再自動鎖在口袋名單（其他條件照舊還原）
+      if (snap && snap.quick === "pocket") snap.quick = null;
+      applySnapshot(snap);
+    } catch {}
   }
   const input = $("#searchInput"); if (input) input.value = state.q || "";
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
@@ -522,7 +527,9 @@ function restoreInitialFilter() {
 function persistLastFilter() {
   // 分享落地（朋友的口袋／失效連結）不要覆蓋自己記住的上次篩選
   if (!sharedPocket && !landingInvalid) {
-    try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshotState())); } catch {}
+    const snap = snapshotState();
+    if (snap.quick === "pocket") snap.quick = null; // v134 P0：不記住口袋模式
+    try { localStorage.setItem(LAST_KEY, JSON.stringify(snap)); } catch {}
   }
   const clear = $("#searchClear"); if (clear) clear.hidden = !state.q;
 }
@@ -554,7 +561,8 @@ function wireCommonControls() {
       const nearDedupe = dedupe && dedupe.getBoundingClientRect().bottom > 0
         && dedupe.getBoundingClientRect().top < window.innerHeight;
       const nearResult = result && result.getBoundingClientRect().top < window.innerHeight * 0.65;
-      jump.classList.toggle("hide", Boolean(nearDedupe || nearResult));
+      jump.classList.toggle("hide", Boolean(nearDedupe || nearResult
+        || document.body.classList.contains("empty-results")));
     };
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update); update();
@@ -634,9 +642,44 @@ function renderQuick() {
 
 const countOf = (list) => state.dedupe ? deduped(list).length : list.length;
 let META_DATE = "";
+// v134 P0：口袋模式下品項數字是全站張數，標題註明＋一鍵用相同條件查全站
+function renderPocketItemNote(ic) {
+  const pocket = state.quick === "pocket";
+  const details = ic.closest("details");
+  const summary = details ? details.querySelector("summary") : null;
+  if (summary) {
+    let note = summary.querySelector(".pocket-item-note");
+    if (!note) {
+      note = document.createElement("span"); note.className = "pocket-item-note";
+      summary.append(note);
+    }
+    note.hidden = !pocket;
+    note.textContent = pocket ? "（口袋模式中・數字為全站張數）" : "";
+  }
+  let bar = document.getElementById("pocketItemBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "pocketItemBar"; bar.className = "pocket-item-bar";
+    ic.parentNode.insertBefore(bar, ic);
+  }
+  bar.hidden = !pocket;
+  bar.innerHTML = "";
+  if (!pocket) return;
+  const savedQuick = state.quick; state.quick = null;
+  const allN = filtered().list.length;
+  state.quick = savedQuick;
+  const text = document.createElement("span");
+  text.textContent = "⭐ 口袋模式中：下方數字是全站張數，點品項會再跟口袋名單一起篩。";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pocket-exit-btn";
+  btn.textContent = `用相同條件查全站（${allN} 張）`;
+  btn.onclick = () => { state.quick = null; state.shown = PAGE; render(); scrollToResults(); };
+  bar.append(text, btn);
+}
 function renderChips() {
   renderQuick();
   const ic = $("#itemChips"); ic.innerHTML = "";
+  renderPocketItemNote(ic);
   for (const [name, re] of ITEMS) {
     const n = countOf(ALL.filter((c) => re.test(hay(c))));
     if (!n) continue;
@@ -780,6 +823,17 @@ function renderPocketShareBar() {
   if (bar.hidden) return;
   const n = pocketList().length;
   bar.innerHTML = "";
+  // v134 P0：醒目口袋模式橫幅＋一鍵退出，避免下滑後以為網站卡住
+  const banner = document.createElement("div");
+  banner.className = "pocket-mode-banner"; banner.setAttribute("role", "status");
+  const label = document.createElement("span");
+  label.textContent = `目前只看：⭐ 我的口袋名單（${n} 張）`;
+  const exit = document.createElement("button");
+  exit.type = "button"; exit.className = "pocket-exit-btn";
+  exit.textContent = "改看全部優惠券";
+  exit.onclick = () => { state.quick = null; state.shown = PAGE; render(); };
+  banner.append(label, exit);
+  bar.append(banner);
   const b = document.createElement("button"); b.type = "button"; b.className = "pocket-share-btn";
   b.textContent = n ? `📤 分享口袋名單（${n} 張）` : "📤 分享口袋名單（先收藏幾張券）";
   b.disabled = !n;
@@ -1088,6 +1142,9 @@ function render() {
     && !state.q && !state.items.size && !state.excludes.size && !state.price && !state.period && !state.channel && !state.day;
   emptyEl.hidden = list.length > 0 || pocketExpiredOnly || couponGone()
     || landingInvalid || Boolean(sharedPocket);
+  // v134 P0：0 張時隱藏浮動鈕（回到上方／直接看優惠券），不遮空狀態按鈕
+  document.body.classList.toggle("empty-results", ALL.length > 0 && list.length === 0);
+  if (!list.length) document.getElementById("backTop")?.classList.remove("show");
   if (!list.length && !pocketExpiredOnly && !couponGone() && !landingInvalid && !sharedPocket) {
     emptyEl.innerHTML = "";
     const msg = document.createElement("div");
