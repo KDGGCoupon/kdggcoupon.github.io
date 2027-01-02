@@ -806,6 +806,9 @@ async function copyText(t) {
   }
 }
 
+function isStoreOnly(c) {
+  return String(c.code).startsWith("2") || /門市限定|限門市|現場/.test(hay(c));
+}
 function restrictionTags(c) {
   const t = hay(c); const tags = [];
   if (/會員/.test(t)) tags.push("會員限定");
@@ -924,7 +927,7 @@ function card(c) {
     ${swapInfo(c)?`<p class="items swap-detail"></p>`:""}
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
-    <button class="order-btn">複製代碼並前往點餐 ↗</button>
+    <button class="order-btn${isStoreOnly(c) ? " store" : ""}">${isStoreOnly(c) ? "複製代碼・門市出示" : "複製代碼，前往肯德基官網點餐 ↗"}</button>
     <div class="card-actions">
       <button class="share-btn" type="button">🔗 分享這張券</button>
       <button class="report-btn" type="button">優惠碼不能用？點此回報</button>
@@ -981,12 +984,15 @@ function card(c) {
   };
   const orderBtn = el.querySelector(".order-btn");
   orderBtn.onclick = async () => {
+    const storeOnly = isStoreOnly(c);
     const ok = await copyText(c.code);
     if (ok) {
-      orderBtn.innerHTML = "代碼已複製，貼上即可 ✓<small>已複製 " + c.code + "，在官網優惠券頁貼上輸入</small>";
+      orderBtn.innerHTML = storeOnly
+        ? "代碼已複製，到門市出示 ✓<small>已複製 " + c.code + "，這張限門市現場使用</small>"
+        : "代碼已複製，貼上即可 ✓<small>已複製 " + c.code + "，在官網優惠券頁貼上輸入</small>";
       orderBtn.classList.add("done");
     }
-    window.open("/go/kfc", "_blank", "noopener");
+    if (!storeOnly) window.open("/go/kfc", "_blank", "noopener");
   };
   return el;
 }

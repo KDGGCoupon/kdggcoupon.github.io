@@ -450,3 +450,9 @@ details.collapsible>.pocket-item-bar{display:flex;flex-wrap:wrap;align-items:cen
 .pocket-item-bar span{flex:1 1 200px}
 body.empty-results #backTop{opacity:0!important;pointer-events:none!important}
 body.empty-results .jump-coupons{opacity:0!important;pointer-events:none!important;visibility:hidden}
+
+/* v138 非官方標示與門市券按鈕區分 */
+.unofficial-badge{display:inline-block;margin:6px auto 0;padding:5px 14px;background:#fff;color:#7a1f1f;border:2px solid #ffd400;border-radius:999px;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:.5px}
+.order-btn.store{background:#fff8e1;color:#7a4d00;border:2px solid #d9a400}
+.order-btn.store.done{background:#1e9e4a;color:#fff;border-color:#1e9e4a}
+@media(max-width:767px){.unofficial-badge{font-size:13.5px;padding:4px 12px}}
