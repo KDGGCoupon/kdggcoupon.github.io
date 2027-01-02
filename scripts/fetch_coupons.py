@@ -366,7 +366,10 @@ def annotate_original_prices(coupons, checked_at):
 
 
 def annotate_coupon_meta(coupons, checked_at, today_iso):
-    """v140 P0：品項狀態、限制條件、逐碼來源/查證日、可用狀態。
+    """v140 P0：品項狀態、限制條件、逐碼來源/資料日期、可用狀態。
+
+    checkedAt 為資料取得日期，不是逐碼查證日；前台標「資料日期」，
+    並明示官方逐碼券面未公開查核。
 
     限制只取券名/品項明寫者（會員/APP/門市/平假日）與 2 開頭限門市現場，
     不從活動名稱推斷支付/資格；無明寫者 restrictions=[]，前台寫公開資料未確認。

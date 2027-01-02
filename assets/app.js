@@ -937,18 +937,18 @@ function card(c) {
     <p class="card-meta"></p>
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
     ${c._altCodes && c._altCodes.length ? `<div class="alt-codes">同內容備用代碼：${c._altCodes.map((code) => `<button type="button" data-alt-code="${code}">${code}</button>`).join("")}</div>` : ""}
-    <button class="order-btn${isStoreOnly(c) ? " store" : ""}">${isStoreOnly(c) ? "複製代碼・門市出示" : "複製代碼，前往肯德基官網點餐 ↗"}</button>
+    <button class="order-btn${isStoreOnly(c) ? " store" : ""}">${isStoreOnly(c) ? "複製代碼・門市出示" : "複製代碼，前往肯德基官網點餐（分潤連結）↗"}</button>
     <div class="card-actions">
       <button class="share-btn" type="button">🔗 分享這張券</button>
       <button class="report-btn" type="button">優惠碼不能用？點此回報</button>
     </div>`;
   el.querySelector(".card-name").textContent = c.name || c.code; el.querySelector(".card-name").title = c.name || c.code;
   el.querySelector(".items").textContent = c.items;
-  // 限制條件/逐碼來源/查證日（v140 P0）：只寫有依據的限制，無來源明示未確認
+  // 限制條件/逐碼來源/資料日期（v140 P0；資料日期非逐碼查證日）：只寫有依據的限制，無來源明示未確認
   const metaEl = el.querySelector(".card-meta");
   const restr = (Array.isArray(c.restrictions) && c.restrictions.length) ? c.restrictions : restrictionTags(c);
   metaEl.textContent = "限制條件：" + (restr.length ? restr.join("、") + "；其餘會員／支付／名額／門市條件公開資料未確認" : "公開資料未確認（會員／支付／名額／門市以官網結帳為準）")
-    + "｜來源：肯德基官網系統資料・查證日 " + (c.checkedAt || META_ISO || "未提供")
+    + "｜來源：肯德基官網系統資料・資料日期 " + (c.checkedAt || META_ISO || "未提供")
     + "；官方逐碼券面未公開查核，以官網結帳為準 ";
   const srcA = document.createElement("a");
   srcA.href = c.sourceUrl || "https://www.kfcclub.com.tw/coupon";

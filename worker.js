@@ -1,4 +1,4 @@
-// KDGG worker:供應 OG/PWA 圖檔（base64 內嵌,GitHub 代傳只能傳文字檔）。
+// KDGG worker:供應 OG/PWA 圖檔（base64 內嵌）。
 // assets/ 下有同名原檔;日後若把圖檔上傳進 repo,可移除 run_worker_first 的圖檔路徑改走靜態資產。
 // 其餘路徑一律交給靜態資產,不影響既有頁面與 /go 轉址。
 const IMAGES = {
@@ -1808,11 +1808,11 @@ function buildHomeSummary(data, todayTpe) {
     const expiry = c.endDate ? `效期至 ${escHtml(c.endDate)}` : "效期未提供（以官網為準）";
     const restr = Array.isArray(c.restrictions) && c.restrictions.length
       ? `限制條件：${escHtml(c.restrictions.join("、"))}` : "限制條件：公開資料未確認";
-    return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜${restr}｜來源：肯德基官網系統資料・查證日 ${escHtml(c.checkedAt || checkedDate)}，官方逐碼券面未公開查核，以官網結帳為準</li>`;
+    return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜${restr}｜來源：肯德基官網系統資料・資料日期 ${escHtml(c.checkedAt || checkedDate)}，官方逐碼券面未公開查核，以官網結帳為準</li>`;
   }).join("");
   const html = `<section id="ssrSummary" class="ssr-summary" aria-label="肯德基優惠券摘要">`
     + `<h2>肯德基優惠券摘要</h2>`
-    + `<p class="ssr-meta">去重後共 ${list.length} 張優惠券，以下為預設清單首批 ${first.length} 張；查證日 ${checkedDate}，價格與效期以肯德基官網結帳為準。用上方搜尋與篩選可查全部優惠券，點任一優惠可查看該張券。</p>`
+    + `<p class="ssr-meta">去重後共 ${list.length} 張優惠券，以下為預設清單首批 ${first.length} 張；資料日期 ${checkedDate}，價格與效期以肯德基官網結帳為準。用上方搜尋與篩選可查全部優惠券，點任一優惠可查看該張券。</p>`
     + `<ul class="ssr-list">${itemsHtml}</ul></section>`;
   const [y, m, d] = checkedDate.split("-").map(Number);
   return {
@@ -1829,12 +1829,12 @@ function buildHomeSummary(data, todayTpe) {
 // 本次 SSR 摘要上線日；落地頁 lastmod = 各頁可見內容更新日，內容實質改版時才改這裡。
 const SITEMAP_HOME_FLOOR = "2027-01-02";
 const SITEMAP_LANDING = [
-  ["/kfc-1chicken-1tart/", "2027-01-01"],
-  ["/kfc-egg-tart/", "2027-01-01"],
-  ["/kfc-delivery/", "2027-01-01"],
-  ["/kfc-bogo/", "2027-01-01"],
-  ["/kfc-party-bucket/", "2027-01-01"],
-  ["/kfc-breakfast/", "2027-01-01"],
+  ["/kfc-1chicken-1tart/", "2027-01-02"],
+  ["/kfc-egg-tart/", "2027-01-02"],
+  ["/kfc-delivery/", "2027-01-02"],
+  ["/kfc-bogo/", "2027-01-02"],
+  ["/kfc-party-bucket/", "2027-01-02"],
+  ["/kfc-breakfast/", "2027-01-02"],
 ];
 function buildSitemap(homeLastmod) {
   const home = /^\d{4}-\d{2}-\d{2}$/.test(homeLastmod || "") && homeLastmod > SITEMAP_HOME_FLOOR
