@@ -154,7 +154,7 @@ const QUICK = [
 // CP之王：飲料估10、濃湯估15、多件組合價、去重；點心盒與2份飯不進排行
 const CP_VAL = {"咔啦雞腿堡":95,"雙層咔啦雞腿堡":145,"花生熔岩咔啦雞腿堡":127,"青花椒咔啦雞腿堡":105,"原味脆雞堡":56,"花生脆雞堡":65,
 "咔啦脆雞":62,"咔啦脆雞(桶)":62,"青花椒香麻脆雞":62,"青花椒咔啦脆雞":62,"青花椒香麻脆雞(桶)":62,"雞(桶)":62,
-"爆脆無骨雞腿霸":62,"爆脆無骨雞腿霸(不辣)":62,"香草紙包雞":131,"原味蛋撻":42.8,"原味蛋撻禮盒":257,"原味蛋撻禮盒(6入)":257,
+"爆脆無骨雞腿霸":62,"爆脆無骨雞腿霸(不辣)":62,"無骨雞腿霸":62,"末日無骨雞腿霸":62,"南洋酸甜醬":16,"南洋酸甜醬(大)":16,"綠醬":16,"香草紙包雞":131,"原味蛋撻":42.8,"原味蛋撻禮盒":257,"原味蛋撻禮盒(6入)":257,
 "原味蛋撻(6入)":257,"原味蛋撻(12入)":257,"薯餅":40,"香酥脆薯(小)":41,"香酥脆薯(中)":52,"香酥脆薯(大)":69,"薯條(大))":69,
 "上校雞塊":12.25,"上校雞塊分享盒(20塊)":210,"雙色轉轉QQ球":5.9,"玉米濃湯(小)":15,"玉米濃湯(大)":20,"雞汁風味飯":50,
 "冰無糖綠茶(小)":10,"冰無糖綠茶(中)":12,"冰無糖紅茶(小)":10,"冰無糖紅茶(中)":12,"百事可樂(小)":10,"百事可樂(中)":12,
@@ -198,11 +198,13 @@ function cpRank(){
 }
 let CP_MAP=null;
 function cpUnit(r){
+  // 任一品項沒有估值就整組不顯示單價，避免分母缺項把總價誤攤到單一品項
+  if(Object.keys(r.p).some(k=>!(k in CP_VAL))) return "";
   const parts=[];
   const alloc=(val,qty)=>{const n=Math.round(r.c.price*(val/r.v)/qty); return isFinite(n)?n:Math.round(r.c.price/qty);};
   for(const [k,q] of Object.entries(r.p)){
     if(/雞腿堡/.test(k)) parts.push("🍔 漢堡約 $"+alloc((CP_VAL[k]||62)*q,q));
-    else if(/咔啦脆雞|雞\(桶\)/.test(k)) parts.push("🍗 炸雞約 $"+alloc((CP_VAL[k]||62)*q,q)+(q>1?"/塊":""));
+    else if(/咔啦脆雞|雞\(桶\)|無骨雞腿霸/.test(k)) parts.push("🍗 炸雞約 $"+alloc((CP_VAL[k]||62)*q,q)+(q>1?"/塊":""));
     else if(/原味蛋撻/.test(k)){const tq=q*(/禮盒|\(12入\)|\(6入\)/.test(k)?6:1);parts.push("🥧 蛋撻約 $"+alloc((CP_VAL[k]||42.8)*q,tq)+(tq>1?"/顆":""));}
   }
   return [...new Set(parts)].join(" ・ ");
@@ -856,6 +858,8 @@ function card(c) {
     : c.mealPeriods[0] === "breakfast" ? "早餐" : "正餐";
   const channelTag = c.channels.length > 1 ? "自取・外送"
     : c.channels[0] === "delivery" ? "外送" : "自取";
+  const cpR = (state.quick === "king" && CP_MAP && CP_MAP.has(c.code)) ? CP_MAP.get(c.code) : null;
+  const cpU = cpR ? cpUnit(cpR) : "";
   el.innerHTML = `
     <div class="price-row price-first">
       ${c.price != null ? `<span class="price">$${c.price}</span>` : `<span class="price-varies">價格依所選商品而定</span>`}
@@ -866,7 +870,7 @@ function card(c) {
     ${c.endDate ? `<div class="dates-row">📅 至 ${c.endDate}${c.endDate === TODAY_TPE ? `<span class="today-badge">🔥 今日到期</span>` : ""}</div>` : `<div class="dates-row muted">📅 效期未提供（以官網為準）</div>`}
     <div class="card-name"></div>
     <p class="items"></p>
-    ${(state.quick==="king"&&CP_MAP&&CP_MAP.has(c.code))?`<div class="cp-unit">👑 ${CP_MAP.get(c.code).label} ・ ${cpUnit(CP_MAP.get(c.code))}</div>`:""}
+    ${cpR?`<div class="cp-unit">👑 ${cpR.label}${cpU?" ・ "+cpU:""}</div>`:""}
     <div class="tags"><span class="tag">${periodTag}</span><span class="tag">${channelTag}</span>${DRINK_CHOICE_RE.test(c.items||"")?`<span class="tag">🥤 飲品任選</span>`:""}${swapInfo(c)?`<span class="tag">🔄 ${swapInfo(c).beverage_option_type==="swap_free"?"飲料免費更換":"飲料加價更換"}</span>`:""}${restrictionTags(c).map((t) => `<span class="tag warn">${t}</span>`).join("")}</div>
     ${swapInfo(c)?`<p class="items swap-detail"></p>`:""}
     <div class="code-row"><button class="code" type="button" title="點一下複製代碼">${c.code}</button></div>
