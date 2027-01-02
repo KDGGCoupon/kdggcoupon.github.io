@@ -1708,7 +1708,9 @@ function ssrCleanItems(c) {
   items = items.replace(/^(\d+)選(\d+)[)）][:：]\s*/, "飲品$1選$2（共$2杯）：").replace(/^[ ="]+/, "").replace(/"$/, "");
   items = items.replace(/(\d+)杯(原味蛋撻|蛋撻)/g, "$1顆$2");
   items = items.replace(/\{([^{}]*)\}/g, "($1)").replace(/\(\)/g, "").replace(/\{\s*$/, "");
-  if (c.originalPrice && c.price && c.originalPrice > c.price)
+  if (c.originalPriceStatus && c.originalPriceStatus !== "verified")
+    items = items.replace(/\(\$?省[\d,]+\)/g, "");
+  else if (c.originalPrice && c.price && c.originalPrice > c.price)
     items = items.replace(/\(\$?省[\d,]+\)/g, `($省${c.originalPrice - c.price})`);
   while ((items.match(/\(/g) || []).length > (items.match(/\)/g) || []).length) items += ")";
   if (c.code === "16775" && items.includes("6選1") && !items.includes("待核實"))
@@ -1766,6 +1768,17 @@ function buildHomeSummary(data, todayTpe) {
   const checkedDate = String(data.updatedAt || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedDate)) return null;
   const ITEM_FIX = { "16191": "原味脆雞堡(小)+1顆原味蛋撻+香酥脆薯(小)+無糖綠茶(小)" };
+  // 原價衝突閘門（2027-01-02 修正單）：同內容多種原價不顯示原價
+  const _origGroups = new Map();
+  for (const c of coupons) {
+    if (!c || !c.originalPrice) continue;
+    if (!_origGroups.has(c.items)) _origGroups.set(c.items, new Set());
+    _origGroups.get(c.items).add(c.originalPrice);
+  }
+  for (const c of coupons) {
+    if (c && c.originalPrice && _origGroups.get(c.items)?.size > 1)
+      c.originalPriceStatus = "conflict";
+  }
   const valid = coupons
     .filter((c) => c && c.code
       && (!c.endDate || c.endDate >= todayTpe)
@@ -1785,7 +1798,7 @@ function buildHomeSummary(data, todayTpe) {
   const first = sorted.slice(0, SSR_PAGE);
   const itemsHtml = first.map((c) => {
     const price = c.price != null
-      ? `價格 $${escHtml(c.price)}` + (c.originalPrice && c.originalPrice > c.price ? `（原價 $${escHtml(c.originalPrice)}）` : "")
+      ? `價格 $${escHtml(c.price)}` + (c.originalPrice && c.originalPrice > c.price && (!c.originalPriceStatus || c.originalPriceStatus === "verified") ? `（原價 $${escHtml(c.originalPrice)}）` : "")
       : "價格未提供（依所選商品而定，以官網結帳為準）";
     const expiry = c.endDate ? `效期至 ${escHtml(c.endDate)}` : "效期未提供（以官網為準）";
     return `<li><a href="/?q=${encodeURIComponent(c.code)}#resultRow"><strong>${escHtml(c.name || c.code)}（代碼 ${escHtml(c.code)}）</strong></a>：${escHtml(c.items)}｜${price}｜${expiry}｜查證日 ${checkedDate}</li>`;

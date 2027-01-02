@@ -316,12 +316,46 @@ def build_coupon(code, voucher, today, today_date):
         "items": items,
         "price": price,
         "originalPrice": orig,
+        # 原價來源：肯德基官網系統 Intro 解析；同內容衝突由 annotate_original_prices 標記
+        "originalPriceStatus": "verified" if orig else "unverified",
+        "originalPriceSource": "KFC官網系統 Intro" if orig else None,
+        "originalPriceCheckedAt": today_date.isoformat() if orig else None,
         "discount": discount,
         "mealPeriods": ["breakfast" if p == "1" else "regular" for p in periods],
         "channels": ["delivery" if c == "1" else "pickup" for c in channels],
         "startDate": start or None,
         "endDate": end or None,
     }
+
+
+def annotate_original_prices(coupons, checked_at):
+    """同內容多種原價標 conflict 並取消 discount（2027-01-02 修正單）。
+
+    原價來自官網 Intro，不同券同內容卻給不同原價時無法判定哪個正確，
+    前端依 originalPriceStatus 隱藏原價/現省/折扣，待人工核對官方來源。
+    無原價標 unverified；其餘標 verified 並記錄來源與查核日。
+    """
+    from collections import defaultdict
+    groups = defaultdict(set)
+    for c in coupons:
+        if c.get("originalPrice"):
+            groups[c.get("items")].add(c["originalPrice"])
+    for c in coupons:
+        if c.get("originalPrice") and len(groups.get(c.get("items"), ())) > 1:
+            c["originalPriceStatus"] = "conflict"
+            c["originalPriceSource"] = "KFC官網系統 Intro（同內容原價不一致，待核對）"
+            c["originalPriceCheckedAt"] = checked_at
+            c["discount"] = None
+        elif c.get("originalPrice"):
+            c["originalPriceStatus"] = "verified"
+            c["originalPriceSource"] = "KFC官網系統 Intro"
+            c["originalPriceCheckedAt"] = checked_at
+        else:
+            c["originalPriceStatus"] = "unverified"
+            c["originalPriceSource"] = None
+            c["originalPriceCheckedAt"] = None
+            c["discount"] = None
+    return coupons
 
 
 def merge_ranges(ranges):
@@ -355,6 +389,7 @@ def main():
         coupons = [c for c in ex.map(
             lambda cd: build_coupon(cd[0], cd[1], today, today_date), valid) if c]
     coupons.sort(key=lambda c: c["code"])
+    annotate_original_prices(coupons, today_date.isoformat())
     if len(coupons) < 100:
         print(f"警告：只收到 {len(coupons)} 張，疑似 API 異常，不覆寫舊資料", file=sys.stderr)
         sys.exit(1)
